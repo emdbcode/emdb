@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eminem Officially Unreleased | EMDb</title>
+<meta name="description" content="Explore Eminem's officially unreleased songs, demos, alternate versions, and instrumentals on EMDb.">
+<meta property="og:title" content="Eminem Officially Unreleased | EMDb">
+<meta property="og:description" content="Explore Eminem's officially unreleased songs, demos, alternate versions, and instrumentals on EMDb.">
+<meta property="og:image" content="https://emdb.pro/images/album-covers/leaks/hard-act-to-follow-cover.png">
+<meta property="og:image:secure_url" content="https://emdb.pro/images/album-covers/leaks/hard-act-to-follow-cover.png">
+<meta property="og:url" content="https://emdb.pro/collections/officially-unreleased.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EMDb">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eminem Officially Unreleased | EMDb">
+<meta name="twitter:description" content="Explore Eminem's officially unreleased songs, demos, alternate versions, and instrumentals on EMDb.">
+<meta name="twitter:image" content="https://emdb.pro/images/album-covers/leaks/hard-act-to-follow-cover.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+body {
+  margin: 0;
+  background: #0b0b0b;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #eaeaea;
+}
+
+.unreleased-page {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.page-title {
+  font-size: clamp(22px, 5vw, 32px);
+  margin: 0 0 0rem 0;
+}
+
+.page-header {
+  display: grid;
+  grid-template-columns: auto 24px;
+  grid-template-rows: auto auto;
+  column-gap: 8px;
+  align-items: start;
+}
+
+/* Make the info details act like its children belong to the grid */
+.page-header .promo-info {
+  display: contents;
+}
+
+.page-header .page-title {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.page-header .promo-summary {
+  grid-column: 2;
+  grid-row: 1;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin: 0;
+}
+
+.page-header .promo-note {
+  grid-column: 1 / span 2;
+  grid-row: 2;
+  margin: 0;
+}
+
+.page-note {
+  margin: 6px 0 0 0;
+  font-size: 13px;
+  color: #c8c8c8;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.page-note summary {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+}
+
+.page-note summary::-webkit-details-marker {
+  display: none;
+}
+
+.page-note-more,
+.page-note-less {
+  color: #999;
+}
+
+.page-note summary:hover .page-note-more,
+.page-note summary:focus-visible .page-note-more,
+.page-note-less:hover,
+.page-note-less:focus-visible {
+  color: #E21C21;
+}
+
+.page-note-less:hover,
+.page-note-less:focus-visible {
+  text-decoration-color: rgba(226, 28, 33, 0.35);
+}
+
+.page-note-more {
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.page-note[open] .page-note-more {
+  display: none;
+}
+
+.page-note-less {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-color: rgba(153, 153, 153, 0.35);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.page-note p {
+  margin: 8px 0 0;
+}
+
+.page-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(200, 200, 200, 0.35);
+}
+
+.page-note a:hover,
+.page-note a:focus-visible {
+  color: #E21C21;
+  text-decoration-color: currentColor;
+}
+
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.track-card {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  grid-template-rows: 84px auto;
+  gap: 12px;
+  row-gap: 8px;
+  padding: 12px;
+  background: #151515;
+  border: 1px solid #222;
+  border-radius: 10px;
+  align-items: center;
+  outline: none;
+  transition: border-color 120ms ease;
+}
+
+.track-card[role="button"] {
+  cursor: pointer;
+}
+
+.track-card:focus-visible {
+  border-color: #E21C21;
+}
+
+.track-card.is-current-track {
+  border-color: #E21C21;
+}
+
+.track-thumb {
+  width: 84px;
+  height: 84px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #0f0f0f;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.track-card > .track-thumb,
+.track-media-col .track-thumb {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.unreleased-page .track-media-col {
+  display: contents;
+}
+
+.track-media-col .track-play-btn {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+}
+
+.track-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: start;
+  min-width: 0;
+  min-height: 84px;
+  border-left: 1px solid #2a2a2a;
+  padding-left: 12px;
+
+  position: relative;
+}
+
+.track-card[role="button"] .track-meta {
+  padding-right: 36px;
+}
+
+.track-title-row {
+  display: block;
+  width: 100%;
+}
+
+.track-toggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  background: transparent;
+  color: #aaa;
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  transform: translateY(-50%) rotate(0deg);
+  transform-origin: 50% 50%;
+  transition: transform 0.18s ease, color 120ms ease;
+}
+
+.track-toggle.open {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.track-card.mobile-details-only .track-toggle {
+  display: none;
+}
+
+.track-toggle:hover,
+.track-toggle:focus-visible,
+.track-card.show-details .track-toggle {
+  color: #E21C21;
+}
+
+.track-details {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.track-card.show-details .track-details {
+  display: flex;
+}
+
+.track-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  min-width: 0;
+}
+
+.track-title,
+.track-artist,
+.track-album,
+.track-release,
+.track-producer,
+.track-note,
+.promo-note {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-card.show-details .track-title,
+.track-card.show-details .track-artist,
+.track-card.show-details .track-album,
+.track-card.show-details .track-release,
+.track-card.show-details .track-producer,
+.track-card.show-details .track-note,
+.track-card.show-details .promo-note {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.track-media-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.track-play-btn {
+  display: none;
+  width: 72px;
+  margin-top: 2px;
+  border: 1px solid #333;
+  background: #101010;
+  color: #cfcfcf;
+  border-radius: 8px;
+  padding: 5px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+.track-card.show-details .track-play-btn {
+  display: block;
+}
+
+.track-play-btn:hover,
+.track-play-btn:focus-visible,
+.track-play-btn.is-active {
+  border-color: #E21C21;
+  color: #fff;
+  background: #1a1a1a;
+  outline: none;
+}
+
+.track-play-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.track-artist,
+.track-producer,
+.track-release,
+.track-note {
+  font-size: 14px;
+  color: #aaa;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.track-album {
+  font-size: 13px;
+  color: #aaa;
+  margin: 0;
+  line-height: 1.4;
+  text-transform: none;
+}
+
+.track-album a,
+.track-album a:visited,
+.track-note a,
+.track-note a:visited {
+  display: inline;
+  color: inherit;
+}
+
+.track-album a:hover,
+.track-album a:focus-visible,
+.track-note a:hover,
+.track-note a:focus-visible {
+  color: #E21C21;
+}
+
+.track-album a {
+  text-decoration: none;
+}
+
+.track-note a {
+  text-decoration: underline;
+  text-decoration-color: rgba(170, 170, 170, 0.35);
+}
+
+.track-note a:hover,
+.track-note a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.track-note {
+  position: relative;
+  padding-left: 1em;
+}
+
+.track-note::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+}
+
+.note-image-dialog {
+  max-width: 100vw;
+  max-height: 100vh;
+  padding: 22px;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.note-image-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.note-image-frame {
+  position: relative;
+  display: inline-flex;
+  max-width: min(88vw, 680px);
+  max-height: 84vh;
+}
+
+.note-image-frame img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 84vh;
+  border-radius: 8px;
+  border: 1px solid #2a2a2a;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.note-image-close {
+  position: absolute;
+  top: -19px;
+  right: -19px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font: 24px/0 Arial, Helvetica, sans-serif;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.note-image-close:focus-visible {
+  outline: 2px solid rgba(226, 28, 33, 0.55);
+  outline-offset: 2px;
+}
+
+.track-media-col .track-play-btn {
+  width: 84px;
+}
+
+.promo-info {
+  margin: 0;
+}
+
+.promo-summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: transparent;
+  color: #aaa;
+  font-size: 12px;
+  cursor: pointer;
+  list-style: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.promo-summary::-webkit-details-marker {
+  display: none;
+}
+
+/* active/open/hover state */
+details[open] > summary.promo-summary,
+.promo-summary:hover {
+  color: #E21C21;
+}
+
+/* when the details is closed but the summary is focused, keep it white */
+details:not([open]) > summary.promo-summary:focus {
+  color: #aaa;
+}
+
+.promo-note {
+  margin: 8px 0 0 0;
+  font-size: 13px;
+  color: #aaa;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.promo-note a,
+.promo-note a:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+.promo-note a:hover,
+.promo-note a:focus-visible {
+  color: #E21C21;
+  text-decoration: none;
+}
+
+.track-details .promo-note {
+  margin: 0;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 6px 0;
+}
+
+.filter-btn {
+  border: 1px solid #222;
+  background: #111;
+  color: #aaa;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+
+.filter-btn:hover,
+.filter-btn:focus-visible {
+  color: #eaeaea;
+  border-color: #444;
+  outline: none;
+}
+
+.filter-btn.is-active {
+  color: #eaeaea;
+  border-color: #E21C21;
+}
+
+.playlist-panel { display: flex; flex-direction: column; gap: 12px; }
+.playlist-player { width: 100%; }
+.playlist-container {
+  position: static;
+  display: none;
+}
+.player-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 6px 0 12px 0;
+}
+.playlist-container .section-heading {
+  font-size: clamp(18px, 4.5vw, 22px);
+  font-weight: 800;
+}
+.playlist-embed {
+  width: 100%;
+  height: 420px;
+  border-radius: 4px;
+  border: none;
+  position: static;
+  background: #000;
+}
+.now-playing-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-top: 1px solid #222;
+  padding-top: 10px;
+  flex-wrap: nowrap;
+}
+.now-playing-btn {
+  background: transparent;
+  border: none;
+  color: #E21C21;
+  font-size: 22px;
+  line-height: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.now-playing-btn:disabled { opacity: 0.4; cursor: default; }
+.now-playing-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  text-align: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.now-playing-title.expanded {
+  overflow-x: auto;
+  text-overflow: clip;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.now-playing-title.expanded::-webkit-scrollbar { display: none; }
+
+.playlist-container.is-floating {
+  display: block;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: min(420px, calc(100vw - 24px));
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #2b2b2b;
+  border-radius: 10px;
+  background: rgba(11, 11, 11, 0.95);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+  z-index: 999;
+  backdrop-filter: blur(3px);
+}
+
+.playlist-container.is-floating .player-divider {
+  display: none;
+}
+
+.playlist-container.is-floating .section-heading {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.playlist-container.is-floating.is-dragging .section-heading {
+  cursor: grabbing;
+}
+
+.playlist-container.is-floating .playlist-embed {
+  height: clamp(200px, 35vh, 260px);
+}
+
+.track-card[hidden] {
+  display: none !important;
+}
+
+.track-feat {
+  font-weight: 400;
+  color: #c8c8c8;
+  font-size: 13px;
+}
+
+.fn-mark {
+  color: #6a6a6a;
+  font-weight: 400;
+}
+
+.track-card .track-producer {
+  display: block;
+}
+
+
+
+@media (max-width: 520px) {
+  .track-card {
+    grid-template-columns: 72px minmax(0, 1fr);
+    grid-template-rows: 72px auto;
+    gap: 10px;
+    padding: 10px;
+  }
+  .track-thumb {
+    width: 72px;
+    height: 72px;
+  }
+  .track-play-btn {
+    width: 64px;
+    font-size: 9px;
+  }
+  .track-meta {
+    min-height: 72px;
+  }
+  .track-media-col .track-play-btn {
+    width: 72px;
+  }
+}
+
+@media (max-width: 720px){
+  .track-card.mobile-details-only.has-mobile-details .track-toggle { display: inline-flex; }
+  .playlist-embed { height: 320px; }
+  .now-playing-controls { gap: 8px; }
+  .now-playing-btn { font-size: 18px; width: 28px; height: 28px; }
+  .playlist-container .section-heading { font-size: clamp(18px, 5vw, 20px); }
+  .now-playing-title { max-width: 100%; font-size: 16px; font-weight: 800; }
+  .playlist-container.is-floating {
+    width: min(320px, calc(100vw - 28px));
+    left: 50%;
+    right: auto;
+    bottom: 22px;
+    transform: translateX(-50%);
+    padding: 8px;
+    border-radius: 8px;
+  }
+  .playlist-container.is-floating .section-heading {
+    font-size: 15px;
+    touch-action: auto;
+  }
+  .playlist-container.is-floating .playlist-panel {
+    gap: 8px;
+  }
+  .playlist-container.is-floating .playlist-embed {
+    height: clamp(120px, 22vh, 160px);
+  }
+  .playlist-container.is-floating .now-playing-controls {
+    padding-top: 8px;
+  }
+}
+</style>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6817358620135492"
+     crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J923YYWH3R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-J923YYWH3R');
+</script>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="unreleased-page" data-ratings-disabled>
+  <header>
+    <h1 class="page-title">Officially Unreleased</h1>
+    <details class="page-note">
+      <summary>
+        <span class="page-note-preview">Below is a list of unreleased songs, demos, alternate versions, and instrumentals that have surfaced online unofficially. All audio is provided for historical and educational purposes. Cover art consists of unofficial images or official artwork used to represent the style or era of a particular song.</span><span class="page-note-more" aria-hidden="true"> ...more</span>
+      </summary>
+      <p>To be included on this page, a song must either be a unique track or feature significant differences from its officially released counterpart.</p>
+      <p>Songs and versions officially released by Eminem on his demo tapes are not considered leaks, as they were intentionally made available by the artist. These can be found on the <a href="demos-early-releases.html">Demos &amp; Early Releases</a> page. <button class="page-note-less" type="button" aria-label="Collapse page description">Show less</button></p>
+    </details>
+  </header>
+
+  <div class="filter-bar" aria-label="Filter songs">
+    <button class="filter-btn is-active" data-filter="all" type="button">All</button>
+    <button class="filter-btn" data-filter="main" type="button">Main</button>
+    <button class="filter-btn" data-filter="features" type="button">Features</button>
+    <button class="filter-btn" data-filter="instrumental" type="button">Instrumental</button>
+  </div>
+
+  <section class="track-list" aria-label="Officially unreleased songs">
+    <article class="track-card" data-category="features" data-video="1q_fs-1OQNE">
+      <img class="track-thumb" src="../images/album-covers/leaks/hard-act-to-follow-cover.png" alt="Hard Act To Follow cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Hard Act To Follow</h2>
+        <p class="track-artist">Outsidaz feat. Eminem</p>
+        <p class="track-producer">Produced by Young Zee</p>
+        <p class="track-release">Recorded c. 1997</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="USqFYi2GyKc">
+      <img class="track-thumb" src="../images/album-covers/leaks/bad-meets-evil-demo.jpg" alt="Bad Meets Evil (Demo) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Bad Meets Evil (Demo)</h2>
+        <p class="track-artist">Eminem &amp; Royce Da 5’9”</p>
+        <p class="track-producer">Produced by Doc Soose</p>
+        <p class="track-release">Recorded 1997</p>
+        <p class="track-note">The first song Eminem and Royce Da 5’9” recorded together, on the same day they met.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="7oj0aFikYqg">
+      <img class="track-thumb" src="../images/album-covers/leaks/till-hell-freezes-over-cover.jpg" alt="Ghost Stories (Demo) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Ghost Stories (Demo)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre</p>
+        <p class="track-release">Recorded March 8, 1998</p>
+        <p class="track-note">Recorded during Eminem’s first studio session with Dr. Dre.</p>
+      </div>
+    </article>
+     <article class="track-card" data-category="main" data-video="EK58jbrT45A">
+      <img class="track-thumb" src="../images/album-covers/leaks/till-hell-freezes-over-cover.jpg" alt="‘Till Hell Freezes Over (Demo) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">‘Till Hell Freezes Over (Demo)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre</p>
+        <p class="track-release">Recorded March 8, 1998</p>
+        <p class="track-note">Recorded during Eminem’s first studio session with Dr. Dre.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="AlskYvhTFdA">
+      <img class="track-thumb" src="../images/album-covers/leaks/as-the-world-turns-cover.jpg" alt="As The World Turns (Original Version) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">As The World Turns (Original Version)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Justin Trugman</p>
+        <p class="track-release">Recorded 1998</p>
+        <p class="track-note">This is the pre-produced version by Justin Trugman, as noted in the song’s credits on <em><a href="../releases/slim-shady-lp.html">The Slim Shady LP</a></em>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="TnIKb-D5ZPM">
+      <img class="track-thumb" src="../images/album-covers/leaks/bad-meets-evil-alt-cover.jpg" alt="Bad Meets Evil (Early LP Version) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Bad Meets Evil (Early LP Version)</h2>
+        <p class="track-artist">Eminem feat. Royce Da 5’9”</p>
+        <p class="track-producer">Produced by Mark &amp; Jeff Bass</p>
+        <p class="track-release">Recorded 1998</p>
+        <p class="track-note">Features an alternate intro by Eminem, an earlier mix of the beat, and Royce’s vocals are from an alternate take.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="EXti4MK7ei0">
+      <img class="track-thumb" src="../images/album-covers/leaks/just-dont-give-a-fuck-ep-lp-cover.jpg" alt="Just Don’t Give A Fuck (EP Version • LP Mix) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Just Don’t Give A Fuck (EP Version / LP Mix)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Denaun Porter</p>
+        <p class="track-release">Recorded: c. 1997 • Mixed: 1998</p>
+        <p class="track-note">A much cleaner mix of the <a href="../songs/slim-shady-ep/just-dont-give-a-fuck-original.html">original version</a> released on the <em><a href="../releases/slim-shady-ep.html">Slim Shady EP</a></em>, mixed during the <em><a href="../releases/slim-shady-lp.html">The Slim Shady LP</a></em> sessions.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="j6i-1OCnLkQ">
+      <img class="track-thumb" src="../images/album-covers/leaks/just-dont-give-a-fuck-og-remix-cover.jpg" alt="Just Don’t Give A Fuck (Original LP Remix) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Just Don’t Give A Fuck (Original LP Remix)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Denaun Porter</p>
+        <p class="track-release">Vocals: c. 1997 • Production: 1998</p>
+        <p class="track-note">Uses a sample that doesn’t appear in either the <a href="../songs/slim-shady-ep/just-dont-give-a-fuck-original.html">original EP version</a> or the later <a href="../songs/slim-shady-lp/just-dont-give-a-fuck.html">LP remix</a>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="1880fpLWmjk">
+      <img class="track-thumb" src="../images/album-covers/leaks/just-the-two-of-us-cover.jpg" alt="Just The Two Of Us (LP Mix). cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Just The Two Of Us (LP Mix)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by DJ Head</p>
+        <p class="track-release">Recorded: 1997 • Mixed: 1998</p>
+        <p class="track-note">A much cleaner mix of the <a href="../songs/slim-shady-ep/just-the-two-of-us.html">original version</a> released on the <em><a href="../releases/slim-shady-ep.html">Slim Shady EP</a></em>, mixed during the <em><a href="../releases/slim-shady-lp.html">The Slim Shady LP</a></em> sessions.</p>
+        <p class="track-note">Starts with seven seconds of crickets chirping, taken from “<a href="../songs/slim-shady-ep/mommy.html">Mommy</a>.”</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="7U52Jy3qbv8">
+      <img class="track-thumb" src="../images/album-covers/leaks/low-down-dirty-lp-version-cover.jpg" alt="Low Down, Dirty (LP Version) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Low Down, Dirty (LP Version)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Mark &amp; Jeff Bass</p>
+        <p class="track-release">Recorded 1998</p>
+        <p class="track-note">Has a much cleaner mix of the original beat featured on the earlier <a href="../songs/slim-shady-ep/low-down-dirty.html">EP version</a>.</p>
+        <p class="track-note">Vocals have been re-recorded.</p>
+        <p class="track-note">The Dirty Dozen name-drop is replaced with an Outsidaz one.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="YrlyDzZgWHo">
+      <img class="track-thumb" src="../images/album-covers/leaks/murder-murder-cover.jpg" alt="Murder, Murder (LP Remix V1) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Murder, Murder (LP Remix V1)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Mark &amp; Jeff Bass</p>
+        <p class="track-release">Vocals: 1997 • Production: 1998</p>
+        <p class="track-note">The original beat has been completely recreated, with the “<a href="../samples/50-ways-to-leave-your-love-paul-simon.html">50 Ways to Leave Your Lover</a>” drum sample replaced by a drum machine pattern.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="3LE10J2DRso">
+      <img class="track-thumb" src="../images/album-covers/leaks/murder-murder-cover.jpg" alt="Murder, Murder (LP Remix V2) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Murder, Murder (LP Remix V2)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Mark &amp; Jeff Bass</p>
+        <p class="track-release">Vocals: 1997 • Production: 1998</p>
+        <p class="track-note">This second LP remix is beginning to resemble <a href="../songs/non-album/murder-murder-remix.html">the version eventually released on the <em>Next Friday</em> soundtrack</a> in 1999, although it still retains the Swift and 2Pac vocal samples heard in previous and <a href="../songs/slim-shady-ep/murder-murder.html">original version</a>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="4BVE1r4ZcBA">
+      <img class="track-thumb" src="../images/album-covers/leaks/no-ones-iller-lp-remix-cover.jpg" alt="No One’s Iller (LP Remix) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">No One’s Iller (LP Remix)</h2>
+        <p class="track-artist">Eminem feat. Swift, Bizarre &amp; Fuzz</p>
+        <p class="track-producer">Produced by Mark &amp; Jeff Bass</p>
+        <p class="track-release">Vocals: 1997 • Production: 1998</p>
+        <p class="track-note">The original beat is replaced with a new instrumental.</p>
+        <p class="track-note">Alan Mason, who mixed the track, told EMDb: “Interscope had the final say on what made [<em><a href="../releases/slim-shady-lp.html">The Slim Shady LP</a></em>] and what didn’t. I think they weren’t too keen on including D12 on the album for marketing purposes.”</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="features" data-video="jAmFtMm_oSE">
+      <img class="track-thumb" src="../images/album-covers/leaks/tylenol-island-cover.jpg" alt="Busa Rhyme (Demo) [Tylenol Island] cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Busa Rhyme (Demo) [Tylenol Island]</h2>
+        <p class="track-artist">Missy Elliott feat. Eminem</p>
+        <p class="track-producer">Produced by Timbaland</p>
+        <p class="track-release">Recorded 1998</p>
+        <p class="track-note">The first verse of this demo was later used as Eminem’s third verse in the <a href="../songs/feat/busa-rhyme.html">released version</a>. The second verse went unused and gave rise to the demo’s unofficial title, “Tylenol Island,” which is mentioned in the verse.</p>
+        <p class="track-note">Although this is a demo of a Missy Elliott song, she does not appear on the demo.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="KzTTITakzSA">
+      <img class="track-thumb" src="../images/album-covers/leaks/kim-cover.jpg" alt="Kim (Demo) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Kim (Demo)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by F.B.T.</p>
+        <p class="track-release">Recorded c. September 1998</p>
+        <p class="track-note">Leaked under the title “Bitch So Wrong.”</p>
+        <p class="track-note">Lacks the sound effects, with Eminem performing the car horns himself.</p>
+        <p class="track-note">The chorus vocals lack the reverb heard on the released version.</p>
+        <p class="track-note">Lacks “<a href="../songs/slim-shady-ep/mommy.html">Mommy</a>” outro heard on the <a href="../songs/marshall-mathers-lp/kim.html">released version</a>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="DY0pfhtCJ6c">
+      <img class="track-thumb" src="../images/album-covers/leaks/kim-cover.jpg" alt="Kim (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Kim (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by F.B.T.</p>
+        <p class="track-release">Recorded c. September 1998</p>
+        <p class="track-note">Features a <a href="#collectionPlayer" data-player-start="122">sample of No Doubt’s “Don’t Speak”</a> during the section where Eminem would say “Change the station, I hate this song” in the vocal version. The song he was referring to remained unknown until this instrumental leaked in 2024.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="v2g0Q9IVAGY">
+      <img class="track-thumb" src="../images/album-covers/leaks/our-house-cover.jpg" alt="Our House feat. Fred Durst cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Our House</h2>
+        <p class="track-artist">Eminem feat. Fred Durst</p>
+        <p class="track-producer">Produced by Eminem, Limp Bizkit &amp; F.B.T.</p>
+        <p class="track-release">Recorded c. January 1999</p>
+        <p class="track-note">Appeared on early leaked tracklists for <em><a href="../releases/marshall-mathers-lp.html">The Marshall Mathers LP</a></em> and was mentioned by Paul Rosenberg as a new track from the album, but was ultimately omitted.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="features" data-video="ys0z59njvrk">
+      <img class="track-thumb" src="../images/album-covers/leaks/turn-me-loose-cover.jpg" alt="Turn Me Loose cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Turn Me Loose</h2>
+        <p class="track-artist">Limp Bizkit feat. Eminem</p>
+        <p class="track-producer">Produced by Limp Bizkit &amp; Eminem</p>
+        <p class="track-release">Recorded c. January 1999</p>
+        <p class="track-note">Recorded for Limp Bizkit’s second studio album, <em>Significant Other</em>, but ultimately scrapped. Part of Eminem’s verse was later reused on “Who Knew” from <em><a href="../releases/marshall-mathers-lp.html">The Marshall Mathers LP</a></em>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="qxDIeKBrXmo">
+      <img class="track-thumb" src="../images/album-covers/leaks/kids-cover.jpg" alt="The Kids (Demo) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">The Kids (Demo)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded c. 1999</p>
+        <p class="track-note">Features a completely different beat and chorus than <a href="../songs/marshall-mathers-lp/kids.html">the original</a>.</p>
+        <p class="track-note">This version is incomplete, ending midway through the third verse.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="r01idPG_6F4">
+      <img class="track-thumb" src="../images/album-covers/leaks/marshal-mathers-instrumental-cover.jpg" alt="Marshall Mathers (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Marshall Mathers (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by F.B.T. &amp; Eminem</p>
+        <p class="track-release">Recorded 1999</p>
+        <p class="track-note">Runs for over a minute longer than the <a href="../songs/marshall-mathers-lp/marshall-mathers.html">released vocal version</a>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="7s4VtbKpcX8">
+      <img class="track-thumb" src="../images/album-covers/leaks/amityville-cover.jpg" alt="Amityville (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Amityville (Instrumental)</h2>
+        <p class="track-artist">Eminem feat. Bizarre</p>
+        <p class="track-producer">Produced by F.B.T. &amp; Eminem</p>
+        <p class="track-release">Recorded 1999</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="jDESyGRYDYo">
+      <img class="track-thumb" src="../images/album-covers/leaks/drug-ballad-cover.jpg" alt="Drug Ballad cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Drug Ballad (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by F.B.T. &amp; Eminem</p>
+        <p class="track-release">Recorded 1999</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="features" data-video="vin5WpYRZII">
+      <img class="track-thumb" src="../images/album-covers/leaks/whats-the-difference-demo-cover.jpg" alt="What&#x27;s The Difference (Demo) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">What&#x27;s The Difference (Demo)</h2>
+        <p class="track-artist">Dr. Dre feat. Hittman &amp; Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre &amp; Mel-Man</p>
+        <p class="track-release">Recorded 1999</p>
+        <p class="track-note">Features an unfinished instrumental.</p>
+        <p class="track-note">Features Hittman instead of Xzibit.</p>
+        <p class="track-note">Dr. Dre says “crab ass” instead of “fake ass,” and “Ruthless” is uncensored.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="3nRnvLrPfVA">
+      <img class="track-thumb" src="../images/album-covers/leaks/quitter-hit-em-up-cover.jpg" alt="Quitter (Hit ‘Em Up) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Quitter (Hit ‘Em Up)</h2>
+        <p class="track-artist">Eminem feat. D12</p>
+        <p class="track-producer">Produced by F.B.T. &amp; Eminem</p>
+        <p class="track-release">Recorded c. November 2000</p>
+        <p class="track-note">A diss track aimed at Everlast, which also contains lines directed at Evidence and Rakaa Iriscience of Dilated Peoples. The first part features Eminem solo, while the second uses the beat from 2Pac’s “Hit ’Em Up” and features all D12 members except Bizarre.</p>
+        <p class="track-note">Recorded in November 2000, it leaked at an unknown date that same month, with the first mention of the leak online appearing on November 29.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="features" data-video="aFofka_B2y4">
+      <img class="track-thumb" src="../images/album-covers/leaks/shes-the-one-cover.jpg" alt="She’s The One (Unedited Version) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">She’s The One (Unedited Version)</h2>
+        <p class="track-artist">Royce Da 5’9” feat. Eminem</p>
+        <p class="track-producer">Produced by The Neptunes</p>
+        <p class="track-release">Recorded 1999</p>
+        <p class="track-note">Recorded in 1999 and leaked in 2001, Eminem’s version of “<a href="../songs/feat/shes-the-one.html">She’s The One</a>” was later released on the <em>Build and Destroy</em> mixtape in 2003, with slight alterations. This leaked version features the complete intro, with Eminem saying “Slim Shady”, which was edited out of the mixtape version. It also features a vocal outro absent from the mixtape version, which fades out over the instrumental.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="CpSi21dQ3Kc">
+      <img class="track-thumb" src="../images/album-covers/leaks/drips-cover.jpg" alt="Drips (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Drips (Instrumental)</h2>
+        <p class="track-artist">Eminem feat. Obie Trice</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2001</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="DdmpldLP-Ss">
+      <img class="track-thumb" src="../images/album-covers/leaks/hailies-song-instrumental-cover.jpg" alt="Hailie’s Song (Extended Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Hailie’s Song (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2001</p>
+        <p class="track-note">Runs for approximately a minute longer than the released <a href="../songs/eminem-show/hailies-song.html">vocal version</a>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="QqCkOrQE3ro">
+      <img class="track-thumb" src="../images/album-covers/leaks/my-dads-gone-crazy-instrumental-cover.jpg" alt="My Dad’s Gone Crazy (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">My Dad’s Gone Crazy (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre</p>
+        <p class="track-release">Recorded 2001</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="zWJ68JVOP80">
+      <img class="track-thumb" src="../images/album-covers/leaks/soldier-cover.jpg" alt="Solder (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Soldier (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2001</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="YF4X4DjxJTE">
+      <img class="track-thumb" src="../images/album-covers/leaks/superman-extended-cover.jpg" alt="Superman (Extended Version) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Superman (Extended Version)</h2>
+        <p class="track-artist">Eminem feat. Dina Rae</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2001</p>
+        <p class="track-note">Dina Rae’s vocal outro continues for roughly an extra minute.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="CQJD3r_sTFI">
+      <img class="track-thumb" src="../images/album-covers/leaks/canibitch-cover.jpg" alt="Can-I-Bitch cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Can-I-Bitch</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem &amp; Mike Elizondo</p>
+        <p class="track-release">Recorded c. 2001-2002</p>
+        <p class="track-note">A diss track aimed at Canibus.</p>
+        <p class="track-note">The section where Eminem imitates Dr. Dre is most likely a reference for Dre to record at a later date.</p>
+        <p class="track-note">Leaked in 2003, it’s unclear whether the song was recorded before or after <em><a href="../releases/eminem-show.html">The Eminem Show</a></em>, although its beat has been compared to an early version of “<a href="../songs/eminem-show/without-me.html">Without Me</a>.”</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="FWIpIB2C3eA">
+      <img class="track-thumb" src="../images/album-covers/leaks/monkey-see-monkey-do-cover.jpg" alt="Monkey See, Monkey Do cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Monkey See, Monkey Do</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by The Alchemist</p>
+        <p class="track-release">Recorded c. November 2002</p>
+        <p class="track-note">Recorded after the release of <em><a href="../releases/eminem-show.html">The Eminem Show</a></em> and <em><a href="../releases/8-mile-soundtrack.html">8 Mile</a></em>.</p>
+        <p class="track-note">Reportedly recorded for Green Lantern’s mixtape <em>Invasion Part Three</em>. However, Eminem’s line, “And I’ma read that motherfucker off come April,” suggests he intended to release the song before his probation ended in April 2003. As <em>Invasion Part Three</em> wasn’t released until January 2004, this casts doubt on the reported connection, unless the mixtape was delayed.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="J4E1zgr7mDc">
+      <img class="track-thumb" src="../images/album-covers/leaks/love-you-more-cover.jpg" alt="Love You More (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Love You More (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2002</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="mrbUBsH5XfU">
+      <img class="track-thumb" src="../images/album-covers/leaks/rap-game-cover.jpg" alt="Rap Game [Uncensored] cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Rap Game [Uncensored]</h2>
+        <p class="track-artist">D12</p>
+        <p class="track-producer">Produced by Eminem &amp; Denaun Porter</p>
+        <p class="track-release">Recorded 2002</p>
+        <p class="track-note">Eminem’s references to the “White House” and “Cheney” are uncensored.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="kz6Rc7nJVNc">
+      <img class="track-thumb" src="../images/album-covers/leaks/we-as-americans-instrumental-cover.jpg" alt="We As Americans [Uncensored] cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">We As Americans [Uncensored]</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2002</p>
+        <p class="track-note">Leaked in 2003, the song was later released as a bonus track on <em><a href="../releases/encore.html">Encore (Deluxe Edition)</a></em> with “rather see the president dead” line censored.</p>
+        <p class="track-note">Eminem revealed in 2022 that the song would have opened the album had it not leaked. It's unclear whether this earlier version of the album was already titled <em>Encore</em> or retained the same final-show concept, although using “<a href="../songs/encore/we-as-americans.html">We As Americans</a>” as the opener suggests a different direction.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="UdLtM8F2P_s">
+      <img class="track-thumb" src="../images/album-covers/leaks/we-as-americans-instrumental-cover.jpg" alt="We As Americans (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">We As Americans (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2002</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="AxOSMcM6tuA">
+      <img class="track-thumb" src="../images/album-covers/leaks/bully-cover.jpg" alt="Bully cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Bully</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2003</p>
+        <p class="track-note">A diss track aimed at Benzino and Ja Rule.</p>
+        <p class="track-note">Initially recorded for <em><a href="../releases/encore.html">Encore</a></em> but was omitted after the song leaked in November 2003.</p>
+        <p class="track-note">It was featured on DJ Whoo Kid and Lloyd Banks’ <em></em>SWAT</em> mixtape, released in conjunction with the European release of the video game SWAT: Global Strike Team, a couple of weeks after the leak.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="lv8_0e7ccvQ">
+      <img class="track-thumb" src="../images/album-covers/leaks/doe-ray-me-cover.jpg" alt="Do-Re-Me [Hailie’s Revenge] cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Do-Re-Me (Hailie’s Revenge)</h2>
+        <p class="track-artist">D12 feat. Obie Trice</p>
+        <p class="track-producer">Produced by Denaun Porter</p>
+        <p class="track-release">Recorded 2003</p>
+        <p class="track-note">This is the original version of “<a href="../songs/non-album/doe-rae-me.html">Doe Rae Me</a>,” previously featured on Green Lantern’s <em>Invasion II</em> mixtape. It differs by featuring the original intro with Hailie instead of Ja Rule, and omitting the DJ Green Lantern tags and the 2Pac vocal sample in Swift’s verse.</p>
+        <p class="track-note">Eminem only performs the intro, outro, and choruses.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="76YVLJxzFy0">
+      <img class="track-thumb" src="../images/album-covers/leaks/smack-you-cover.jpg" alt="Smack You cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Smack You</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2003</p>
+        <p class="track-note">A diss track aimed at Suge Knight and Ja Rule, in which Eminem accuses Suge of ordering the murders of 2Pac and Biggie.</p>
+        <p class="track-note">Samples “Bomb First (My Second Reply)” and interpolates “Against All Odds” by 2Pac, released under the alias Makaveli.</p>
+        <p class="track-note">The song’s title is mentioned only once, by Eminem’s daughter Hailie during the outro.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="features" data-video="dXEiL2pokCg">
+      <img class="track-thumb" src="../images/album-covers/leaks/we-just-came-to-party-cover.jpg" alt="We Just Came To Party cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">We Just Came To Party</h2>
+        <p class="track-artist">Young Zee feat. Eminem</p>
+        <p class="track-producer">Produced by Red Spyda</p>
+        <p class="track-release">Recorded 2003</p>
+        <p class="track-note">Was intended to appear on Young Zee’s unreleased Shady Records album.</p>
+        <p class="track-note">The beat and hook were originally created for an unreleased D12 song.</p>
+        <p class="track-note">The song eventually ended up with 40 Locc, who officially released it under the title “Came to Party” on his G-Unit-affiliated mixtape album <em>I Am Legend</em>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="1wUjfDalZcM">
+      <img class="track-thumb" src="../images/album-covers/leaks/christopher-reeves-cover.jpg" alt="Christopher Reeves [Unfinished] cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Christopher Reeves [Unfinished]</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2004</p>
+        <p class="track-note">This is an unfinished version of a song that was set to appear as track 7 on <em><a href="../releases/encore.html">Encore</a></em>, between “<a href="../songs/encore/puke.html">Puke</a>” and “<a href="../songs/encore/my-1st-single.html">My 1st Single</a>.” It was scrapped following the death of Christopher Reeve, a month before the album’s release.</p>
+        <p class="track-note">The track was later altered and released under the title “<a href="../songs/death-of-slim-shady/brand-new-dance.html">Brand New Dance</a>” in 2024.</p>
+        <p class="track-note">Differences between this version and “Brand New Dance” include: horse noises appear only in the outro, rather than the intro and choruses heard on “Brand New Dance”; the “Saddam” reference was replaced with one to Kim Jong-un; the “Brittany Murphy” reference was replaced with one to Caitlyn Jenner; “Brand New Dance” features a bridge after the second chorus that is absent from this version; the outro had not yet been recorded for this version, and the dialogue uses text-to-speech as a placeholder instead of the electrolarynx vocal recorded by Eminem for “Brand New Dance.”</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="R0PoiJgl480">
+      <img class="track-thumb" src="../images/album-covers/leaks/christopher-reeves-cover.jpg" alt="Christopher Reeves (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Christopher Reeves (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2004</p>
+        <p class="track-note">Features the electrolarynx vocal recorded by Eminem, which is missing from the leaked vocal version of the song.</p>
+        <p class="track-note">Doesn’t feature the horse noises heard in the leaked vocal version.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="LrBSz9z1LdY">
+      <img class="track-thumb" src="../images/album-covers/leaks/evil-deeds-instrumental-cover.jpg" alt="Evil Deeds (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Evil Deeds (Demo Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre</p>
+        <p class="track-release">Recorded c. 2002-2004</p>
+        <p class="track-note">This version features a demo mix, lacks the curtain and crowd sound effects at the beginning and end, fades out instead of abruptly cutting to a gunshot at around the four-minute mark, and lacks the synth that quietly comes in at 3:10, building up to the final hook.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="vS3D_OTpyvw">
+      <img class="track-thumb" src="../images/album-covers/leaks/never-enough-instrumental-cover.jpg" alt="Never Enough (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Never Enough (Instrumental)</h2>
+        <p class="track-artist">Eminem feat. 50 Cent &amp; Nate Dogg</p>
+        <p class="track-producer">Produced by Dr. Dre &amp; Mike Elizondo</p>
+        <p class="track-release">Recorded c. 2002-2004</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="uQveaxOkif0">
+      <img class="track-thumb" src="../images/album-covers/leaks/paul-skit-alt-cover.jpg" alt="Paul (Skit) [Encore Outtake] cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Paul (Skit) [Encore Outtake]</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by N/A</p>
+        <p class="track-release">Recorded 2004</p>
+        <p class="track-note">The original version of the <em><a href="../releases/encore.html">Encore</a></em> “Paul” skit, which centres on offending Christopher Reeve rather than Michael Jackson. It was changed after the song “Christopher Reeves” was cut from the album.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="FKwHnH7citA">
+      <img class="track-thumb" src="../images/album-covers/leaks/rain-man-cover.jpg" alt="Rain Man (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Rain Man (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre</p>
+        <p class="track-release">Recorded 2004</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="aAsKI4wm_Y0">
+      <img class="track-thumb" src="../images/album-covers/leaks/yellow-brick-road-cover.jpg" alt="Yellow Brick Road (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Yellow Brick Road (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2004</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="features" data-video="s5kkKVA5YS0">
+      <img class="track-thumb" src="../images/album-covers/leaks/emulate-cover.jpg" alt="Emulate [Full Length Version] cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Emulate (Full Length Version)</h2>
+        <p class="track-artist">Obie Trice &amp; Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded December 2004</p>
+        <p class="track-note">A <a href="../songs/feat/emulate.html">portion of this track</a> was previously released on the <em>Anger Management 3</em> mixtape in 2005.</p>
+        <p class="track-note">Although it’s full length, the song is incomplete as Obie’s first verse is reused as his second, seemingly as a placeholder until his second was written.</p>
+        <p class="track-note">The song is often included on fan-made <em>King Mathers</em> albums due to its recording date, although it actually predates the project’s recording sessions.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="features" data-video="X8ATjWXsACI">
+      <img class="track-thumb" src="../images/album-covers/leaks/testify-next-one-cover.jpg" alt="Testify / The Next One cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Testify / The Next One</h2>
+        <p class="track-artist">Stat Quo feat. Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded c. November 2004 / c. 2004-2005</p>
+        <p class="track-note">Recorded for the original, unreleased Shady/Aftermath version of Stat Quo’s <em>Statlanta</em>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="PUZ9lqJwWYE">
+      <img class="track-thumb" src="../images/album-covers/leaks/antichrist-2005-cover.jpg" alt="Antichrist (Intro) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Antichrist (Intro)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2005</p>
+        <p class="track-note">A skit intended to lead into an earlier version of “<a href="../songs/death-of-slim-shady/antichrist.html">Antichrist</a>.”</p>
+        <p class="track-note">Elements of the skit were later reused in “<a href="../songs/marshall-mathers-lp-2/rhyme-or-reason.html">Rhyme or Reason</a>” and “<a href="../songs/marshall-mathers-lp-2/evil-twin.html">Evil Twin</a>” from <em><a href="../releases/marshall-mathers-lp-2.html">The Marshall Mathers LP 2</a></em>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="xCqpCqz3HTg">
+      <img class="track-thumb" src="../images/album-covers/leaks/antichrist-2005-cover.jpg" alt="Antichrist (Original 2005 Version) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Antichrist (Original 2005 Version)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2003-2005</p>
+        <p class="track-note">Targets Michael Jackson, who is not mentioned in the <a href="../songs/death-of-slim-shady/antichrist.html">released version</a> on <em><a href="../releases/death-of-slim-shady.html">The Death of Slim Shady</a></em>.</p>
+        <p class="track-note">The first five bars of the opening verse were later reused in “<a href="../songs/death-of-slim-shady/renaissance.html">Renaissance</a>,” the opening track of <em>The Death of Slim Shady</em>.</p>
+        <p class="track-note">This version was reportedly considered for inclusion as one of the new tracks on <em><a href="../releases/curtain-call.html">Curtain Call: The Hits</a></em>.</p>
+        <p class="track-note">Joe Strange, a former Eminem engineer, stated that the first two verses were recorded in 2003 and the third in 2005. The 2003 version featured a different third verse, which has yet to surface.</p>
+        <p class="track-note">Strange stated that Eminem continued working on the song every year through 2008, during sessions for his shelved 2007 album and <em><a href="../releases/relapse.html">Relapse</a></em>, before revisiting it in 2012 during sessions for <em><a href="../releases/marshall-mathers-lp-2.html">The Marshall Mathers LP 2</a></em>. Versions from these sessions have yet to surface.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="tEEOce26088">
+      <img class="track-thumb" src="../images/album-covers/leaks/follow-me-cover.jpg" alt="Follow Me cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Follow Me</h2>
+        <p class="track-artist">Eminem feat. Nate Dogg</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded December 12, 2005</p>
+        <p class="track-note">Recorded less than a week after the release of <em><a href="../releases/curtain-call.html">Curtain Call: The Hits</a></em>.</p>
+        <p class="track-note">The last known collaboration between Eminem and Nate Dogg.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="vrxgFnU3RpY">
+      <img class="track-thumb" src="../images/album-covers/leaks/careful-what-you-wish-for.jpg" alt="Careful What You Wish For (2006 Version) [Unfinished] cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Careful What You Wish For (2006 Version / Unfinished)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2006</p>
+        <p class="track-note">Production is incomplete.</p>
+        <p class="track-note">The news intro differs from the <a href="../songs/relapse/careful-what-you-wish-for.html">version released in 2009</a>, being edited to sound as though Eminem is changing TV channels rather than tuning a radio.</p>
+        <p class="track-note">Eminem speaks over the instrumental before beginning his verse, a section cut from the released version.</p>
+        <p class="track-note">Features a news outro instead of ending abruptly after the final chorus, as the released version does.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="VPqQtTwwswo">
+      <img class="track-thumb" src="../images/album-covers/leaks/careful-what-you-wish-for.jpg" alt="Careful What You Wish For (2006 Version) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Careful What You Wish For (2006 Version / Finished)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2006</p>
+        <p class="track-note">Same version as the previous entry, but with finished production and an improved mix.</p>
+        <p class="track-note">Features a different mix from the <a href="../songs/relapse/careful-what-you-wish-for.html">version released in 2009</a>.</p>
+        <p class="track-note">Guitar plucks can be heard when Eminem mentions <em><a href="../releases/marshall-mathers-lp.html">The Marshall Mathers LP</a></em> and being a “sleeping pill addict” in the first verse, as well as after he says “you didn’t pray for me when I was local” in the second verse. These are absent from both the previous version and the released version.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="DkFckAltScI">
+      <img class="track-thumb" src="../images/album-covers/leaks/careful-what-you-wish-for.jpg" alt="Careful What You Wish For (Instrumental • 2006 Version) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Careful What You Wish For (Instrumental / 2006 Version)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2006</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="CnPWH3CBYEA">
+      <img class="track-thumb" src="../images/album-covers/leaks/detox-cover.jpg" alt="Jump Out cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Jump Out (Dr. Dre Reference)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Denaun Porter</p>
+        <p class="track-release">Recorded 2006</p>
+        <p class="track-note">Recorded in 2006 as a reference track for Dr. Dre during the <em>Detox</em> sessions.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="T1GYxp2Bz5k">
+      <img class="track-thumb" src="../images/album-covers/leaks/move-on-cover.jpg" alt="Move On cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Move On</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2006</p>
+        <p class="track-note">Written in memory of Eminem’s late best friend and D12 bandmate, Proof (DeShaun Dupree Holton), who was fatally shot on April 11, 2006.</p>
+        <p class="track-note">Commonly referred to as “Difficult” or “Dudey,” but UMG, on behalf of Interscope, <a href="../images/gallery/move-on-proof.jpg" data-note-image="Evidence listing the song title Move On">files the song under the title “Move On”</a>.</p>
+        <p class="track-note">Uploads of this song are currently being blocked by UMG on behalf of Interscope. The embedded video is an older upload from an unrelated YouTube channel.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="bVaZIbZY7Us">
+      <img class="track-thumb" src="../images/album-covers/leaks/apple-cover.jpg" alt="The Apple cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">The Apple</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2007</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="O7x7idw_ktI">
+      <img class="track-thumb" src="../images/album-covers/leaks/50-ways-cover.jpg" alt="50 Ways To Kill Your Lover cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">50 Ways To Kill Your Lover</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2007</p>
+        <p class="track-note">Samples “50 Ways to Leave Your Lover” by Paul Simon. Eminem had <a href="../samples/50-ways-to-leave-your-love-paul-simon.html">previously sampled the song on “Murder, Murder</a>,” from the <em><a href="../releases/slim-shady-ep.html">Slim Shady EP</a></em>, ten years earlier.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="5lb6e21vTig">
+      <img class="track-thumb" src="../images/album-covers/leaks/cut-back-cover.jpg" alt="Cut Back cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Cut Back</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2007</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="qFSY3Z7TK9k">
+      <img class="track-thumb" src="../images/album-covers/leaks/everything-cover.jpg" alt="Everything cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Everything</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2007</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="IDnl5CKNl1c">
+      <img class="track-thumb" src="../images/album-covers/leaks/i-get-money-remix-cover.jpg" alt="Get Money cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Get Money</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by N/A</p>
+        <p class="track-release">Recorded 2007</p>
+        <p class="track-note">A remix of 50 Cent’s “I Get Money,” released in June 2007.</p>
+        <p class="track-note">Commonly referred to as “I Get Money (Remix)” or “I Get Money (Freestyle),” but UMG, on behalf of Interscope, <a href="../images/gallery/get-money-proof.jpg" data-note-image="Evidence listing the song title Get Money">files the song under the title “Get Money.”</a></p>
+        <p class="track-note">Uploads of this song are currently being blocked by UMG on behalf of Interscope. The embedded video is an older upload from an unrelated YouTube channel.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="8PRFKlAU-8U">
+      <img class="track-thumb" src="../images/album-covers/leaks/goat-cover.jpg" alt="G.O.A.T. cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">G.O.A.T.</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2007</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="JUb7J9Fv0Uc">
+      <img class="track-thumb" src="../images/album-covers/leaks/hip-hop-shop-cover.jpg" alt="Hip-Hop Shop cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Hip-Hop Shop</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2007</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="features" data-video="a-zCSYubSxI">
+      <img class="track-thumb" src="../images/album-covers/leaks/i-can-be-cover.jpg" alt="I Can Be cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">I Can Be</h2>
+        <p class="track-artist">Helluva feat. Eminem</p>
+        <p class="track-release">2007</p>
+        <p class="track-note">Eminem originally recorded his part for T.I., who later gave the track to Helluva to finish.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="JopO1PWJzIw">
+      <img class="track-thumb" src="../images/album-covers/leaks/its-been-real-cover.jpg" alt="It’s Been Real cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">It’s Been Real</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded c. November-December 2007</p>
+        <p class="track-note">The beat interpolates Eminem’s “When I’m Gone.”</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="uoRlx2d1fkI">
+      <img class="track-thumb" src="../images/album-covers/leaks/my-darling-cover.jpg" alt="My Darling (2007 Version) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">My Darling (2007 Version)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2007</p>
+        <p class="track-note">Features an intro skit absent from the <a href="../songs/relapse/my-darling.html">version released in 2009</a>.</p>
+        <p class="track-note">Eminem performs the additional vocals by Dr. Dre heard in the released version.</p>
+        <p class="track-note">The ending of the skit (when Eminem wakes up to his alarm) was later reused in “<a href="../songs/death-of-slim-shady/brand-new-dance.html">Brand New Dance</a>,” released on <em><a href="../releases/death-of-slim-shady.html">The Death of Slim Shady</a></em>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="k-zoGl083jk">
+      <img class="track-thumb" src="../images/album-covers/leaks/my-darling-cover.jpg" alt="My Darling (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">My Darling (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2007</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="nEA1MzZAA3s">
+      <img class="track-thumb" src="../images/album-covers/leaks/syllables-cover.jpg" alt="Syllables cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Syllables</h2>
+        <p class="track-artist">Eminem feat. JAY-Z, Dr. Dre, 50 Cent, Stat Quo &amp; Ca$his</p>
+        <p class="track-producer">Produced by Dr. Dre &amp; Eminem</p>
+        <p class="track-release">Recorded 2007</p>
+        <p class="track-note">The project this song was recorded for is unknown. Some sources attribute it to Dr. Dre’s <em>Detox</em>, while others place it among sessions for Eminem’s shelved 2007 album. <a href="../images/gallery/syllables-proof.jpg" data-note-image="Evidence listing Syllables as an Eminem song">UMG, however, categorises it as an Eminem song</a>.</p>
+        <p class="track-note">Dr. Dre’s verse was written by Eminem.</p>
+        <p class="track-note">Stat Quo stated that the song was recorded the day after he and Eminem had an argument, which ultimately contributed to Stat Quo’s debut album not being released through Shady/Aftermath.</p>
+        <p class="track-note">Uploads of this song are currently being blocked by UMG on behalf of Interscope. The embedded video is an older upload from an unrelated YouTube channel.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="81hhmTk-Cks">
+      <img class="track-thumb" src="../images/album-covers/leaks/ballin-uncontrollably-cover.jpg" alt="Ballin’ Uncontrollably cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Ballin’ Uncontrollably</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2006 &amp; 2008</p>
+        <p class="track-note">Worked on in 2006 and 2008, although it is unknown which parts were recorded in each year or whether the entire song was re-recorded in 2008.</p>
+        <p class="track-note">Uploads of this song are currently being blocked by UMG on behalf of Interscope. The embedded video is an older upload from an unrelated YouTube channel.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="Np4Vo5jWXfk">
+      <img class="track-thumb" src="../images/album-covers/leaks/detroit-basketball-cover.jpg" alt="Detroit Basketball cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Detroit Basketball</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2008</p>
+        <p class="track-note">The first song Eminem wrote following his recovery from a near-fatal drug overdose.</p>
+        <p class="track-note">Eminem’s manager, Paul Rosenberg, thought the song was so bad that he worried Eminem may have suffered brain damage from the overdose.</p>
+        <p class="track-note">This version is just one of around 20 versions, according to Eminem and Paul Rosenberg. None of the other versions have leaked.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="SX95iGVbAng">
+      <img class="track-thumb" src="../images/album-covers/leaks/take-it-cover.jpg" alt="Take It cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Take It</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by F.B.T.</p>
+        <p class="track-release">Recorded 2001, 2003 &amp; 2008</p>
+        <p class="track-note">Eminem recorded the verse in 2001, the chorus in 2003, and the part where he says "Paul, I made this shit a long time ago, so I'm sorry" in 2008.</p>
+        <p class="track-note">The track was considered for inclusion on <em><a href="../releases/eminem-show.html">The Eminem Show (Expanded Edition)</a></em>, released in 2022, but was ultimately omitted.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="HDYEHK8J0oE">
+      <img class="track-thumb" src="../images/album-covers/leaks/wee-wee-cover.jpg" alt="Wee Wee cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Wee Wee</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2008</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="ezMYIkJ5o8k">
+      <img class="track-thumb" src="../images/album-covers/leaks/bagpipes-from-baghdad-cover.jpg" alt="Bagpipes from Baghdad (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Bagpipes from Baghdad (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre &amp; Trevor Lawrence Jr.</p>
+        <p class="track-release">Recorded 2008</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="o0vUByJI1TM">
+      <img class="track-thumb" src="../images/album-covers/leaks/de-ja-vu-instrumental-cover.jpg" alt="Deja Vu (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Déjà Vu (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre</p>
+        <p class="track-release">Recorded 2008</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="E0tDakmPWtk">
+      <img class="track-thumb" src="../images/album-covers/leaks/insane-cover.jpg" alt="Insane (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Insane (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre</p>
+        <p class="track-release">Recorded 2008</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="EzhO58BgeAM">
+      <img class="track-thumb" src="../images/album-covers/leaks/oh-no-cover.jpg" alt="Oh No cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Oh No</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre</p>
+        <p class="track-release">Recorded 2008</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="ylAA8lRgM8M">
+      <img class="track-thumb" src="../images/album-covers/leaks/same-song-and-dance-cover.jpg" alt="Same Song &amp; Dance (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Same Song &amp; Dance (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre &amp; Dawaun Parker</p>
+        <p class="track-release">Recorded 2008</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="GNkSZZrzA50">
+      <img class="track-thumb" src="../images/album-covers/leaks/back-and-forth-cover.jpg" alt="Back And Forth cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Back And Forth</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre, Mark Batson, Dawaun Parker &amp; Trevor Lawrence Jr.</p>
+        <p class="track-release">Recorded 2009</p>
+        <p class="track-note">Recorded during the early sessions for <em>Relapse 2</em>.</p>
+        <p class="track-note">An updated version, featuring alternate lyrics and additional production, was released in 2020 under the title “Discombobulated” on <em><a href="../releases/music-to-be-murdered-by.html">Music to Be Murdered By – Side B</a></em>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="9OS6vnoaVzc">
+      <img class="track-thumb" src="../images/album-covers/leaks/key-to-my-room-cover.jpg" alt="Key To My Room cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Key To My Room</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre</p>
+        <p class="track-release">Recorded 2009</p>
+        <p class="track-note">Recorded during the early sessions for <em>Relapse 2</em>. The file for this version was saved on July 2, 2009, although it is unknown whether this reflects the recording date, mixing date, or simply the date it was last saved following a minor alteration.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="6O_D8E5AxPY">
+      <img class="track-thumb" src="../images/album-covers/leaks/love-drunk-cover.jpg" alt="Love Drunk cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Love Drunk</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre</p>
+        <p class="track-release">Recorded 2009</p>
+        <p class="track-note">Recorded during the early sessions for <em>Relapse 2</em>.</p>
+        <p class="track-note">Serves as a sequel to <a href="../songs/relapse/same-song-and-dance.html">Same Song &amp; Dance</a>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="K3rr1Wv48Jc">
+      <img class="track-thumb" src="../images/album-covers/leaks/nut-up-cover.jpg" alt="Nut Up cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Nut Up</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Denaun Porter</p>
+        <p class="track-release">Recorded 2009</p>
+        <p class="track-note">Recorded during the summer <em>Relapse 2</em> sessions in Hawaii, where the sound began to evolve into what would become <em><a href="../releases/recovery.html">Recovery</a></em>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="6ju_6XeDxyg">
+      <img class="track-thumb" src="../images/album-covers/leaks/sexual-healing-cover.jpg" alt="Sexual Healing (Demo V1) [with Dr. Dre Reference] cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Sexual Healing (Demo V1) [with Dr. Dre Reference]</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre</p>
+        <p class="track-release">Recorded c. March-April 2009</p>
+        <p class="track-note">Recorded during the later <em><a href="../releases/relapse.html">Relapse</a></em> sessions, possibly for inclusion on <em>Relapse 2</em>.</p>
+        <p class="track-note">An altered version was released on <em><a href="../releases/curtain-call-2.html">Curtain Call 2</a></em> under the title “<a href="../songs/curtain-call-2/is-this-love-09.html">Is This Love (’09)</a>,” featuring 50 Cent using vocals he had originally recorded for “Sociopath.”</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="cS5amrZhQ9U">
+      <img class="track-thumb" src="../images/album-covers/leaks/sexual-healing-cover.jpg" alt="Sexual Healing (Demo V2) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Sexual Healing (Demo V2)</h2>
+        <p class="track-artist">Eminem feat. Dr. Dre</p>
+        <p class="track-producer">Produced by Dr. Dre</p>
+        <p class="track-release">Recorded c. March-April 2009</p>
+        <p class="track-note">Recorded during the later <em><a href="../releases/relapse.html">Relapse</a></em> sessions, possibly for inclusion on <em>Relapse 2</em>.</p>
+        <p class="track-note">An altered version was released on <em><a href="../releases/curtain-call-2.html">Curtain Call 2</a></em> under the title “<a href="../songs/curtain-call-2/is-this-love-09.html">Is This Love (’09)</a>,” featuring 50 Cent using vocals he had originally recorded for “Sociopath.”</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="xcryjWziDoA">
+      <img class="track-thumb" src="../images/album-covers/leaks/sociopath-cover.jpg" alt="Sociopath cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Sociopath</h2>
+        <p class="track-artist">Eminem feat. 50 Cent</p>
+        <p class="track-producer">Produced by Dr. Dre</p>
+        <p class="track-release">Recorded c. March-April 2009</p>
+        <p class="track-note">Recorded during the later <em><a href="../releases/relapse.html">Relapse</a></em> sessions, possibly for inclusion on <em>Relapse 2</em>.</p>
+        <p class="track-note">Production on this version is unfinished</p>
+        <p class="track-note">In October 2009, Eminem confirmed that the song was set to appear on <em>Relapse 2</em>, alongside tracks produced by Denaun Porter and Just Blaze. This version of the album eventually evolved into <em><a href="../releases/recovery.html">Recovery</a></em>, with “Sociopath” ultimately being omitted.</p>
+        <p class="track-note">50 Cent’s verse was officially released in 2022 on “<a href="../songs/curtain-call-2/is-this-love-09.html">Is This Love (’09)</a>,” from <em><a href="../releases/curtain-call-2.html">Curtain Call 2</a></em>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="CFGd0wo4GWg">
+      <img class="track-thumb" src="../images/album-covers/leaks/cocain-cover.jpg" alt="Cocain cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Cocain</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Salaam Remi</p>
+        <p class="track-release">Recorded 2009</p>
+        <p class="track-note">Production began during the <em>Relapse 2</em> sessions and continued into the sessions for what became <em><a href="../releases/recovery.html">Recovery</a></em>.</p>
+        <p class="track-note">Uploads of this song are currently being blocked by UMG on behalf of Interscope. The embedded video is an older upload from an unrelated YouTube channel.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="vidz3TG8VNg">
+      <img class="track-thumb" src="../images/album-covers/leaks/going-through-changes-cover.jpg" alt="Going Through Changes (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Going Through Changes (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Emile Haynie</p>
+        <p class="track-release">Recorded 2009</p>
+        <p class="track-note">Production began during the <em>Relapse 2</em> sessions, as was the case with numerous tracks on <em><a href="../releases/recovery.html">Recovery</a></em>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="IpAr6CAJCEI">
+      <img class="track-thumb" src="../images/album-covers/leaks/im-sorry.jpg" alt="I’m Sorry cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">I’m Sorry</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Just Blaze</p>
+        <p class="track-release">Recorded 2009</p>
+        <p class="track-note">The song is also known as “Seasons” due to an alternate, unreleased version that reportedly features the line “You change your mind with the seasons” instead of “You change your mind for no reason.”</p>
+        <p class="track-note">The song was reportedly omitted from <em><a href="../releases/recovery.html">Recovery</a></em> due to issues clearing the interpolation of Led Zeppelin’s “<a href="../gallery/stairway-to-heaven-led-zeppelin.html">Stairway to Heaven</a>.”</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="6uZ3IeoknTU">
+      <img class="track-thumb" src="../images/album-covers/leaks/so-bad-cover.jpg" alt="So Bad (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">So Bad (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre &amp; Nick Brongers</p>
+        <p class="track-release">Recorded 2009</p>
+        <p class="track-note">One of the last tracks produced by Dr. Dre during the <em>Relapse 2</em> sessions. The song is among a few sparking Eminem’s transition into what became <em><a href="../releases/recovery.html">Recovery</a></em>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="features" data-video="v3N5BnGuQ90">
+      <img class="track-thumb" src="../images/album-covers/leaks/detox-cover.jpg" alt="Topless cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Topless</h2>
+        <p class="track-artist">Dr. Dre feat. Nas, Eminem &amp; T.I.</p>
+        <p class="track-producer">Produced by DJ Khalil</p>
+        <p class="track-release">Recorded 2008 &amp; 2009</p>
+        <p class="track-note">Eminem’s verse was recorded in Hawaii in 2009.</p>
+        <p class="track-note">Eminem and T.I.’s verses serve as reference verses for Dr. Dre.</p>
+        <p class="track-note">This version is an edit combining multiple leaked versions. Eminem and T.I.’s verses leaked separately, and neither version featured a verse by Dr. Dre.</p>
+        <p class="track-note">Uploads of this song are currently being blocked by UMG on behalf of Interscope. The embedded video is an older upload from an unrelated YouTube channel.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="sB8M4SOR3g4">
+      <img class="track-thumb" src="../images/album-covers/leaks/fly-away-cover.jpg" alt="Fly Away cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Fly Away</h2>
+        <p class="track-artist">Eminem feat. Just Blaze</p>
+        <p class="track-producer">Produced by Just Blaze</p>
+        <p class="track-release">Recorded 2010</p>
+        <p class="track-note">Just Blaze’s part was recorded as a reference for a potential featured artist. Rihanna was considered for the track.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="LqaTQYCbXlU">
+      <img class="track-thumb" src="../images/album-covers/leaks/hit-me-with-your-best-shot-cover.jpg" alt="Hit Me With Your Best Shot cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Hit Me With Your Best Shot</h2>
+        <p class="track-artist">Eminem feat. D12</p>
+        <p class="track-producer">Produced by Honorable C.N.O.T.E.</p>
+        <p class="track-release">Recorded c. 2009–February 2010.</p>
+        <p class="track-note">Recorded alongside “<a href="../songs/feat/fame.html">Fame</a>” by D12. The two tracks are the first known Eminem–D12 collaborations recorded since Eminem got sober. They are also the last known Eminem–D12 collaborations, excluding the <a href="../songs/feat/devils-night-intro.html">intro</a> to <em>The Devil’s Night Mixtape</em>, which consists of a solo Eminem acapella.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="features" data-video="Ui-bci3HWIw">
+      <img class="track-thumb" src="../images/album-covers/leaks/hello-good-morning-remix.jpg" alt="Hello Good Morning (Remix) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Hello Good Morning (Remix)</h2>
+        <p class="track-artist">Diddy – Dirty Money feat. Eminem</p>
+        <p class="track-producer">Produced by Danja</p>
+        <p class="track-release">Recorded c. 2010</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="features" data-video="GDAmI4GQs88">
+      <img class="track-thumb" src="../images/album-covers/leaks/romans-revenge-demo-cover.jpg" alt="Roman’s Revenge (Demo) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Roman’s Revenge (Demo)</h2>
+        <p class="track-artist">Nicki Minaj feat. Eminem</p>
+        <p class="track-producer">Produced by Swizz Beatz</p>
+        <p class="track-release">Recorded 2010</p>
+        <p class="track-note">This version is often referred to as “I Feel Pretty” due to its hook.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="6c5tb5E0m1Q">
+      <img class="track-thumb" src="../images/album-covers/leaks/writers-block-instrumental-cover.jpg" alt="Writer’s Block (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Writer’s Block (Instrumental)</h2>
+        <p class="track-artist">Royce Da 5’9” feat. Eminem</p>
+        <p class="track-producer">Produced by Streetrunner &amp; Sarom</p>
+        <p class="track-release">Recorded 2010</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="BETASKB9DS8">
+      <img class="track-thumb" src="../images/album-covers/leaks/a-kiss-instrumental-cover.jpg" alt="A Kiss (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">A Kiss (Instrumental)</h2>
+        <p class="track-artist">Bad Meets Evil</p>
+        <p class="track-producer">Produced by Bangladesh</p>
+        <p class="track-release">Recorded 2011</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="oec83yqN9cA">
+      <img class="track-thumb" src="../images/album-covers/leaks/welcome-to-hell-instrumental-cover-2.jpg" alt="Welcome 2 Hell (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Welcome 2 Hell (Instrumental)</h2>
+        <p class="track-artist">Bad Meets Evil</p>
+        <p class="track-producer">Produced by Havoc</p>
+        <p class="track-release">Recorded 2010</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="features" data-video="yTSuWDi2o9I">
+      <img class="track-thumb" src="../images/album-covers/leaks/detox-cover.jpg" alt="Die Hard cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Die Hard</h2>
+        <p class="track-artist">Dr. Dre feat. Eminem</p>
+        <p class="track-producer">Produced by Danja</p>
+        <p class="track-release">Recorded 2010</p>
+        <p class="track-note">Partially aired during the Fight Camp pre-fight documentary for Pacquiao vs. Mosley on May 7, 2011.</p>
+        <p class="track-note">The full version has neither been released nor leaked. The version available on this page is an edited remaster of the TV broadcast.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="features" data-video="SRSld1ywzdA">
+      <img class="track-thumb" src="../images/album-covers/leaks/talk-to-me-cover.jpg" alt="Talk To Me cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Talk To Me</h2>
+        <p class="track-artist">Young Jeezy feat. Freddie Gibbs &amp; Eminem</p>
+        <p class="track-producer">Produced by Drumma Boy</p>
+        <p class="track-release">Recorded 2011</p>
+        <p class="track-note">Freddie Gibbs initially didn’t want to be featured on the song for several reasons: he didn’t like it, didn’t want to collaborate with someone he wasn’t affiliated with, and felt some resentment because Eminem had passed on the opportunity to sign him. However, he ultimately agreed out of respect for his superior, Young Jeezy.</p>
+        <p class="track-note">Jeezy had planned for Eminem to record a verse for the song, but work on it stopped after it leaked.</p>
+        <p class="track-note">Uploads of this song are currently being blocked by UMG on behalf of Def Jam. The embedded video is an older upload from an unrelated YouTube channel.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="H-eXp8x9vPA">
+      <img class="track-thumb" src="../images/album-covers/leaks/grow-some-baslls-cover.jpg" alt="Grow Some Balls (Instrumental w/ Hook) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Grow Some Balls (Instrumental w/ Hook)</h2>
+        <p class="track-artist">Joell Ortiz feat. Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre</p>
+        <p class="track-release">Recorded c. 2009-2012</p>
+        <p class="track-note">The original version featuring verses by Joell Ortiz has yet to surface.</p>
+        <p class="track-note">The date listed refers to the instrumental and hook, not Joell Ortiz’s vocals. It’s possible that the track was created before Ortiz got hold of it, rather than specifically for him, hence the broader date range.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="AzcKkao3Qho">
+      <img class="track-thumb" src="../images/album-covers/leaks/ritz-cover.jpg" alt="Ritz cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Ritz</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2013</p>
+        <p class="track-note">The song was reportedly omitted from <em><a href="../releases/marshall-mathers-lp-2.html">The Marshall Mathers LP 2</a></em> due to issues clearing the sample and interpolation of Taco’s “<a href="../gallery/puttin-on-the-ritz-taco.html">Puttin' On The Ritz</a>.”</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="jlLXzuHYbsQ">
+      <img class="track-thumb" src="../images/album-covers/leaks/stepping-stone-cover.jpg" alt="Stepping Stone (Demo Instrumental w/ Hook) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Stepping Stone (Demo Instrumental w/ Hook)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2014</p>
+        <p class="track-note">The <a href="../songs/kamikaze/stepping-stone.html">finished version</a> of the song was officially released in 2018 on <em><a href="../releases/kamikaze.html">Kamikaze</a></em>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="j9ARJHRH9WQ">
+      <img class="track-thumb" src="../images/album-covers/leaks/twisted-cover.jpg" alt="I’m Twisted cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">I’m Twisted</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Illadaproducer</p>
+        <p class="track-release">Recorded 2017</p>
+        <p class="track-note">Features an open verse. Rumors claim Eminem sent the track to André 3000 to fill the verse, but he declined.</p>
+        <p class="track-note">The bass line interpolates “<a href="../gallery/come-together-the-beatles.html">Come Together</a>” by the Beatles.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="zBxAjCbFHX8">
+      <img class="track-thumb" src="../images/album-covers/leaks/freak-cover.jpg" alt="Freak cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Freak</h2>
+        <p class="track-artist">Eminem, Anderson .Paak &amp; Westside Boogie</p>
+        <p class="track-producer">Produced by Denaun Porter</p>
+        <p class="track-release">Recorded 2017</p>
+        <p class="track-note">A snippet of the song was first heard in the film <em><a href="../gallery/bodied-official-trailer.html">Bodied</a></em>. It went unreleased after the film’s soundtrack was shelved.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="features" data-video="niHzb091f-Q">
+      <img class="track-thumb" src="../images/album-covers/leaks/bang-early-version-cover.jpg" alt="Bang (Early Version) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Bang (Early Version)</h2>
+        <p class="track-artist">Conway The Machine feat. Eminem</p>
+        <p class="track-producer">Produced by Beat Butcha &amp; Daringa</p>
+        <p class="track-release">Recorded 2018</p>
+        <p class="track-note">Does not feature the beat switch heard in the <a href="../songs/feat/bang.html">released version</a>.</p>
+        <p class="track-note">Features alternate lyrics in which Eminem disses Revolt (the TV network) and pays tribute to the late Mac Miller. See Revolt’s social media response to the song and Eminem’s reply [<a href="../images/gallery/revolt-eminem-posts.jpg" data-note-image="Revolt’s social media response and Eminem’s reply" aria-label="View Revolt’s response and Eminem’s reply">here</a>].</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="4rYyXqkZNKo">
+      <img class="track-thumb" src="../images/album-covers/leaks/good-guy-cover.jpg" alt="Good Guy (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Good Guy (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Illadaproducer</p>
+        <p class="track-release">Recorded 2018</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="w2U5ZNsQ1o8">
+      <img class="track-thumb" src="../images/album-covers/leaks/greatest-cover.jpg" alt="Greatest (Alternate Lyric) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Greatest (Alternate Lyric)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Mike WILL Made-It</p>
+        <p class="track-release">Recorded 2018</p>
+        <p class="track-note">Has a slightly different intro than the <a href="../songs/kamikaze/greatest.html">released version</a>: Eminem says “They can eat a dick” instead of “Eat a fuckin' dick.”</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="4UlJjMDBX7I">
+      <img class="track-thumb" src="../images/album-covers/leaks/marshal-powers-cover.jpg" alt="Marshall Powers cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Marshall Powers</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre</p>
+        <p class="track-release">Recorded 2018</p>
+        <p class="track-note">Was at one point planned as the opening track on <em><a href="../releases/kamikaze.html">Kamikaze</a></em>, but was scrapped because Dr. Dre felt it went “a little far.”</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="features">
+      <img class="track-thumb" src="../images/album-covers/leaks/what-if-cover.jpg" alt="What If I Was Gay? cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">What If I Was Gay?</h2>
+        <p class="track-artist">Joyner Lucas feat. Eminem</p>
+        <p class="track-producer">Produced by Boi-1da</p>
+        <p class="track-release">Recorded c. 2017-February 2018</p>
+        <p class="track-note">Joyner Lucas sent the song to Eminem along with “<a href="../songs/kamikaze/lucky-you.html">Lucky You</a>.” “What If I Was Gay?” was intended for Joyner Lucas’ <em>ADHD</em>, but was omitted from the album after it leaked.</p>
+        <p class="track-note">Although Eminem has referred to the song as “What If?” and stated that it was intended for Joyner’s album, UMG catalogs it as an <a href="../images/gallery/what-if-proof.jpg" data-note-image="Evidence listing What If I Was Gay as an Eminem song">Eminem song under the title “What If I Was Gay?”</a></p>
+        <p class="track-note">The song has been blocked and removed from YouTube by UMG, but it can still be <a href="../gallery/what-if-i-was-gay-joyner-lucas.html">streamed on X</a>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="features">
+      <img class="track-thumb" src="../images/album-covers/leaks/what-if-cover.jpg" alt="What If I Was Gay? (V2) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">What If I Was Gay? (V2)</h2>
+        <p class="track-artist">Joyner Lucas feat. Eminem</p>
+        <p class="track-producer">Produced by Boi-1da</p>
+        <p class="track-release">Recorded c. 2017-February 2018</p>
+        <p class="track-note">This version has an alternate Eminem verse.</p>
+        <p class="track-note">The song has been blocked and removed from YouTube by UMG, but it can still be <a href="../gallery/what-if-i-was-gay-v2-joyner-lucas.html">streamed on X</a>.</p>      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="fupXdAfq8Gg">
+      <img class="track-thumb" src="../images/album-covers/leaks/kill-shot-instrumental-cover.jpg" alt="Killshot (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Killshot (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Illadaproducer</p>
+        <p class="track-release">Recorded 2018</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="gIo9W3PI7kA">
+      <img class="track-thumb" src="../images/album-covers/leaks/darkness-demo-cover.jpg" alt="Darkness (Early Version) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Darkness (Early Version)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem &amp; Royce Da 5’9”</p>
+        <p class="track-release">Recorded 2019</p>
+        <p class="track-note">Features an earlier version of the instrumental, before the <a href="../samples/the-sound-of-silence-nouela.html">Nouela vocal sample</a> was added.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="SxRD8fxqxNA">
+      <img class="track-thumb" src="../images/album-covers/leaks/book-of-rhymes-cover.jpg" alt="Book Of Rhymes (Alternate Lyric) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Book Of Rhymes (Alternate Lyric)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem &amp; Illadaproducer</p>
+        <p class="track-release">Recorded 2019</p>
+        <p class="track-note">Features static and an alternate line referencing Kim: “What happened to Slim? He used to rap about Kim.”</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="7uWGYPLgIrE">
+      <img class="track-thumb" src="../images/album-covers/leaks/little-engine-cover.jpg" alt="Little Engine (Alternate Lyrics) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Little Engine (Alternate Lyrics)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre, Dawaun Parker, Erik “Blu2th” Griggs &amp; Trevor Lawrence Jr.</p>
+        <p class="track-release">Recorded 2019</p>
+        <p class="track-note">Features alternate lyrics in the third verse.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="ORXrFFfakh8">
+      <img class="track-thumb" src="../images/album-covers/leaks/no-regrets-cover.jpg" alt="No Regrets (Reference Version) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">No Regrets (Reference Version)</h2>
+        <p class="track-artist">Eminem feat. Jim Lavigne</p>
+        <p class="track-producer">Produced by d.a. got that dope</p>
+        <p class="track-release">Recorded 2019</p>
+        <p class="track-note">Features a reference hook performed by Jim Lavigne and alternate lyrics in the second verse.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="i8JqEiNBLew">
+      <img class="track-thumb" src="../images/album-covers/leaks/unaccommodating-cover.jpg" alt="Unaccommodating (Guest Verse with Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Unaccommodating (Guest Verse with Instrumental)</h2>
+        <p class="track-artist">Eminem feat. Young M.A</p>
+        <p class="track-producer">Produced by Tim Suby</p>
+        <p class="track-release">Recorded 2019</p>
+        <p class="track-note">Features Young M.A’s vocals only.</p>
+        <p class="track-note">The Instrumental is unfinished.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="hijUNp_JcUE">
+      <img class="track-thumb" src="../images/album-covers/leaks/yah-yah-cover.jpg" alt="Yah Yah (Early Version) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Yah Yah (Early Version)</h2>
+        <p class="track-artist">Eminem feat. Royce Da 5’9”, Q-Tip, Black Thought &amp; Denaun</p>
+        <p class="track-producer">Produced by Denaun Porter</p>
+        <p class="track-release">Recorded 2019</p>
+        <p class="track-note">Does not include the Busta Rhymes vocal sample and is missing part of Royce’s intro.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="3DHKdGfZ4kE">
+      <img class="track-thumb" src="../images/album-covers/leaks/you-gon-learn-instrumental-cover.jpg" alt="You Gon’ Learn (Alternate Lyric) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">You Gon’ Learn (Alternate Lyric)</h2>
+        <p class="track-artist">Eminem feat. Royce Da 5’9”</p>
+        <p class="track-producer">Produced by Royce Da 5’9”</p>
+        <p class="track-release">Recorded 2019</p>
+        <p class="track-note">Features a direct diss aimed at Tee Grizzley, which was changed to a more subliminal reference in the released version. Eminem says “I am too volatile for Tee Grizzley to bear” instead of “I am too volatile and too grizzly to bear.”</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="b-VoK245RJw">
+      <img class="track-thumb" src="../images/album-covers/leaks/you-gon-learn-instrumental-cover.jpg" alt="You Gon’ Learn (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">You Gon’ Learn (Instrumental)</h2>
+        <p class="track-artist">Eminem feat. Royce Da 5’9”</p>
+        <p class="track-producer">Produced by Royce Da 5’9”</p>
+        <p class="track-release">Recorded 2019</p>
+        <p class="track-note">The instrumental is missing sound effects — gunshots, etc.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="XC0XBNh05vU">
+      <img class="track-thumb" src="../images/album-covers/leaks/Discombobulated-cover.jpg" alt="Discombobulated (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Discombobulated (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre, Mark Batson, Dawaun Parker, Trevor Lawrence Jr., Black Bethoven, S1 &amp; Lonestarrmuzik</p>
+        <p class="track-release">Recorded 2009 &amp; c. 2020</p>
+        <p class="track-note">Production began during the <em><a href="../releases/relapse.html">Relapse</a></em> sessions in 2009 and resumed c. 2020 during the extended sessions for <em><a href="../releases/music-to-be-murdered-by.html">Music to Be Murdered By</a></em>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="tOdNGRlsdzE">
+      <img class="track-thumb" src="../images/album-covers/leaks/favorite-bitch-cover.jpg" alt="Favorite Bitch (Reference Version) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Favorite Bitch (Reference Version)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by BlackNailz &amp; MJ Nichols</p>
+        <p class="track-release">Recorded 2020</p>
+        <p class="track-note">Features a reference hook by Sly Pyper, which Ty Dolla $ign later re-recorded for the <a href="../songs/music-to-be-murdered-by/favorite-bitch.html">released version</a>.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="L6tcNTveoa8">
+      <img class="track-thumb" src="../images/album-covers/leaks/gnat-cover.jpg" alt="Gnat (Alternate Lyric) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Gnat (Alternate Lyric)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by d.a. got that dope</p>
+        <p class="track-release">Recorded 2020</p>
+        <p class="track-note">Features approximately two seconds of vinyl crackle before the beat drops, as well as delay on Eminem’s closing words. Neither is present in the <a href="../songs/music-to-be-murdered-by/gnat.html">released version</a>.</p>
+        <p class="track-note">Features an alternate line: “But I might need that Hydrochloroquine ’cause these bars are like” instead of “But I might need that Hydrochloroquine ’cause I got that.”</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="jxBtggfEh6A">
+      <img class="track-thumb" src="../images/album-covers/leaks/gnat-cover.jpg" alt="Gnat (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Gnat (Instrumental)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by d.a. got that dope</p>
+        <p class="track-release">Recorded 2020</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="instrumental" data-video="M3o0xPqHl30">
+      <img class="track-thumb" src="../images/album-covers/leaks/gospel-cover.jpg" alt="Gospel (Instrumental) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Gospel (Instrumental)</h2>
+        <p class="track-artist">Dr. Dre feat. Eminem</p>
+        <p class="track-producer">Produced by Dr. Dre &amp; Listen2KÖACH</p>
+        <p class="track-release">Recorded 2020</p>
+        <p class="track-note">This is an earlier version of the one used for the <a href="../songs/feat/gospel.html">official release</a>. It’s almost identical, with only a few minor differences.</p>
+        <p class="track-note">The song was recorded alongside the Eminem track “<a href="../songs/music-to-be-murdered-by/guns-blazing.html">Guns Blazing</a>.” The two songs were later traded, with “Guns Blazing” originally intended for Dr. Dre’s Grand Theft Auto project and “Gospel” for the deluxe version of Eminem’s <em><a href="../releases/music-to-be-murdered-by.html">Music To Be Murdered By</a></em>. Eminem requested “Guns Blazing,” stating, “it fit the theme of [my] album a little better.”</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="vUmAKHZzdrs">
+      <img class="track-thumb" src="../images/album-covers/leaks/killer-cover.jpg" alt="Killer (Demo) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Killer (Demo)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by d.a. got that dope</p>
+        <p class="track-release">Recorded 2020</p>
+        <p class="track-note">Features several differences from the <a href="../songs/music-to-be-murdered-by/killer.html">released version</a>, including demo vocal takes and alternate lyrics.</p>
+      </div>
+    </article>
+    <article class="track-card" data-category="main" data-video="Sszw5ibdApA">
+      <img class="track-thumb" src="../images/album-covers/leaks/tone-deaf-cover.jpg" alt="Tone Deaf (Early Version) cover" loading="lazy">
+      <div class="track-meta">
+        <h2 class="track-title">Tone Deaf (Early Version)</h2>
+        <p class="track-artist">Eminem</p>
+        <p class="track-producer">Produced by Eminem</p>
+        <p class="track-release">Recorded 2020</p>
+        <p class="track-note">Features an earlier version of the instrumental, a slightly longer outro, and a tribute to Pop Smoke instead of King Von.</p>
+      </div>
+    </article>
+  </section>
+
+  <div class="singles-container playlist-container" id="collectionPlayer" aria-label="Main collection player">
+    <div class="player-divider" aria-hidden="true"></div>
+    <div class="section-heading" id="collectionPlayerHeading">Music Player</div>
+    <div class="playlist-panel">
+      <div class="video-player open playlist-player">
+        <iframe class="playlist-embed" id="collectionPlaylistPlayer" src="about:blank" title="Now Playing" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="now-playing-controls">
+        <button class="now-playing-btn" id="collectionPrevBtn" type="button" aria-label="Previous track">⏮</button>
+        <div class="now-playing-title" id="collectionNowPlayingTitle">Choose a track</div>
+        <button class="now-playing-btn" id="collectionNextBtn" type="button" aria-label="Next track">⏭</button>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<dialog class="note-image-dialog" id="noteImageDialog" aria-label="Song title evidence">
+  <div class="note-image-frame">
+    <button type="button" class="note-image-close" aria-label="Close image">&times;</button>
+    <img src="../images/gallery/move-on-proof.jpg" alt="Evidence listing the song title Move On">
+  </div>
+</dialog>
+<script src="/header.js"></script>
+<script>
+(() => {
+  const pageNote = document.querySelector('.page-note');
+  const pageNoteSummary = pageNote.querySelector('summary');
+  const pageNotePreview = pageNote.querySelector('.page-note-preview');
+  const pageNoteLess = pageNote.querySelector('.page-note-less');
+  const pageNoteText = pageNotePreview.textContent.trim();
+  const pageNoteWords = pageNoteText.split(/\s+/);
+
+  const updatePageNotePreview = () => {
+    if (pageNote.open) return;
+    const lineHeight = parseFloat(getComputedStyle(pageNoteSummary).lineHeight);
+    let low = 0;
+    let high = pageNoteWords.length;
+    while (low < high) {
+      const middle = Math.ceil((low + high) / 2);
+      pageNotePreview.textContent = pageNoteWords.slice(0, middle).join(' ');
+      if (pageNoteSummary.getBoundingClientRect().height <= lineHeight * 2 + 0.5) {
+        low = middle;
+      } else {
+        high = middle - 1;
+      }
+    }
+    pageNotePreview.textContent = pageNoteWords.slice(0, low).join(' ');
+  };
+
+  pageNote.addEventListener('toggle', () => {
+    if (pageNote.open) {
+      pageNotePreview.textContent = pageNoteText;
+    } else {
+      updatePageNotePreview();
+    }
+  });
+  pageNoteLess.addEventListener('click', () => {
+    pageNote.open = false;
+    pageNoteSummary.focus();
+  });
+  updatePageNotePreview();
+  if (typeof ResizeObserver === 'function') {
+    let previousWidth = pageNote.getBoundingClientRect().width;
+    new ResizeObserver((entries) => {
+      const width = entries[0].contentRect.width;
+      if (width !== previousWidth) {
+        previousWidth = width;
+        updatePageNotePreview();
+      }
+    }).observe(pageNote);
+  } else {
+    window.addEventListener('resize', updatePageNotePreview);
+  }
+  if (document.fonts) document.fonts.ready.then(updatePageNotePreview);
+
+  const proofDialog = document.getElementById('noteImageDialog');
+  if (proofDialog && typeof proofDialog.showModal === 'function') {
+    const proofImage = proofDialog.querySelector('img');
+    document.querySelectorAll('[data-note-image]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        proofImage.src = link.href;
+        proofImage.alt = link.dataset.noteImage;
+        proofDialog.setAttribute('aria-label', link.dataset.noteImage);
+        proofDialog.showModal();
+      });
+    });
+    proofDialog.querySelector('.note-image-close').addEventListener('click', () => proofDialog.close());
+    proofDialog.addEventListener('click', (event) => {
+      if (event.target === proofDialog) proofDialog.close();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && proofDialog.open) proofDialog.close();
+    });
+  }
+
+  const filterButtons = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
+  const trackCards = Array.from(document.querySelectorAll('.track-card'));
+  if (!filterButtons.length || !trackCards.length) return;
+  const mobileDetails = window.matchMedia('(max-width: 720px)');
+  const cardsWithoutNotes = [];
+
+  const toggleDetails = (card) => {
+    const showing = card.classList.toggle('show-details');
+    const toggle = card.querySelector('.track-toggle');
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', String(showing));
+      toggle.classList.toggle('open', showing);
+    }
+    card.setAttribute('aria-pressed', String(showing));
+  };
+
+  trackCards.forEach((card) => {
+    const meta = card.querySelector('.track-meta');
+    const title = meta ? meta.querySelector('.track-title') : null;
+    if (!meta || !title) return;
+    const notes = Array.from(meta.children).filter((el) => el.classList.contains('track-note'));
+    if (!notes.length) card.classList.add('mobile-details-only');
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'track-toggle';
+    toggle.setAttribute('aria-label', 'Toggle track details');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.textContent = '▾';
+    toggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      toggleDetails(card);
+    });
+    toggle.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
+    });
+
+    const titleRow = document.createElement('div');
+    titleRow.className = 'track-title-row';
+    title.parentNode.insertBefore(titleRow, title);
+    titleRow.append(title, toggle);
+
+    if (notes.length) {
+      const details = document.createElement('div');
+      details.className = 'track-details';
+      notes.forEach((node) => details.appendChild(node));
+      meta.appendChild(details);
+    }
+
+    if (notes.length) {
+      card.setAttribute('role', 'button');
+      card.tabIndex = 0;
+      card.setAttribute('aria-pressed', 'false');
+    } else {
+      cardsWithoutNotes.push({ card, meta, toggle });
+    }
+    card.addEventListener('click', (event) => {
+      if (!notes.length && !card.classList.contains('has-mobile-details')) return;
+      const target = event.target;
+      if (target.closest('a') || target.closest('.track-play-btn') || target.closest('.track-toggle')) return;
+      toggleDetails(card);
+    });
+    card.addEventListener('keydown', (event) => {
+      if (!notes.length && !card.classList.contains('has-mobile-details')) return;
+      if (event.target !== card) return;
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleDetails(card);
+      }
+    });
+  });
+
+  const updateMobileDetails = () => {
+    const candidates = cardsWithoutNotes
+      .filter(({ card }) => !mobileDetails.matches || !card.hidden)
+      .map((entry) => ({ ...entry, wasOpen: entry.card.classList.contains('show-details') }));
+
+    candidates.forEach(({ card }) => {
+      card.classList.remove('has-mobile-details', 'show-details');
+      card.removeAttribute('role');
+      card.removeAttribute('tabindex');
+      card.removeAttribute('aria-pressed');
+    });
+
+    const results = candidates.map((entry) => ({
+      ...entry,
+      needsDetails: mobileDetails.matches && Array.from(
+        entry.meta.querySelectorAll('.track-title, .track-artist, .track-producer, .track-release')
+      ).some((line) => line.scrollWidth > line.clientWidth),
+    }));
+
+    results.forEach(({ card, toggle, wasOpen, needsDetails }) => {
+      const open = needsDetails && wasOpen;
+      card.classList.toggle('has-mobile-details', needsDetails);
+      card.classList.toggle('show-details', open);
+      toggle.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      if (needsDetails) {
+        card.setAttribute('role', 'button');
+        card.tabIndex = 0;
+        card.setAttribute('aria-pressed', String(open));
+      }
+    });
+  };
+
+  const applyFilter = (filter) => {
+    filterButtons.forEach((button) => {
+      button.classList.toggle('is-active', button.dataset.filter === filter);
+    });
+    trackCards.forEach((card) => {
+      card.hidden = filter !== 'all' && card.dataset.category !== filter;
+      card.classList.toggle('is-hidden-by-filter', card.hidden);
+    });
+    updateMobileDetails();
+    if (window.refreshCollectionPlayer) window.refreshCollectionPlayer();
+  };
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => applyFilter(button.dataset.filter || 'all'));
+  });
+
+  applyFilter('all');
+  window.addEventListener('resize', updateMobileDetails);
+  if (document.fonts) document.fonts.ready.then(updateMobileDetails);
+})();
+</script>
+<script src="../scripts/collection-floating-player.js"></script>
+</body>
+</html>

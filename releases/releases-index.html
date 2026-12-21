@@ -27,8 +27,8 @@
     .card a:hover{color:#E21C21}
     .card h3 + ul + h3{margin-top:12px}
     .col{display:flex;flex-direction:column;gap:1rem}
-    .coming-item{display:flex;align-items:center;justify-content:flex-start;gap:6px;color:#8f8f8f}
-    .coming-soon{
+    .badge-item{display:flex;align-items:center;justify-content:flex-start;gap:6px}
+    .new-badge{
       display:inline-block;
       background:#fff;
       color:#111;
@@ -40,10 +40,8 @@
       letter-spacing:.06em;
       line-height:1.4;
       white-space:nowrap;
+      transform:rotate(2deg);
     }
-    .coming-soon.left{transform:rotate(-2deg)}
-    .coming-soon.slight-right{transform:rotate(2deg)}
-    .muted-item{color:#8f8f8f}
   </style>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -102,8 +100,7 @@
             <li><a href="../collections/non-album-tracks.html">Non-Album Tracks</a></li>
             <li><a href="../collections/songs-featuring-eminem.html">Songs Featuring Eminem</a></li>
             <li><a href="../collections/instrumentals.html">Instrumentals</a></li>
-            <li class="coming-item"><span class="muted-item">Acapellas</span><span class="coming-soon left">COMING SOON</span></li>
-            <li class="coming-item"><span class="muted-item">Leaks</span><span class="coming-soon slight-right">COMING SOON</span></li>
+            <li class="badge-item"><a href="../collections/officially-unreleased.html">Officially Unreleased</a><span class="new-badge">New</span></li>
           </ul>
         </section>
 

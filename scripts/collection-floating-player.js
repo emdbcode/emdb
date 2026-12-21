@@ -5,8 +5,8 @@
   const cards = Array.from(document.querySelectorAll('.track-card'));
   const isBeatlesSongPage = window.location.pathname.startsWith('/beatles-project/songs/');
   if (!cards.length && !isBeatlesSongPage) return;
-  const inlineRatingsEnabled = true;
-  const editableRatingsEnabled = true;
+  const inlineRatingsEnabled = !document.querySelector('[data-ratings-disabled]');
+  const editableRatingsEnabled = inlineRatingsEnabled;
 
   const styleId = 'collection-floating-player-style';
   if (!document.getElementById(styleId)) {
@@ -501,6 +501,7 @@
   let headerTrack = null;
   let currentTrack = null;
   let isPlaying = false;
+  let playerFrameLoaded = false;
   let playbackRequestId = 0;
   let activePointerId = null;
   let dragOffsetX = 0;
@@ -586,7 +587,7 @@
   playerHeading.addEventListener('pointercancel', endPlayerDrag);
   window.addEventListener('resize', keepFloatingInViewport);
 
-  const makeAutoplaySrc = (src, autoplay) => {
+  const makeAutoplaySrc = (src, autoplay, startSeconds = null) => {
     if (!src) return '';
     const cleaned = src
       .replace(/([?&])autoplay=1(&|$)/, '$1')
@@ -595,6 +596,7 @@
       .replace(/[?&]$/, '');
     const params = [];
     if (autoplay) params.push('autoplay=1');
+    if (startSeconds !== null) params.push(`start=${startSeconds}`);
     params.push('enablejsapi=1');
     if (window.location && window.location.origin && window.location.origin !== 'null') {
       params.push(`origin=${encodeURIComponent(window.location.origin)}`);
@@ -937,7 +939,8 @@
     });
   }
 
-  const getVisibleTracks = () => tracks.filter((track) => !track.card.hidden && track.songHref);
+  const hasTrackSource = (track) => Boolean(track?.songHref || track?.card.dataset.video?.trim());
+  const getVisibleTracks = () => tracks.filter((track) => !track.card.hidden && hasTrackSource(track));
 
   const extractVideoSrcFromSongPage = (html, pageUrl) => {
     const parser = new DOMParser();
@@ -965,7 +968,7 @@
   };
 
   const loadTrackVideoSrc = async (track) => {
-    if (!track || !track.songHref) return '';
+    if (!hasTrackSource(track)) return '';
     if (track.src) return track.src;
     if (track.loadingPromise) return track.loadingPromise;
 
@@ -1062,8 +1065,8 @@
     nextBtn.disabled = currentIndex >= visibleTracks.length - 1;
   };
 
-  const openTrack = async (track, autoplay = true) => {
-    if (!track || !track.songHref) return;
+  const openTrack = async (track, autoplay = true, startSeconds = null) => {
+    if (!hasTrackSource(track)) return;
 
     const requestId = ++playbackRequestId;
     const button = track.playButton;
@@ -1109,10 +1112,11 @@
     const videoId = getVideoIdFromSrc(src);
     const frameReadyForApi = playerFrame.src && playerFrame.src !== 'about:blank';
 
-    if (frameReadyForApi && videoId) {
+    if (startSeconds === null && track.songHref && frameReadyForApi && videoId) {
       postPlayerCommand(autoplay ? 'loadVideoById' : 'cueVideoById', [videoId]);
     } else {
-      playerFrame.src = makeAutoplaySrc(src, autoplay);
+      playerFrameLoaded = false;
+      playerFrame.src = makeAutoplaySrc(src, autoplay, startSeconds);
     }
 
     currentTrack = track;
@@ -1206,7 +1210,10 @@
     syncControls();
   };
 
-  playerFrame.addEventListener('load', bindPlayerStateListener);
+  playerFrame.addEventListener('load', () => {
+    playerFrameLoaded = true;
+    bindPlayerStateListener();
+  });
   window.addEventListener('message', handlePlayerMessage);
 
   cards.forEach((card) => {
@@ -1233,7 +1240,7 @@
     playButton.className = 'track-play-btn';
     playButton.textContent = 'Play';
     playButton.setAttribute('aria-label', `Play ${titleText}`);
-    if (!songHref) {
+    if (!hasTrackSource({ card, songHref })) {
       playButton.disabled = true;
     }
     if (mediaCol) {
@@ -1241,20 +1248,23 @@
     }
 
     const meta = card.querySelector('.track-meta');
-    const ratingRow = document.createElement('div');
-    ratingRow.className = 'track-inline-ratings';
-    ratingRow.innerHTML = `
-      <span class="track-inline-rating overall" aria-label="Overall rating">
-        <span class="star">★</span>
-        <span class="value">-</span>
-      </span>
-      <span class="track-inline-rating user" aria-label="Your rating">
-        <span class="star">★</span>
-        <span class="value">-</span>
-      </span>
-    `;
-    if (meta) {
-      meta.appendChild(ratingRow);
+    let ratingRow = null;
+    if (inlineRatingsEnabled) {
+      ratingRow = document.createElement('div');
+      ratingRow.className = 'track-inline-ratings';
+      ratingRow.innerHTML = `
+        <span class="track-inline-rating overall" aria-label="Overall rating">
+          <span class="star">★</span>
+          <span class="value">-</span>
+        </span>
+        <span class="track-inline-rating user" aria-label="Your rating">
+          <span class="star">★</span>
+          <span class="value">-</span>
+        </span>
+      `;
+      if (meta) {
+        meta.appendChild(ratingRow);
+      }
     }
 
     const track = {
@@ -1285,7 +1295,7 @@
     playButton.addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
-      if (!track.songHref) return;
+      if (!hasTrackSource(track)) return;
 
       if (currentTrack && currentTrack.card === track.card && isPlaying) {
         pauseCurrentTrack();
@@ -1304,6 +1314,25 @@
       if (event.key === 'Enter' || event.key === ' ') {
         event.stopPropagation();
       }
+    });
+
+    card.querySelectorAll('[data-player-start]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const value = link.dataset.playerStart;
+        if (!/^\d+$/.test(value) || !hasTrackSource(track)) return;
+        const startSeconds = Number(value);
+        if (!Number.isSafeInteger(startSeconds)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        setCollapsed(false);
+
+        if (currentTrack && currentTrack.card === track.card && isPlaying && playerFrameLoaded) {
+          playbackRequestId += 1;
+          postPlayerCommand('seekTo', [startSeconds, true]);
+        } else {
+          void openTrack(track, true, startSeconds);
+        }
+      });
     });
   });
 
@@ -1383,6 +1412,7 @@
     });
     closeButton?.addEventListener('click', () => {
       playbackRequestId += 1;
+      playerFrameLoaded = false;
       playerFrame.src = 'about:blank';
       currentTrack = null;
       isPlaying = false;
@@ -1447,6 +1477,7 @@
   if (tracks[0]) {
     void loadTrackVideoSrc(tracks[0]).then((src) => {
       if (!src || currentTrack) return;
+      playerFrameLoaded = false;
       playerFrame.src = makeAutoplaySrc(src, false);
       playerFrame.title = tracks[0].title;
     }).catch(() => {
