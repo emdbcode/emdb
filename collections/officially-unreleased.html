@@ -277,6 +277,11 @@ body {
   display: flex;
 }
 
+.track-title,
+.track-producer {
+  overflow-wrap: anywhere;
+}
+
 .track-title {
   font-size: 16px;
   font-weight: 600;
@@ -284,11 +289,9 @@ body {
   min-width: 0;
 }
 
-.track-title,
 .track-artist,
 .track-album,
 .track-release,
-.track-producer,
 .track-note,
 .promo-note {
   display: block;
@@ -298,11 +301,9 @@ body {
   white-space: nowrap;
 }
 
-.track-card.show-details .track-title,
 .track-card.show-details .track-artist,
 .track-card.show-details .track-album,
 .track-card.show-details .track-release,
-.track-card.show-details .track-producer,
 .track-card.show-details .track-note,
 .track-card.show-details .promo-note {
   overflow: visible;
@@ -2344,7 +2345,9 @@ details:not([open]) > summary.promo-summary:focus {
 
     const details = document.createElement('div');
     details.className = 'track-details';
-    Array.from(meta.children).filter((node) => node !== titleRow).forEach((node) => details.appendChild(node));
+    Array.from(meta.children)
+      .filter((node) => node !== titleRow && !node.matches('.track-artist, .track-producer, .track-release'))
+      .forEach((node) => details.appendChild(node));
     meta.appendChild(details);
 
     card.setAttribute('role', 'button');
