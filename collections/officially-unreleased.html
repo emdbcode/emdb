@@ -227,6 +227,10 @@ body {
   padding-right: 36px;
 }
 
+.track-card.show-details .track-meta {
+  justify-content: flex-start;
+}
+
 .track-title-row {
   display: block;
   width: 100%;
@@ -255,10 +259,6 @@ body {
 
 .track-toggle.open {
   transform: translateY(-50%) rotate(180deg);
-}
-
-.track-card.mobile-details-only .track-toggle {
-  display: none;
 }
 
 .track-toggle:hover,
@@ -704,7 +704,6 @@ details:not([open]) > summary.promo-summary:focus {
 }
 
 @media (max-width: 720px){
-  .track-card.mobile-details-only.has-mobile-details .track-toggle { display: inline-flex; }
   .playlist-embed { height: 320px; }
   .now-playing-controls { gap: 8px; }
   .now-playing-btn { font-size: 18px; width: 28px; height: 28px; }
@@ -2308,8 +2307,6 @@ details:not([open]) > summary.promo-summary:focus {
   const filterButtons = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
   const trackCards = Array.from(document.querySelectorAll('.track-card'));
   if (!filterButtons.length || !trackCards.length) return;
-  const mobileDetails = window.matchMedia('(max-width: 720px)');
-  const cardsWithoutNotes = [];
 
   const toggleDetails = (card) => {
     const showing = card.classList.toggle('show-details');
@@ -2325,8 +2322,6 @@ details:not([open]) > summary.promo-summary:focus {
     const meta = card.querySelector('.track-meta');
     const title = meta ? meta.querySelector('.track-title') : null;
     if (!meta || !title) return;
-    const notes = Array.from(meta.children).filter((el) => el.classList.contains('track-note'));
-    if (!notes.length) card.classList.add('mobile-details-only');
 
     const toggle = document.createElement('button');
     toggle.type = 'button';
@@ -2347,28 +2342,20 @@ details:not([open]) > summary.promo-summary:focus {
     title.parentNode.insertBefore(titleRow, title);
     titleRow.append(title, toggle);
 
-    if (notes.length) {
-      const details = document.createElement('div');
-      details.className = 'track-details';
-      notes.forEach((node) => details.appendChild(node));
-      meta.appendChild(details);
-    }
+    const details = document.createElement('div');
+    details.className = 'track-details';
+    Array.from(meta.children).filter((node) => node !== titleRow).forEach((node) => details.appendChild(node));
+    meta.appendChild(details);
 
-    if (notes.length) {
-      card.setAttribute('role', 'button');
-      card.tabIndex = 0;
-      card.setAttribute('aria-pressed', 'false');
-    } else {
-      cardsWithoutNotes.push({ card, meta, toggle });
-    }
+    card.setAttribute('role', 'button');
+    card.tabIndex = 0;
+    card.setAttribute('aria-pressed', 'false');
     card.addEventListener('click', (event) => {
-      if (!notes.length && !card.classList.contains('has-mobile-details')) return;
       const target = event.target;
       if (target.closest('a') || target.closest('.track-play-btn') || target.closest('.track-toggle')) return;
       toggleDetails(card);
     });
     card.addEventListener('keydown', (event) => {
-      if (!notes.length && !card.classList.contains('has-mobile-details')) return;
       if (event.target !== card) return;
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
@@ -2376,39 +2363,6 @@ details:not([open]) > summary.promo-summary:focus {
       }
     });
   });
-
-  const updateMobileDetails = () => {
-    const candidates = cardsWithoutNotes
-      .filter(({ card }) => !mobileDetails.matches || !card.hidden)
-      .map((entry) => ({ ...entry, wasOpen: entry.card.classList.contains('show-details') }));
-
-    candidates.forEach(({ card }) => {
-      card.classList.remove('has-mobile-details', 'show-details');
-      card.removeAttribute('role');
-      card.removeAttribute('tabindex');
-      card.removeAttribute('aria-pressed');
-    });
-
-    const results = candidates.map((entry) => ({
-      ...entry,
-      needsDetails: mobileDetails.matches && Array.from(
-        entry.meta.querySelectorAll('.track-title, .track-artist, .track-producer, .track-release')
-      ).some((line) => line.scrollWidth > line.clientWidth),
-    }));
-
-    results.forEach(({ card, toggle, wasOpen, needsDetails }) => {
-      const open = needsDetails && wasOpen;
-      card.classList.toggle('has-mobile-details', needsDetails);
-      card.classList.toggle('show-details', open);
-      toggle.classList.toggle('open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      if (needsDetails) {
-        card.setAttribute('role', 'button');
-        card.tabIndex = 0;
-        card.setAttribute('aria-pressed', String(open));
-      }
-    });
-  };
 
   const applyFilter = (filter) => {
     filterButtons.forEach((button) => {
@@ -2418,7 +2372,6 @@ details:not([open]) > summary.promo-summary:focus {
       card.hidden = filter !== 'all' && card.dataset.category !== filter;
       card.classList.toggle('is-hidden-by-filter', card.hidden);
     });
-    updateMobileDetails();
     if (window.refreshCollectionPlayer) window.refreshCollectionPlayer();
   };
 
@@ -2427,8 +2380,6 @@ details:not([open]) > summary.promo-summary:focus {
   });
 
   applyFilter('all');
-  window.addEventListener('resize', updateMobileDetails);
-  if (document.fonts) document.fonts.ready.then(updateMobileDetails);
 })();
 </script>
 <script src="../scripts/collection-floating-player.js"></script>
