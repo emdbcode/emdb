@@ -137,6 +137,12 @@ body {
   align-items: center;
 }
 
+.filter-link-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .filter-btn {
   display: inline-flex;
   align-items: center;
@@ -151,6 +157,7 @@ body {
   transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
   min-width: 0;
   white-space: nowrap;
+  text-decoration: none;
 }
 
 .filter-btn:hover {
@@ -380,6 +387,9 @@ details:not([open]) > summary.promo-summary:focus {
     font-size: 11px;
     max-width: 48%;
   }
+  .filter-link-group .filter-btn {
+    max-width: none;
+  }
   .filter-btn[data-filter="collab"] {
     max-width: 52%;
   }
@@ -588,6 +598,7 @@ details:not([open]) > summary.promo-summary:focus {
       <button class="filter-btn" data-filter="with-d12-promo" type="button"><span class="filter-label">with D12 Promo (†)</span></button>
       <button class="filter-btn" data-filter="bme" type="button"><span class="filter-label">Bad Meets Evil</span></button>
       <button class="filter-btn" data-filter="all" type="button"><span class="filter-label">All</span></button>
+      <span class="filter-link-group"><span aria-hidden="true">•</span><a class="filter-btn" href="singles-featuring-eminem.html">Featuring Eminem</a></span>
     </div>
   </header>
 
@@ -3502,7 +3513,7 @@ details:not([open]) > summary.promo-summary:focus {
 
 
   (() => {
-    const buttons = document.querySelectorAll('.filter-btn');
+    const buttons = document.querySelectorAll('button.filter-btn[data-filter]');
     const cards = Array.from(document.querySelectorAll('.track-card'));
     const trackList = document.querySelector('.track-list');
     const nonAlbumHref = '/collections/non-album-tracks.html';

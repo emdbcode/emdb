@@ -19,12 +19,19 @@
     body{margin:0;background:#0b0b0b;color:#E21C21;font-family:Arial,Helvetica,sans-serif}
     .releases-page{max-width:980px;margin:2rem auto;padding:1rem}
     .page-title{font-size:clamp(24px,4vw,34px);margin:0 0 1rem;color:#eaeaea}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;align-items:stretch}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:stretch}
     .card{background:#151515;border:1px solid #222;padding:14px;border-radius:8px}
     .card h3{margin:0 0 .5rem;font-size:15px}
     .card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
     .card a{color:#eaeaea;text-decoration:none}
     .card a:hover{color:#E21C21}
+    .album-list a{display:block;position:relative;transition:padding 160ms ease}
+    .album-list a:hover,.album-list a:focus-visible{padding:7px 0 7px 42px}
+    .album-list img{position:absolute;left:0;top:50%;transform:translateY(-50%);width:32px;height:32px;object-fit:cover;border-radius:4px;opacity:0;transition:opacity 160ms ease}
+    .album-list a:hover img,.album-list a:focus-visible img{opacity:1}
+    @media (prefers-reduced-motion:reduce){
+      .album-list a,.album-list img{transition:none}
+    }
     .card h3 + ul + h3{margin-top:12px}
     .col{display:flex;flex-direction:column;gap:1rem}
     .badge-item{display:flex;align-items:center;justify-content:flex-start;gap:6px}
@@ -41,6 +48,10 @@
       line-height:1.4;
       white-space:nowrap;
       transform:rotate(2deg);
+    }
+    @media (max-width:640px){
+      .grid{grid-template-columns:minmax(0,1fr)}
+      .album-list{display:none}
     }
   </style>
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -64,53 +75,52 @@
     <h1 class="page-title">Discography</h1>
 
     <div class="grid">
-      <section class="card">
+      <section class="card album-list">
         <ul>
-          <li><a href="infinite.html">Infinite</a></li>
-          <li><a href="slim-shady-ep.html">Slim Shady EP</a></li>
-          <li><a href="slim-shady-lp.html">The Slim Shady LP</a></li>
-          <li><a href="marshall-mathers-lp.html">The Marshall Mathers LP</a></li>
-          <li><a href="devils-night.html">Devil's Night</a></li>
-          <li><a href="eminem-show.html">The Eminem Show</a></li>
-          <li><a href="8-mile-soundtrack.html">8 Mile (Soundtrack)</a></li>
-          <li><a href="d12-world.html">D12 World</a></li>
-          <li><a href="encore.html">Encore</a></li>
-          <li><a href="curtain-call.html">Curtain Call: The Hits</a></li>
-          <li><a href="re-up.html">The Re-Up</a></li>
-          <li><a href="relapse.html">Relapse</a></li>
-          <li><a href="recovery.html">Recovery</a></li>
-          <li><a href="hell-the-sequel.html">Hell: The Sequel</a></li>
-          <li><a href="marshall-mathers-lp-2.html">The Marshall Mathers LP 2</a></li>
-          <li><a href="shadyxv.html">SHADYXV</a></li>
-          <li><a href="southpaw-soundtrack.html">Southpaw (Soundtrack)</a></li>
-          <li><a href="revival.html">Revival</a></li>
-          <li><a href="kamikaze.html">Kamikaze</a></li>
-          <li><a href="music-to-be-murdered-by.html">Music To Be Murdered By</a></li>
-          <li><a href="curtain-call-2.html">Curtain Call 2</a></li>
-          <li><a href="fortnite-radio.html">Fortnite Radio</a></li>
-          <li><a href="death-of-slim-shady.html">The Death Of Slim Shady</a></li>
-          <li><a href="stans-soundtrack.html">STANS (Soundtrack)</a></li>
-          <li><a href="infinite-ep.html">Infinite EP</a></li>
+          <li><a href="infinite.html"><img src="../images/album-covers-tn/infinite/infinite-cover.jpg" alt="" loading="lazy">Infinite</a></li>
+          <li><a href="slim-shady-ep.html"><img src="../images/album-covers-tn/slim-shady-ep/slim-shady-ep-cover.jpg" alt="" loading="lazy">Slim Shady EP</a></li>
+          <li><a href="slim-shady-lp.html"><img src="../images/album-covers-tn/slim-shady-lp/slim-shady-lp-cover.jpg" alt="" loading="lazy">The Slim Shady LP</a></li>
+          <li><a href="marshall-mathers-lp.html"><img src="../images/album-covers-tn/marshall-mathers-lp/marshall-mathers-lp-cover.jpg" alt="" loading="lazy">The Marshall Mathers LP</a></li>
+          <li><a href="devils-night.html"><img src="../images/album-covers-tn/devils-night/devils-night-cover.jpg" alt="" loading="lazy">Devil's Night</a></li>
+          <li><a href="eminem-show.html"><img src="../images/album-covers-tn/eminem-show/eminem-show-cover.jpg" alt="" loading="lazy">The Eminem Show</a></li>
+          <li><a href="8-mile-soundtrack.html"><img src="../images/album-covers-tn/8-mile/8-mile-cover.jpg" alt="" loading="lazy">8 Mile (Soundtrack)</a></li>
+          <li><a href="d12-world.html"><img src="../images/album-covers-tn/d12-world/d12-world-cover.jpg" alt="" loading="lazy">D12 World</a></li>
+          <li><a href="encore.html"><img src="../images/album-covers-tn/encore/encore-cover.jpg" alt="" loading="lazy">Encore</a></li>
+          <li><a href="curtain-call.html"><img src="../images/album-covers-tn/curtain-call/curtain-call-cover.jpg" alt="" loading="lazy">Curtain Call: The Hits</a></li>
+          <li><a href="re-up.html"><img src="../images/album-covers-tn/re-up/re-up-cover.jpg" alt="" loading="lazy">The Re-Up</a></li>
+          <li><a href="relapse.html"><img src="../images/album-covers-tn/relapse/relapse-cover.jpg" alt="" loading="lazy">Relapse</a></li>
+          <li><a href="recovery.html"><img src="../images/album-covers-tn/recovery/recovery-cover.jpg" alt="" loading="lazy">Recovery</a></li>
+          <li><a href="hell-the-sequel.html"><img src="../images/album-covers-tn/hell-the-sequel/hell-the-sequel-cover.jpg" alt="" loading="lazy">Hell: The Sequel</a></li>
+          <li><a href="marshall-mathers-lp-2.html"><img src="../images/album-covers-tn/marshall-mathers-lp-2/marshall-mathers-lp-2-cover.jpg" alt="" loading="lazy">The Marshall Mathers LP 2</a></li>
+          <li><a href="shadyxv.html"><img src="../images/album-covers-tn/shady-xv/shady-xv-cover.jpg" alt="" loading="lazy">SHADYXV</a></li>
+          <li><a href="southpaw-soundtrack.html"><img src="../images/album-covers-tn/southpaw/southpaw-cover.jpg" alt="" loading="lazy">Southpaw (Soundtrack)</a></li>
+          <li><a href="revival.html"><img src="../images/album-covers-tn/revival/revival-cover.jpg" alt="" loading="lazy">Revival</a></li>
+          <li><a href="kamikaze.html"><img src="../images/album-covers-tn/kamikaze/kamikaze-cover.jpg" alt="" loading="lazy">Kamikaze</a></li>
+          <li><a href="music-to-be-murdered-by.html"><img src="../images/album-covers-tn/music-to-be-murdered-by/music-to-be-murdered-by-cover.jpg" alt="" loading="lazy">Music To Be Murdered By</a></li>
+          <li><a href="curtain-call-2.html"><img src="../images/album-covers-tn/curtain-call-2/curtain-call-2-cover.jpg" alt="" loading="lazy">Curtain Call 2</a></li>
+          <li><a href="fortnite-radio.html"><img src="../images/album-covers/non-album/fortnite-radio-cover.jpg" alt="" loading="lazy">Fortnite Radio</a></li>
+          <li><a href="death-of-slim-shady.html"><img src="../images/album-covers-tn/death-of-slim-shady/death-of-slim-shady-cover.jpg" alt="" loading="lazy">The Death Of Slim Shady</a></li>
+          <li><a href="stans-soundtrack.html"><img src="../images/album-covers/non-album/stans-cover.jpg" alt="" loading="lazy">STANS (Soundtrack)</a></li>
+          <li><a href="infinite-ep.html"><img src="../images/album-covers/non-album/infinite-ep.jpg" alt="" loading="lazy">Infinite EP</a></li>
         </ul>
       </section>
 
       <div class="col">
         <section class="card">
           <ul>
-            <li><a href="../collections/non-album-tracks.html">Non-Album Tracks</a></li>
-            <li><a href="../collections/songs-featuring-eminem.html">Songs Featuring Eminem</a></li>
-            <li><a href="../collections/instrumentals.html">Instrumentals</a></li>
-            <li class="badge-item"><a href="../collections/officially-unreleased.html">Officially Unreleased</a><span class="new-badge">New</span></li>
+            <li><a href="../collections/albums-discography.html">Albums Discography</a></li>
+            <li><a href="../collections/singles-discography.html">Singles Discography</a></li>
+            <li><a href="../collections/production-discography.html">Production Discography</a></li>
+            <li><a href="../collections/demos-early-releases.html">Demos &amp; Early Releases</a></li>
           </ul>
         </section>
 
         <section class="card">
           <ul>
-            <li><a href="../collections/albums-discography.html">Albums Discography</a></li>
-            <li><a href="../collections/singles-discography.html">Singles Discography</a></li>
-            <li><a href="../collections/singles-featuring-eminem.html">Singles Featuring Eminem</a></li>
-            <li><a href="../collections/production-discography.html">Production Discography</a></li>
-            <li><a href="../collections/demos-early-releases.html">Demos &amp; Early Releases</a></li>
+            <li><a href="../collections/non-album-tracks.html">Non-Album Tracks</a></li>
+            <li><a href="../collections/songs-featuring-eminem.html">Songs Featuring Eminem</a></li>
+            <li><a href="../collections/instrumentals.html">Instrumentals</a></li>
+            <li class="badge-item"><a href="../collections/officially-unreleased.html">Officially Unreleased</a><span class="new-badge">New</span></li>
           </ul>
         </section>
 
