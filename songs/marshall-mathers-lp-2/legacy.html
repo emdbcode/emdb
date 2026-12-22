@@ -38,7 +38,6 @@ body {
   width: 100%;
   max-width: 292px;
   aspect-ratio: 1 / 1;
-      cursor: pointer;
   margin-top: 18px;
   border-radius: 6px;
   overflow: hidden;
@@ -841,9 +840,6 @@ body {
 
   gtag('config', 'G-J923YYWH3R');
 </script>
-<link rel="stylesheet" href="/scripts/cover-pagination.css">
-<script src="/beatles-project/cover-swipe.js"></script>
-<script src="/scripts/cover-pagination.js"></script>
 </head>
 <body>
 <div id="site-header"></div>
@@ -939,7 +935,13 @@ body {
   
   </div>
 
-
+<div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
+    <h3 style="color:#fff;margin:0 0 0.5rem 0;">Trivia</h3>
+    <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
+      <li>“Legacy” was featured as a theme at WrestleMania XXX.</li>
+      <li>The song’s three verses trace Eminem’s development from an anxious, socially isolated child who struggled with bullying and his father’s absence, to a teenager who found confidence through discovering rap and songwriting, and finally to an established artist who embraces his individuality and takes pride in his legacy.</li>
+    </ul>
+  </div>
   
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
     <h3 style="color:#fff;margin:0 0 0.5rem 0;">Words from Eminem</h3>
@@ -982,23 +984,6 @@ body {
 
 <script>
   
-
-  // Album cover rotator for song header (click to cycle covers)
-    (function setupSongCoverRotator(){
-    const albumUrls = [
-      '/images/album-covers/marshall-mathers-lp-2/marshall-mathers-lp-2-cover.jpg',
-      '/images/album-covers/marshall-mathers-lp-2/legacy-cover.jpg'
-    ];
-    let currentIndex = 0;
-    const albumDiv = document.getElementById('songCover');
-    if (!albumDiv) return;
-    const albumImg = albumDiv.querySelector('img');
-    if (!albumImg) return;
-    window.setupExistingCoverPagination(albumDiv, albumUrls, () => {
-      currentIndex = (currentIndex + 1) % albumUrls.length;
-      albumImg.src = albumUrls[currentIndex];
-    });
-  })();
 
   // TRACKLIST TOGGLE — toggle open class and update arrow glyphs
   (function setupTrackToggles(){
