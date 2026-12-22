@@ -757,6 +757,9 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
 
   gtag('config', 'G-J923YYWH3R');
 </script>
+<link rel="stylesheet" href="/scripts/cover-pagination.css">
+<script src="/beatles-project/cover-swipe.js"></script>
+<script src="/scripts/cover-pagination.js"></script>
 </head>
 <body>
 <div id="site-header"></div>
@@ -1258,7 +1261,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
   let currentIndex8M = 0;
   const albumDiv8M = document.getElementById("albumSingle8M");
   const albumImg8M = albumDiv8M.querySelector("img");
-  albumDiv8M.addEventListener("click", () => {
+  window.setupExistingCoverPagination(albumDiv8M, albumUrls8M, () => {
     currentIndex8M = (currentIndex8M + 1) % albumUrls8M.length;
     albumImg8M.src = albumUrls8M[currentIndex8M];
   });

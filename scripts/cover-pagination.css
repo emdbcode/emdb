@@ -1,0 +1,38 @@
+.emdb-cover-pagination {
+  display: flex;
+  justify-content: center;
+  height: 12px;
+  margin: -6px 0 -12px;
+  transform: translateY(5px);
+}
+.emdb-cover-pagination button {
+  display: grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #777;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+.emdb-cover-pagination button[aria-pressed="true"] { color: #fff; }
+.emdb-cover-pagination button:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: -2px;
+  border-radius: 50%;
+}
+.emdb-cover-column {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 292px;
+}
+.emdb-cover-column .emdb-cover-pagination {
+  transform: translateY(11px);
+}

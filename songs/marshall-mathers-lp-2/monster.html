@@ -17,6 +17,7 @@
   <meta name="twitter:description" content="Details, credits, and ratings for ’The Monster’.">
   <meta name="twitter:image" content="https://emdb.pro/images/album-covers/marshall-mathers-lp-2/the-monster-cover.jpg">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/scripts/cover-pagination.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.2/dist/umd/supabase.min.js"></script>
 
 <style>
@@ -50,7 +51,6 @@ body {
   object-fit: cover;
   display: block;
 }
-
 /* inline song video matching cover width */
 .song-video {
   width: 100%;
@@ -860,6 +860,7 @@ body {
       <div class="album-single" id="songCover">
         <img src="/images/album-covers/marshall-mathers-lp-2/monster-cover.jpg" alt="The Monster cover">
       </div>
+      <div class="emdb-cover-pagination" id="coverPagination" role="group" aria-label="Cover selection"></div>
       <button class="play-btn" id="playBtn" aria-expanded="false" aria-controls="songVideo">▶︎ Play</button>
       <div class="song-video" id="songVideo" data-video="ZDXXi19_7iE" aria-hidden="true"></div>
       <div class="ratings-container" style="margin-top:0px;">
@@ -1013,25 +1014,20 @@ And then literally Rihanna posted something on Twitter saying like “#Monster.�
 
 <div id="site-footer"></div>
 
+<script src="/beatles-project/cover-swipe.js"></script>
+<script src="/scripts/cover-pagination.js"></script>
 <script>
   
 
   // Album cover rotator for song header (click to cycle covers)
-  (function setupSongCoverRotator(){
-    const albumUrls = [
-      '/images/album-covers/marshall-mathers-lp-2/monster-cover.jpg',
-      '/images/album-covers/marshall-mathers-lp-2/marshall-mathers-lp-2-cover.jpg'
-    ];
-    let currentIndex = 0;
-    const albumDiv = document.getElementById('songCover');
-    if (!albumDiv) return;
-    const albumImg = albumDiv.querySelector('img');
-    if (!albumImg) return;
-    albumDiv.addEventListener('click', () => {
-      currentIndex = (currentIndex + 1) % albumUrls.length;
-      albumImg.src = albumUrls[currentIndex];
-    });
-  })();
+  window.setupCoverPagination(
+    document.getElementById('songCover'),
+    document.getElementById('coverPagination'),
+    [
+      { src: '/images/album-covers/marshall-mathers-lp-2/monster-cover.jpg', alt: 'The Monster single cover' },
+      { src: '/images/album-covers/marshall-mathers-lp-2/marshall-mathers-lp-2-cover.jpg', alt: 'The Marshall Mathers LP 2 cover' }
+    ]
+  );
 
   // TRACKLIST TOGGLE — toggle open class and update arrow glyphs
   (function setupTrackToggles(){

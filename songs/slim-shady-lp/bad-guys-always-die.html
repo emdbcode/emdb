@@ -848,6 +848,9 @@ body {
 
   gtag('config', 'G-J923YYWH3R');
 </script>
+<link rel="stylesheet" href="/scripts/cover-pagination.css">
+<script src="/beatles-project/cover-swipe.js"></script>
+<script src="/scripts/cover-pagination.js"></script>
 </head>
 <body>
 <div id="site-header"></div>
@@ -1078,7 +1081,7 @@ body {
       currentIndex = (currentIndex + 1) % albumUrls.length;
       applyIndex();
     }
-    albumDiv.addEventListener('click', next);
+    window.setupExistingCoverPagination(albumDiv, albumUrls, next);
   })();
 
   // TRACKLIST TOGGLE — toggle open class and update arrow glyphs

@@ -825,6 +825,9 @@ body {
 
   gtag('config', 'G-J923YYWH3R');
 </script>
+<link rel="stylesheet" href="/scripts/cover-pagination.css">
+<script src="/beatles-project/cover-swipe.js"></script>
+<script src="/scripts/cover-pagination.js"></script>
 </head>
 <body>
 <div id="site-header"></div>
@@ -1047,7 +1050,7 @@ body {
     if (!albumDiv) return;
     const albumImg = albumDiv.querySelector('img');
     if (!albumImg) return;
-    albumDiv.addEventListener('click', () => {
+    window.setupExistingCoverPagination(albumDiv, albumUrls, () => {
       currentIndex = (currentIndex + 1) % albumUrls.length;
       albumImg.src = albumUrls[currentIndex];
     });

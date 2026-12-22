@@ -17,6 +17,7 @@
 <meta name="twitter:description" content="Every Eminem release — explore, rate, review.">
 <meta name="twitter:image" content="https://emdb.pro/images/album-covers/music-to-be-murdered-by/music-to-be-murdered-by-cover.jpg">
 <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="/scripts/cover-pagination.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.2/dist/umd/supabase.min.js"></script>
 
 <style>
@@ -43,6 +44,17 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+.album-cover-column {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 292px;
+}
+.album-cover-column .emdb-cover-pagination {
+  transform: translateY(11px);
 }
 
 /* ALBUM COVER + INFO CONTAINER */
@@ -769,8 +781,11 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
   <button class="share-action" id="copy-share">Copy link</button>
 </div>
 
-    <div class="album-single" id="albumSingleEncore">
-      <img src="../images/album-covers/music-to-be-murdered-by/music-to-be-murdered-by-cover.jpg" alt="Music To Be Murdered By cover">
+    <div class="album-cover-column">
+      <div class="album-single" id="albumSingleEncore">
+        <img src="../images/album-covers/music-to-be-murdered-by/music-to-be-murdered-by-cover.jpg" alt="Music To Be Murdered By cover">
+      </div>
+      <div class="emdb-cover-pagination" id="coverPagination" role="group" aria-label="Cover selection"></div>
     </div>
     <div class="release-info">
       <div class="album-title">
@@ -1188,6 +1203,8 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
 
 <div id="site-footer"></div>
 
+<script src="/beatles-project/cover-swipe.js"></script>
+<script src="/scripts/cover-pagination.js"></script>
 <script>
   // COVER CLICK SWITCH
   const albumUrlsEncore = [
@@ -1197,13 +1214,11 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
     "../images/album-covers/music-to-be-murdered-by/music-to-be-murdered-by_4-cover.jpg",
     "../images/album-covers/music-to-be-murdered-by/music-to-be-murdered-by_5-cover.jpg"
   ];
-  let currentIndexEncore = 0;
-  const albumDivEncore = document.getElementById("albumSingleEncore");
-  const albumImgEncore = albumDivEncore.querySelector("img");
-  albumDivEncore.addEventListener("click", () => {
-    currentIndexEncore = (currentIndexEncore + 1) % albumUrlsEncore.length;
-    albumImgEncore.src = albumUrlsEncore[currentIndexEncore];
-  });
+  window.setupCoverPagination(
+    document.getElementById("albumSingleEncore"),
+    document.getElementById("coverPagination"),
+    albumUrlsEncore.map((src) => ({ src, alt: "Music To Be Murdered By cover" }))
+  );
 
   // TRACKLIST TOGGLE — toggle open class and update arrow glyphs
   (function setupTrackToggles(){
