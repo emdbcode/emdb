@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Eminem Instrumentals | EMDb</title>
+<link rel="canonical" href="https://emdb.pro/collections/instrumentals.html">
+<meta name="description" content="Explore Eminem's instrumentals. Play every officially released instrumental by, featuring or produced by Eminem.">
 <meta property="og:title" content="Eminem Instrumentals | EMDb">
 <meta property="og:description" content="Explore officially released Eminem instrumentals.">
 <meta property="og:image" content="https://emdb.pro/images/gallery/discog-singles.jpg">
@@ -15,6 +17,7 @@
 <meta name="twitter:description" content="Explore officially released Eminem instrumentals.">
 <meta name="twitter:image" content="https://emdb.pro/images/gallery/discog-singles.jpg">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <style>
 body {
   margin: 0;
@@ -575,8 +578,14 @@ body {
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" data-track-menu inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Instrumentals</strong></a></h2>
+  </div>
+</nav>
 <main class="non-album-page">
   <header>
     <h1 class="page-title">Instrumentals</h1>
@@ -1177,7 +1186,7 @@ body {
         </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <a href="/songs/non-album/i-remember.html">I Remember (Dedicated To Whitey Ford)</a>
+            <a href="/songs/non-album/i-remember.html">I Remember (Dedicated To Whitey Ford) [Instrumental]</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Eminem</p>
@@ -2987,6 +2996,7 @@ body {
   const tracks = [];
   let currentTrack = null;
   let isPlaying = false;
+  let playerFrameHasVideo = false;
   let activePointerId = null;
   let dragOffsetX = 0;
   let dragOffsetY = 0;
@@ -3091,6 +3101,16 @@ body {
     return `${cleaned}${cleaned.includes('?') ? '&' : '?'}${params.join('&')}`;
   };
 
+  const replacePlayerFrame = (src) => {
+    // Reinserting the iframe loads the new src without adding a Back-button entry.
+    const parent = playerFrame.parentNode;
+    const next = playerFrame.nextSibling;
+    parent.removeChild(playerFrame);
+    playerFrame.src = src;
+    parent.insertBefore(playerFrame, next);
+    playerFrameHasVideo = src !== 'about:blank';
+  };
+
   const postPlayerCommand = (funcName, args = []) => {
     try {
       playerFrame.contentWindow?.postMessage(JSON.stringify({
@@ -3185,14 +3205,12 @@ body {
     if (!track || !track.src) return;
     const showPlayer = !playerSection.classList.contains('is-floating');
     const videoId = getVideoIdFromSrc(track.src);
-    const frameReadyForApi = playerFrame.src && playerFrame.src !== 'about:blank';
+    const frameReadyForApi = playerFrameHasVideo;
 
     if (frameReadyForApi && videoId && !forceFrameLoad) {
       postPlayerCommand(autoplay ? 'loadVideoById' : 'cueVideoById', [videoId]);
     } else {
-      // First load boots the player; subsequent track switches use API commands
-      // so browser Back does not walk through iframe src history.
-      playerFrame.src = makeAutoplaySrc(track.src, autoplay);
+      replacePlayerFrame(makeAutoplaySrc(track.src, autoplay));
     }
 
     currentTrack = track;
@@ -3308,7 +3326,7 @@ body {
     if (event.pointerType === 'touch') expandCollapsedBar(event);
   });
   closeBtn.addEventListener('click', () => {
-    playerFrame.src = 'about:blank';
+    replacePlayerFrame('about:blank');
     currentTrack = null;
     isPlaying = false;
     playerTitle.textContent = 'Choose a track';
@@ -3344,7 +3362,7 @@ body {
   syncControls();
 })();
 </script>
-
+<script src="/scripts/song-section-menu.js"></script>
 
 </body>
 </html>

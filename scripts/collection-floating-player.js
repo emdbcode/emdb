@@ -570,6 +570,7 @@
   let currentTrack = null;
   let isPlaying = false;
   let playerFrameLoaded = false;
+  let playerFrameHasVideo = Boolean(playerFrame.src && playerFrame.src !== 'about:blank');
   let playbackRequestId = 0;
   let activePointerId = null;
   let dragOffsetX = 0;
@@ -677,6 +678,20 @@
       params.push(`origin=${encodeURIComponent(window.location.origin)}`);
     }
     return `${cleaned}${cleaned.includes('?') ? '&' : '?'}${params.join('&')}`;
+  };
+
+  const navigatePlayerFrame = (src) => {
+    if (isCollectionPage && playerFrame.parentNode) {
+      // Reinserting the iframe loads the new src without adding a Back-button entry.
+      const parent = playerFrame.parentNode;
+      const next = playerFrame.nextSibling;
+      parent.removeChild(playerFrame);
+      playerFrame.src = src;
+      parent.insertBefore(playerFrame, next);
+    } else {
+      playerFrame.src = src;
+    }
+    playerFrameHasVideo = src !== 'about:blank';
   };
 
   const postPlayerCommand = (funcName, args = []) => {
@@ -1185,13 +1200,13 @@
 
     if (autoplay) document.dispatchEvent(new Event('collection-player-play'));
     const videoId = getVideoIdFromSrc(src);
-    const frameReadyForApi = playerFrame.src && playerFrame.src !== 'about:blank';
+    const frameReadyForApi = playerFrameHasVideo;
 
     if (startSeconds === null && track.songHref && frameReadyForApi && videoId) {
       postPlayerCommand(autoplay ? 'loadVideoById' : 'cueVideoById', [videoId]);
     } else {
       playerFrameLoaded = false;
-      playerFrame.src = makeAutoplaySrc(src, autoplay, startSeconds);
+      navigatePlayerFrame(makeAutoplaySrc(src, autoplay, startSeconds));
     }
 
     currentTrack = track;
@@ -1512,7 +1527,7 @@
     closeButton?.addEventListener('click', () => {
       playbackRequestId += 1;
       playerFrameLoaded = false;
-      playerFrame.src = 'about:blank';
+      navigatePlayerFrame('about:blank');
       currentTrack = null;
       isPlaying = false;
       playerTitle.textContent = 'Choose a track';
@@ -1577,7 +1592,7 @@
     void loadTrackVideoSrc(tracks[0]).then((src) => {
       if (!src || currentTrack) return;
       playerFrameLoaded = false;
-      playerFrame.src = makeAutoplaySrc(src, false);
+      navigatePlayerFrame(makeAutoplaySrc(src, false));
       playerFrame.title = tracks[0].title;
     }).catch(() => {
       /* best effort preload */

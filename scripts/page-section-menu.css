@@ -21,6 +21,12 @@
   #sectionMenu .menu-close { left: auto; right: 18px; }
   #sectionMenu h2 { margin: 0; font-size: inherit; font-weight: normal; }
   #sectionMenu h2 a { display: block; border-bottom: 1px solid #1a1a22; }
+  #sectionMenu[data-track-menu] { overflow-y: hidden; }
+  #sectionMenu[data-track-menu] .menu-links {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
   #sectionMenu .section-menu-action { display: flex; align-items: center; gap: 8px; }
   #sectionMenu .section-menu-icon { display: inline-block; flex: 0 0 20px; font-size: 16px; }
   #sectionMenu a:focus-visible,

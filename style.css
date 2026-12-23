@@ -1218,3 +1218,9 @@ main {
 .album-container[data-single-nav="true"] .nav-popover #prevSingle {
   display: flex !important;
 }
+
+h1.album-name-text {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}

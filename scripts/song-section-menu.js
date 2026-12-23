@@ -5,6 +5,38 @@
   let touchStart = null;
   let previousFocus = null;
 
+  if (menu.hasAttribute('data-track-menu')) {
+    const links = menu.querySelector('.menu-links');
+    const filters = Array.from(document.querySelectorAll('button.filter-btn[data-filter]'));
+    const allFilter = filters.find((filter) => filter.dataset.filter === 'all');
+    const tracks = Array.from(document.querySelectorAll('main .track-card')).map((card, index) => {
+      const title = card.querySelector('.track-title, .album-title');
+      title.id = `section-song-${index + 1}`;
+      return { card, title: title.textContent.trim(), id: title.id };
+    });
+    tracks.sort((a, b) => a.title.localeCompare(b.title, 'en', {
+      sensitivity: 'base',
+      numeric: true,
+      ignorePunctuation: true
+    })).forEach((track) => {
+      const link = document.createElement('a');
+      link.href = `#${track.id}`;
+      link.textContent = track.title;
+      link.addEventListener('click', (event) => {
+        if (track.card.getClientRects().length) return;
+        const candidates = allFilter ? [allFilter, ...filters.filter((filter) => filter !== allFilter)] : filters;
+        for (const filter of candidates) {
+          filter.click();
+          if (track.card.getClientRects().length) return;
+        }
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        console.error('Unable to show collection item:', track.title);
+      });
+      links.appendChild(link);
+    });
+  }
+
   function openMenu(){
     if (!mobile.matches || menu.classList.contains('open')) return;
     previousFocus = document.activeElement;
@@ -31,10 +63,16 @@
     if (menu.classList.contains('open') && !menu.contains(event.target)) closeMenu();
   });
   menu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
+    link.addEventListener('click', (event) => {
       const target = document.getElementById(link.hash.slice(1));
       closeMenu(false);
       if (target) {
+        if (menu.hasAttribute('data-track-menu') && event.button === 0 &&
+            !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+          event.preventDefault();
+          history.replaceState(history.state, '', link.hash);
+          target.scrollIntoView({block: 'start'});
+        }
         target.setAttribute('tabindex', '-1');
         target.focus({preventScroll:true});
       }
