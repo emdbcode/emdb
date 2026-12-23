@@ -168,14 +168,6 @@ body {
   white-space: nowrap;
 }
 
-/* Hide production credits site-wide in this page */
-.track-producer {
-  display: none;
-}
-
-.track-card.show-producers .track-producer {
-  display: block;
-}
 
 .thumb-placeholder {
   display: inline-flex;
@@ -3911,13 +3903,6 @@ details:not([open]) > summary.promo-summary:focus {
     initYearAnchors();
     applyFilter('all');
 
-    cards.forEach((card) => {
-      card.addEventListener('click', (event) => {
-        const isInteractive = event.target.closest('a, button, summary');
-        if (isInteractive) return;
-        card.classList.toggle('show-producers');
-      });
-    });
   })();
 </script>
 
@@ -4001,6 +3986,7 @@ details:not([open]) > summary.promo-summary:focus {
     });
 
     card.addEventListener('keydown', (event) => {
+      if (event.target !== card) return;
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         card.click();

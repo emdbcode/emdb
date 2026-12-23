@@ -189,16 +189,6 @@ body {
   white-space: nowrap;
 }
 
-/* Hide production credits site-wide in this page */
-.track-card .track-producer,
-.track-card .track-producer + .track-producer {
-  display: none;
-}
-
-.track-card.show-credits .track-producer,
-.track-card.show-credits .track-producer + .track-producer {
-  display: block;
-}
 
 
 .thumb-placeholder {
@@ -1360,38 +1350,13 @@ details:not([open]) > summary.promo-summary:focus {
       });
     });
 
-    const toggleCredits = (card) => {
-      const showing = card.classList.toggle('show-credits');
-      card.setAttribute('aria-pressed', showing ? 'true' : 'false');
-    };
 
-    const initCreditToggles = () => {
-      cards.forEach((card) => {
-        card.setAttribute('role', 'button');
-        card.tabIndex = 0;
-        card.setAttribute('aria-pressed', 'false');
-
-        card.addEventListener('click', (event) => {
-          const target = event.target;
-          if (target.closest('a') || target.closest('.track-thumb') || target.closest('details')) return;
-          toggleCredits(card);
-        });
-
-        card.addEventListener('keydown', (event) => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            card.click();
-          }
-        });
-      });
-    };
 
     linkNonAlbumAlbums();
     linkSingleAlbumSongs();
     linkReleaseAlbums();
     linkTrackSongs();
     applyFilter('singles');
-    initCreditToggles();
   })();
 </script>
 
@@ -1659,6 +1624,7 @@ details:not([open]) > summary.promo-summary:focus {
     });
 
     card.addEventListener('keydown', (event) => {
+      if (event.target !== card) return;
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         card.click();

@@ -613,6 +613,26 @@
     }
   }
 
+  .ar-modal--rating-required {
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .ar-modal--rating-required .ar-modal-panel {
+    height: auto;
+    max-height: calc(100vh - 32px);
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    margin: 0 auto;
+  }
+
+  @supports (height: 100dvh) {
+    .ar-modal--rating-required .ar-modal-panel {
+      max-height: calc(100dvh - 32px);
+    }
+  }
+
   .ar-modal-head {
     position: sticky;
     top: 0;
@@ -1006,7 +1026,7 @@
       db.disabled = false;
     } else {
       ratingLine.innerHTML = 'No rating yet';
-      noRatingBox.innerHTML = `You need to rate this ${esc(_entityLabel)} before writing a review. Use the <strong>★ Your Rating</strong> button above to add your score first, then come back here.`;
+      noRatingBox.innerHTML = `You need to rate this ${esc(_entityLabel)} before writing a review. Use the <strong>★ Your Rating</strong> button above to add your score first.`;
       noRatingBox.style.display = '';
       ta.style.display = 'none';
       if (charRow) charRow.style.display = 'none';
@@ -1014,6 +1034,7 @@
       db.style.display = 'none';
     }
 
+    modal.classList.toggle('ar-modal--rating-required', _reviewEntityType === 'album' && !_userAlbumRating);
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     if (_userAlbumRating) setTimeout(() => ta.focus(), 80);

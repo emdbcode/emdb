@@ -394,14 +394,6 @@ details:not([open]) > summary.promo-summary:focus {
   font-weight: 400;
 }
 
-/* hide producer credits on this page */
-.track-card .track-producer {
-  display: none;
-}
-
-.track-card.show-credits .track-producer {
-  display: block;
-}
 
 .track-card.is-current-track {
   border-color: #E21C21;
@@ -2702,37 +2694,10 @@ details:not([open]) > summary.promo-summary:focus {
     btn.addEventListener('click', () => applyFilter(btn.dataset.filter || 'all'));
   });
 
-  const toggleCredits = (card) => {
-    const showing = card.classList.toggle('show-credits');
-    card.setAttribute('aria-pressed', showing ? 'true' : 'false');
-  };
 
-  const initCreditToggles = () => {
-    trackCards.forEach((card) => {
-      card.setAttribute('role', 'button');
-      card.tabIndex = 0;
-      card.setAttribute('aria-pressed', 'false');
-
-      card.addEventListener('click', (event) => {
-        const target = event.target;
-
-        if (target.closest('.track-thumb') || target.closest('details') || target.closest('a') || target.closest('.track-play-btn')) return;
-
-        toggleCredits(card);
-      });
-
-      card.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          card.click();
-        }
-      });
-    });
-  };
 
   linkSingleAlbums();
   applyFilter('songs');
-  initCreditToggles();
 })();
 </script>
 <script src="/scripts/collection-floating-player.js"></script>
@@ -2817,6 +2782,7 @@ details:not([open]) > summary.promo-summary:focus {
     });
 
     card.addEventListener('keydown', (event) => {
+      if (event.target !== card) return;
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         card.click();

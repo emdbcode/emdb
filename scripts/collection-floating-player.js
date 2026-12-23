@@ -295,7 +295,8 @@
   padding-top: 0;
 }
 .playlist-container.is-collapsed .player-expand-btn { display: inline-block; }
-#collectionPlayer.collection-page-player.is-collapsed .playlist-panel { gap: 0; }
+#collectionPlayer.player-auto-collapse.is-collapsed .playlist-panel { gap: 0; }
+#collectionPlayer.player-auto-collapse.is-collapsed .now-playing-controls { padding-top: 0; }
 
 #collectionPlayer.player-auto-collapse .player-reveal {
   display: grid;
@@ -349,7 +350,7 @@
 #collectionPlayer.player-with-collapsed-bar .player-collapsed-bar { display: none; }
 #collectionPlayer.player-with-collapsed-bar.is-collapsed .player-collapsed-bar {
   position: absolute;
-  top: -29px;
+  bottom: 100%;
   left: -1px;
   right: -1px;
   z-index: 1;

@@ -86,6 +86,10 @@ a:focus {
   text-decoration: none;
 }
 
+#section-videos .single-section-video:hover .song-title-video {
+  color: #E21C21;
+}
+
 /* Popover nav entries (including "Charts") should not inherit global underline */
 .nav-popover .nav-popover-item,
 .nav-popover .nav-popover-item:visited,

@@ -380,6 +380,7 @@ body {
 }
 .playlist-container.is-collapsed .player-reveal { grid-template-rows: 0fr; }
 #instrumentalPlayer.is-collapsed .playlist-panel { gap: 0; }
+#instrumentalPlayer.is-collapsed .now-playing-controls { padding-top: 0; }
 .playlist-container.is-collapsed .player-collapse-btn {
   visibility: hidden;
 }
@@ -393,7 +394,7 @@ body {
 }
 .playlist-container.is-collapsed .player-collapsed-bar {
   position: absolute;
-  top: -29px;
+  bottom: 100%;
   left: -1px;
   right: -1px;
   z-index: 1;
@@ -578,7 +579,7 @@ body {
 <div id="site-header"></div>
 <main class="non-album-page">
   <header>
-    <h1 class="page-title">Eminem Instrumentals</h1>
+    <h1 class="page-title">Instrumentals</h1>
   </header>
 
   <div class="filter-bar" aria-label="Filter tracklist">

@@ -310,17 +310,6 @@ body {
   white-space: nowrap;
 }
 
-/* Hide production credits site-wide in this page */
-
-.track-card .track-producer,
-.track-card .track-producer + .track-producer {
-  display: none;
-}
-
-.track-card.show-credits .track-producer,
-.track-card.show-credits .track-producer + .track-producer {
-  display: block;
-}
 
 .thumb-placeholder {
   display: inline-flex;
@@ -532,7 +521,7 @@ details:not([open]) > summary.promo-summary:focus {
 <div id="site-header"></div>
 <main class="non-album-page">
   <header>
-    <h1 class="page-title">Eminem Production Discography</h1>
+    <h1 class="page-title">Production Discography</h1>
     <div class="filter-bar" role="group" aria-label="Filter by production role">
       <button class="filter-btn active" data-filter="producer" type="button"><span class="filter-label">Producer</span></button>
       <button class="filter-btn" data-filter="co" type="button"><span class="filter-label">Co-Producer (†)</span></button>
@@ -5051,38 +5040,13 @@ details:not([open]) > summary.promo-summary:focus {
       });
     });
 
-    const toggleCredits = (card) => {
-      const showing = card.classList.toggle('show-credits');
-      card.setAttribute('aria-pressed', showing ? 'true' : 'false');
-    };
 
-    const initCreditToggles = () => {
-      cards.forEach((card) => {
-        card.setAttribute('role', 'button');
-        card.tabIndex = 0;
-        card.setAttribute('aria-pressed', 'false');
-
-        card.addEventListener('click', (event) => {
-          const target = event.target;
-          if (target.closest('.track-thumb') || target.closest('details')) return;
-          toggleCredits(card);
-        });
-
-        card.addEventListener('keydown', (event) => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            card.click();
-          }
-        });
-      });
-    };
 
     linkNonAlbumAlbums();
     linkSingleAlbumSongs();
     linkReleaseAlbums();
     initYearAnchors();
     applyFilter('producer', { selectYear: false });
-    initCreditToggles();
   })();
 </script>
 
@@ -5177,6 +5141,7 @@ details:not([open]) > summary.promo-summary:focus {
     });
 
     card.addEventListener('keydown', (event) => {
+      if (event.target !== card) return;
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         card.click();

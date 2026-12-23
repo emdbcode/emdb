@@ -209,15 +209,6 @@ body {
   white-space: nowrap;
 }
 
-/* Hide production credits site-wide in this page */
-
-.track-card .track-producer {
-  display: none;
-}
-
-.track-card.show-credits .track-producer {
-  display: block;
-}
 
 .thumb-placeholder {
   display: inline-flex;
@@ -1546,34 +1537,6 @@ details:not([open]) > summary.promo-summary:focus {
       });
     };
 
-    const initCreditToggles = () => {
-      cards.forEach((card) => {
-        const thumb = card.querySelector('.track-thumb');
-
-        card.setAttribute('role', 'button');
-        card.setAttribute('tabindex', '0');
-        card.setAttribute('aria-pressed', card.classList.contains('show-credits') ? 'true' : 'false');
-
-        const toggleCredits = () => {
-          const isShown = card.classList.toggle('show-credits');
-          card.setAttribute('aria-pressed', isShown ? 'true' : 'false');
-        };
-
-        card.addEventListener('click', (evt) => {
-          if (evt.target.closest('a')) return;
-          if (thumb && (evt.target === thumb || evt.target.closest('.track-thumb'))) return;
-          if (evt.target.closest('details')) return;
-          toggleCredits();
-        });
-
-        card.addEventListener('keydown', (evt) => {
-          if (evt.key === 'Enter' || evt.key === ' ') {
-            evt.preventDefault();
-            toggleCredits();
-          }
-        });
-      });
-    };
 
     const initYearAnchors = () => {
       if (!trackList || !cards.length) return;
@@ -1665,7 +1628,6 @@ details:not([open]) > summary.promo-summary:focus {
     });
 
     linkReleaseAlbums();
-    initCreditToggles();
     initYearAnchors();
     applyFilter('d12-primary');
   })();
@@ -1751,6 +1713,7 @@ details:not([open]) > summary.promo-summary:focus {
     });
 
     card.addEventListener('keydown', (event) => {
+      if (event.target !== card) return;
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         card.click();
