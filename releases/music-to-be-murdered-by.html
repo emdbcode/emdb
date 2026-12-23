@@ -146,6 +146,10 @@ body {
 
 /* TRACKLIST */
 .tracklist { max-width: 900px; margin: 2rem auto; padding: 6px 0; }
+.album-version-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 6px; }
+.album-version-filters button { border: 1px solid #222; background: #111; color: #aaa; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 12px; cursor: pointer; transition: border-color 120ms ease, color 120ms ease; }
+.album-version-filters button:hover, .album-version-filters button:focus-visible { color: #eaeaea; border-color: #444; }
+.album-version-filters button.is-active { color: #eaeaea; border-color: #E21C21; }
 .track { border-bottom: 1px solid #333; padding: clamp(8px, 2.5vw, 12px) 0; cursor: pointer; }
 .track-header { display: flex; align-items: center; gap: clamp(8px, 2.5vw, 12px); }
 .track-number {
@@ -220,11 +224,7 @@ body {
 .track-details { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; font-size: clamp(12px, 3.5vw, 13px); color: #aaa; line-height: 1.6; margin-top: 6px; }
 .track.open .track-details { max-height: 800px; }
 .track.open .arrow { transform: rotate(180deg); }
-.track-note { font-size: clamp(12px, 3.5vw, 13px); color: #aaa; line-height: 1.6; margin-top: 10px; }
 .total-length { display: flex; justify-content: space-between; padding: clamp(8px, 2.5vw, 12px) 0; border-bottom: 1px solid #333; font-size: clamp(13px, 3.5vw, 14px); color: #aaa; }
-.bonus-btn { margin: 12px 0 8px; padding: clamp(6px, 2.5vw, 8px) clamp(10px, 3vw, 12px); border: 1px solid #444; display: inline-flex; align-items: center; justify-content: center; min-width: 90px; text-align: center; cursor: pointer; font-size: clamp(13px, 3.5vw, 14px); }
-.bonus-btn.active { color: #E21C21; border-color: #E21C21; }
-.bonus-tracks { display: none; }
 
 /* SINGLES SECTION */
 .singles-container {
@@ -883,7 +883,8 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
       <div class="release-details" id="releaseDetails">
         <strong>Recorded:</strong> 2019<br>
         <strong>Studios:</strong> Effigy Studios (Detroit, MI) • Heaven Studios Inc. (Detroit, MI) • Record One (Los Angeles, CA) • The ICU (Brentwood, CA) • Brian Gardner Mastering (San Bernardino, CA)<br>
-        <strong>Mastering Engineer:</strong> Brian "Big Bass" Gardner
+        <strong>Mastering Engineer:</strong> Brian "Big Bass" Gardner<br>
+        <strong>Side B Released:</strong> December 18, 2020
       </div>
       <div class="toggle-details" id="toggleDetails">Show More</div>
 
@@ -914,11 +915,16 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
 
   <!-- TRACKLIST -->
     <div class="tracklist">
+    <div class="album-version-filters" role="group" aria-label="Select side">
+      <button class="is-active" type="button" data-side="sideA" aria-controls="sideA" aria-pressed="true">Side A</button>
+      <button type="button" data-side="sideB" aria-controls="sideB" aria-pressed="false">Side B</button>
+    </div>
+    <div id="sideA">
     <div class="track"><div class="track-header"><div class="track-number">1</div><div class="track-title-container"><div class="track-title"><a href="../songs/music-to-be-murdered-by/premonition-intro.html" style="color:inherit; text-decoration:none;">Premonition (Intro)</a></div></div><div class="track-length">2:54 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Dr. Dre & Mark Batson (Part 1) • Eminem (Part 2)<br>Additional Production by Dawaun Parker (Part 1) • Luis Resto (Part 2)<br>Mixed by Dr. Dre (Part 1) • Mike Strange (Part 2)</div></div>
 
     <div class="track"><div class="track-header"><div class="track-number">2</div><div class="track-title-container"><div class="track-title"><a href="../songs/music-to-be-murdered-by/unaccommodating.html" style="color:inherit; text-decoration:none;">Unaccommodating</a></div><div class="track-feat">feat. Young M.A</div></div><div class="track-length">3:37 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Tim Suby<br>Additional Production by Eminem<br>Mixed by Mike Strange</div></div>
 
-    <div class="track"><div class="track-header"><div class="track-number">3</div><div class="track-title-container"><div class="track-title"><a href="../songs/music-to-be-murdered-by/you-gon-learn.html" style="color:inherit; text-decoration:none;">You Gon' Learn</a></div><div class="track-feat">feat. Royce Da 5'9" & White Gold</div></div><div class="track-length">3:55 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Royce Da 5'9"<br>Co-Produced by Eminem<br>Additional Production by Luis Resto<br>Mixed by Mike Strange</div></div>
+    <div class="track"><div class="track-header"><div class="track-number">3</div><div class="track-title-container"><div class="track-title"><a href="../songs/music-to-be-murdered-by/you-gon-learn.html" style="color:inherit; text-decoration:none;">You Gon' Learn</a></div><div class="track-feat">feat. Royce Da 5’9” & White Gold</div></div><div class="track-length">3:55 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Royce Da 5’9”<br>Co-Produced by Eminem<br>Additional Production by Luis Resto<br>Mixed by Mike Strange</div></div>
 
     <div class="track"><div class="track-header"><div class="track-number">4</div><div class="track-title-container"><div class="track-title"><a href="../songs/music-to-be-murdered-by/alfred-interlude.html" style="color:inherit; text-decoration:none;">Alfred (Interlude)</a></div></div><div class="track-length">0:30 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Dr. Dre, Dawaun Parker & Andre Brissett<br>Mixed by Mike Strange</div></div>
 
@@ -928,11 +934,11 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
 
     <div class="track"><div class="track-header"><div class="track-number">7</div><div class="track-title-container"><div class="track-title"><a href="../songs/music-to-be-murdered-by/godzilla.html" style="color:inherit; text-decoration:none;">Godzilla</a></div><div class="track-feat">feat. Juice WRLD</div></div><div class="track-length">3:31 <span class="arrow">▼</span></div></div><div class="track-details">Produced by d.a. got that dope<br>Additional Production by Eminem<br>Mixed by Mike Strange</div></div>
 
-    <div class="track"><div class="track-header"><div class="track-number">8</div><div class="track-title-container"><div class="track-title"><a href="../songs/music-to-be-murdered-by/darkness.html" style="color:inherit; text-decoration:none;">Darkness</a></div></div><div class="track-length">5:37 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Royce Da 5'9" & Eminem<br>Additional Production by Luis Resto<br>Mixed by Mike Strange</div></div>
+    <div class="track"><div class="track-header"><div class="track-number">8</div><div class="track-title-container"><div class="track-title"><a href="../songs/music-to-be-murdered-by/darkness.html" style="color:inherit; text-decoration:none;">Darkness</a></div></div><div class="track-length">5:37 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Royce Da 5’9” & Eminem<br>Additional Production by Luis Resto<br>Mixed by Mike Strange</div></div>
 
     <div class="track"><div class="track-header"><div class="track-number">9</div><div class="track-title-container"><div class="track-title"><a href="../songs/music-to-be-murdered-by/leaving-heaven.html" style="color:inherit; text-decoration:none;">Leaving Heaven</a></div><div class="track-feat">feat. Skylar Grey</div></div><div class="track-length">4:26 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Skylar Grey<br>Co-Produced by Eminem<br>Mixed by Mike Strange</div></div>
 
-    <div class="track"><div class="track-header"><div class="track-number">10</div><div class="track-title-container"><div class="track-title"><a href="../songs/music-to-be-murdered-by/yah-yah.html" style="color:inherit; text-decoration:none;">Yah Yah</a></div><div class="track-feat">feat. Royce Da 5'9", Black Thought, Q-Tip & Denaun</div></div><div class="track-length">4:47 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Mr. Porter<br>Mixed by Mike Strange</div></div>
+    <div class="track"><div class="track-header"><div class="track-number">10</div><div class="track-title-container"><div class="track-title"><a href="../songs/music-to-be-murdered-by/yah-yah.html" style="color:inherit; text-decoration:none;">Yah Yah</a></div><div class="track-feat">feat. Royce Da 5’9”, Black Thought, Q-Tip & Denaun</div></div><div class="track-length">4:47 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Mr. Porter<br>Mixed by Mike Strange</div></div>
 
     <div class="track"><div class="track-header"><div class="track-number">11</div><div class="track-title-container"><div class="track-title"><a href="../songs/music-to-be-murdered-by/stepdad-intro.html" style="color:inherit; text-decoration:none;">Stepdad (Intro)</a></div></div><div class="track-length">0:15 <span class="arrow">▼</span></div></div><div class="track-details">Produced and Mixed by Dr. Dre</div></div>
 
@@ -950,14 +956,14 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
 
     <div class="track"><div class="track-header"><div class="track-number">18</div><div class="track-title-container"><div class="track-title"><a href="../songs/music-to-be-murdered-by/no-regrets.html" style="color:inherit; text-decoration:none;">No Regrets</a></div><div class="track-feat">feat. Don Toliver</div></div><div class="track-length">3:21 <span class="arrow">▼</span></div></div><div class="track-details">Produced by d.a. got that dope<br>Additional Production by Eminem<br>Mixed by Mike Strange</div></div>
 
-    <div class="track"><div class="track-header"><div class="track-number">19</div><div class="track-title-container"><div class="track-title"><a href="../songs/music-to-be-murdered-by/i-will.html" style="color:inherit; text-decoration:none;">I Will</a></div><div class="track-feat">feat. KXNG Crooked, Royce Da 5'9" & Joell Ortiz</div></div><div class="track-length">5:03 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Eminem<br>Additional Production by Luis Resto<br>Mixed by Mike Strange</div></div>
+    <div class="track"><div class="track-header"><div class="track-number">19</div><div class="track-title-container"><div class="track-title"><a href="../songs/music-to-be-murdered-by/i-will.html" style="color:inherit; text-decoration:none;">I Will</a></div><div class="track-feat">feat. KXNG Crooked, Royce Da 5’9” & Joell Ortiz</div></div><div class="track-length">5:03 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Eminem<br>Additional Production by Luis Resto<br>Mixed by Mike Strange</div></div>
 
     <div class="track"><div class="track-header"><div class="track-number">20</div><div class="track-title-container"><div class="track-title"><a href="../songs/music-to-be-murdered-by/alfred-outro.html" style="color:inherit; text-decoration:none;">Alfred (Outro)</a></div></div><div class="track-length">0:39 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Dr. Dre, Dawaun Parker & Andre Brissett<br>Mixed by Mike Strange</div></div>
     
     <div class="total-length"><span>Total length</span><span>1 hour, 4 minutes</span></div>
+    </div>
 
-    <div class="bonus-btn" id="bonusToggle">Side B</div>
-    <div class="bonus-tracks" id="bonusTracks">
+    <div id="sideB" hidden>
   <div class="track">
     <div class="track-header">
         <div class="track-number">1</div>
@@ -1310,11 +1316,15 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
     updateArrows();
   })();
 
-  const bonusBtn = document.getElementById('bonusToggle');
-  const bonusTracks = document.getElementById('bonusTracks');
-  bonusBtn.addEventListener('click', () => {
-      bonusTracks.style.display = bonusTracks.style.display === 'block' ? 'none' : 'block';
-      bonusBtn.classList.toggle('active');
+  document.querySelectorAll('.album-version-filters [data-side]').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.album-version-filters [data-side]').forEach(option => {
+        const selected = option === button;
+        option.classList.toggle('is-active', selected);
+        option.setAttribute('aria-pressed', String(selected));
+        document.getElementById(option.dataset.side).hidden = !selected;
+      });
+    });
   });
 
   // Back-to-top button
