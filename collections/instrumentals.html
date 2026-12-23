@@ -84,70 +84,58 @@ body {
   margin: 0;
 }
 
-.track-thumb-btn {
-  position: relative;
-  border: none;
-  padding: 0;
-  background: transparent;
-  cursor: pointer;
+.track-media-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.track-thumb-link {
   line-height: 0;
-  overflow: hidden;
   border-radius: 8px;
 }
 
-.track-thumb-btn:focus-visible {
+.track-thumb-link:focus-visible {
   outline: 2px solid #E21C21;
   outline-offset: 2px;
-  border-radius: 10px;
 }
 
-.track-thumb-btn::after {
-  content: "▶ Play";
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.52) 100%);
-  color: #fff;
-  font-size: 12px;
+.track-play-btn {
+  width: 72px;
+  margin-top: 2px;
+  border: 1px solid #333;
+  background: #101010;
+  color: #cfcfcf;
+  border-radius: 8px;
+  padding: 5px 6px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  opacity: 0;
-  transition: opacity 120ms ease;
-}
-
-.track-thumb-btn:hover::after,
-.track-thumb-btn:focus-visible::after,
-.track-card.is-playing .track-thumb-btn::after {
-  opacity: 1;
-}
-
-.track-thumb-btn[data-state="playing"]::after {
-  content: "❚❚ Pause";
-}
-
-.track-thumb-btn[data-state="paused"]::after,
-.track-thumb-btn[data-state="idle"]::after,
-.track-thumb-btn:not([data-state])::after {
-  content: "▶ Play";
-}
-
-.track-toggle-title {
-  background: none;
-  border: none;
-  padding: 0;
-  margin: 0;
-  color: inherit;
   cursor: pointer;
-  font: inherit;
-  text-align: left;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
 }
 
-.track-toggle-title:hover,
-.track-toggle-title:focus-visible {
+.track-play-btn:hover,
+.track-play-btn:focus-visible,
+.track-play-btn.is-active {
+  border-color: #E21C21;
+  color: #fff;
+  background: #1a1a1a;
+  outline: none;
+}
+
+.track-title a,
+.track-title a:visited {
   color: inherit;
+  text-decoration: none;
+}
+
+.track-title a:hover,
+.track-title a:focus-visible {
+  color: #E21C21;
 }
 
 .footnote {
@@ -186,46 +174,6 @@ body {
 
 .track-note {
   color: #ffffff;
-}
-
-.track-credit-line {
-  display: block;
-}
-
-.promo-info {
-  margin: 0;
-}
-
-.promo-summary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: transparent;
-  color: #aaa;
-  font-size: 12px;
-  cursor: pointer;
-  list-style: none;
-  border: none;
-  box-shadow: none;
-  padding: 0;
-}
-
-.promo-summary::-webkit-details-marker {
-  display: none;
-}
-
-/* active/open/hover state */
-details[open] > summary.promo-summary,
-.promo-summary:hover {
-  color: #E21C21;
-}
-
-/* when the details is closed but the summary is focused, keep it white */
-details:not([open]) > summary.promo-summary:focus {
-  color: #aaa;
 }
 
 .promo-note {
@@ -495,15 +443,6 @@ details:not([open]) > summary.promo-summary:focus {
   font-weight: 400;
 }
 
-/* hide producer credits site-local to this page by default; toggled per-track in JS */
-.track-producer {
-  display: none;
-}
-
-.track-producer.is-visible {
-  display: block;
-}
-
 .track-video {
   width: 100%;
   margin-top: 8px;
@@ -544,6 +483,9 @@ details:not([open]) > summary.promo-summary:focus {
     width: 64px;
     height: 64px;
   }
+  .track-play-btn {
+    width: 64px;
+  }
   .track-video {
     margin-left: 0;
     justify-content: center;
@@ -551,102 +493,13 @@ details:not([open]) > summary.promo-summary:focus {
 
 }
 
-/* collection-dropdown-enhancements-style:start */
-.track-card {
-  align-items: flex-start;
-}
-
-.track-thumb,
-.track-thumb-link {
-  align-self: flex-start;
-}
-
 .track-meta {
   flex: 1;
   min-width: 0;
-  min-height: 72px;
-  justify-content: center;
   border-left: 1px solid #2a2a2a;
   padding-left: 12px;
-
-  position: relative;
-  padding-right: 36px;
+  overflow-wrap: anywhere;
 }
-
-.track-title-row {
-  display: block;
-  width: 100%;
-}
-
-.track-toggle {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border: 0;
-  background: transparent;
-  color: #aaa;
-  font-size: 18px;
-  cursor: pointer;
-  line-height: 1;
-  padding: 0;
-  transform: translateY(-50%) rotate(0deg);
-  transform-origin: 50% 50%;
-  transition: transform 0.18s ease, color 120ms ease;
-}
-
-.track-toggle.open {
-  transform: translateY(-50%) rotate(180deg);
-}
-
-.track-toggle:hover,
-.track-toggle:focus-visible,
-.track-card.show-details .track-toggle {
-  color: #E21C21;
-}
-
-.track-details {
-  display: none;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.track-card.show-details .track-details {
-  display: flex;
-}
-
-.track-title,
-.track-artist,
-.track-album,
-.track-release,
-.track-producer,
-.promo-note {
-  display: block;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.track-card.show-details .track-title,
-.track-card.show-details .track-artist,
-.track-card.show-details .track-album,
-.track-card.show-details .track-release,
-.track-card.show-details .track-producer,
-.track-card.show-details .promo-note {
-  overflow: visible;
-  text-overflow: clip;
-  white-space: normal;
-}
-
-.track-details .promo-note {
-  margin: 0;
-}
-/* collection-dropdown-enhancements-style:end */
 
 </style>
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -682,15 +535,18 @@ details:not([open]) > summary.promo-summary:focus {
   <section class="track-list" aria-label="Non-album tracklist">
     <article class="track-card" id="track-3hree6ix5ive">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-3hree6ix5ive" data-video-toggle="3hree6ix5ive">
-          <img class="track-thumb" src="../images/album-covers/feat/oldworldisorder-3hree6ix5ive-cover.jpg" alt="3hree6ix5ive (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/feat/3hree6ix5ive.html">
+            <img class="track-thumb" src="../images/album-covers/feat/oldworldisorder-3hree6ix5ive-cover.jpg" alt="3hree6ix5ive (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play 3hree6ix5ive (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-3hree6ix5ive" data-video-toggle="3hree6ix5ive">3hree6ix5ive (Instrumental)</button>
+            <a href="/songs/feat/3hree6ix5ive.html">3hree6ix5ive (Instrumental)</a>
           </h2>
           <p class="track-artist">OldWorlDisorder feat. Eminem</p>
-          <p class="track-producer" hidden>Produced by DJ Spinna</p>
+          <p class="track-producer">Produced by DJ Spinna</p>
           <p class="track-release">Shyhalüde / 3hree6ix5ive [Single]</p>
         </div>
       </div>
@@ -703,15 +559,18 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-5stargenerals">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-5stargenerals" data-video-toggle="5stargenerals">
-          <img class="track-thumb" src="../images/album-covers/feat/shabaam-sahdeeq-5-star-generals-cover.jpg" alt="5 Star Generals (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/feat/5-star-generals.html">
+            <img class="track-thumb" src="../images/album-covers/feat/shabaam-sahdeeq-5-star-generals-cover.jpg" alt="5 Star Generals (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play 5 Star Generals (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-5stargenerals" data-video-toggle="5stargenerals">5 Star Generals (Instrumental)</button>
+            <a href="/songs/feat/5-star-generals.html">5 Star Generals (Instrumental)</a>
           </h2>
           <p class="track-artist">Shabaam Sahdeeq feat. Eminem, Skam2?, Kwest &amp; A.L.</p>
-          <p class="track-producer" hidden>Produced by DJ Spinna</p>
+          <p class="track-producer">Produced by DJ Spinna</p>
           <p class="track-release">Sound Clash / 5 Star Generals [Single]</p>
         </div>
       </div>
@@ -724,12 +583,15 @@ details:not([open]) > summary.promo-summary:focus {
     
     <article class="track-card" id="track-jdgaf">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-jdgaf" data-video-toggle="jdgaf">
-          <img class="track-thumb" src="../images/album-covers/slim-shady-ep/just-don't-give-a-fuck-ep-single-cover.jpg" alt="Just Don’t Give A Fuck (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/slim-shady-ep/just-dont-give-a-fuck-original.html">
+            <img class="track-thumb" src="../images/album-covers/slim-shady-ep/just-don't-give-a-fuck-ep-single-cover.jpg" alt="Just Don’t Give A Fuck (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Just Don’t Give A Fuck (Instrumental) [EP Version]">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-jdgaf" data-video-toggle="jdgaf">Just Don’t Give A Fuck (Instrumental) [EP Version]</button>
+            <a href="/songs/slim-shady-ep/just-dont-give-a-fuck-original.html">Just Don’t Give A Fuck (Instrumental) [EP Version]</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Denaun Porter</p>
@@ -745,12 +607,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-ntd">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-ntd" data-video-toggle="ntd">
-          <img class="track-thumb" src="../images/album-covers/non-album/bad-meets-evil-nuttin-to-do-scary-movies-cover.jpg" alt="Nuttin’ To Do (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/non-album/nuttin-to-do.html">
+            <img class="track-thumb" src="../images/album-covers/non-album/bad-meets-evil-nuttin-to-do-scary-movies-cover.jpg" alt="Nuttin’ To Do (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Nuttin’ To Do (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-ntd" data-video-toggle="ntd">Nuttin’ To Do (Instrumental)</button>
+            <a href="/songs/non-album/nuttin-to-do.html">Nuttin’ To Do (Instrumental)</a>
           </h2>
           <p class="track-artist">Bad Meets Evil</p>
           <p class="track-producer">Produced by Reef</p>
@@ -766,12 +631,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-sm">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-sm" data-video-toggle="sm">
-          <img class="track-thumb" src="../images/album-covers/non-album/bad-meets-evil-nuttin-to-do-scary-movies-cover.jpg" alt="Scary Movies (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/non-album/scary-movies.html">
+            <img class="track-thumb" src="../images/album-covers/non-album/bad-meets-evil-nuttin-to-do-scary-movies-cover.jpg" alt="Scary Movies (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Scary Movies (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-sm" data-video-toggle="sm">Scary Movies (Instrumental)</button>
+            <a href="/songs/non-album/scary-movies.html">Scary Movies (Instrumental)</a>
           </h2>
           <p class="track-artist">Bad Meets Evil</p>
           <p class="track-producer">Produced by Reef</p>
@@ -787,12 +655,15 @@ details:not([open]) > summary.promo-summary:focus {
 
       <article class="track-card" id="track-jdgaf-lp">
         <div class="track-body">
-          <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-jdgaf-lp" data-video-toggle="jdgaf-lp">
-            <img class="track-thumb" src="../images/album-covers/slim-shady-lp/just-dont-give-a-fuck-cover.jpg" alt="Just Don’t Give A Fuck (Instrumental) LP cover">
-          </button>
+          <div class="track-media-col">
+            <a class="track-thumb-link" href="/songs/slim-shady-lp/just-dont-give-a-fuck.html">
+              <img class="track-thumb" src="../images/album-covers/slim-shady-lp/just-dont-give-a-fuck-cover.jpg" alt="Just Don’t Give A Fuck (Instrumental) LP cover">
+            </a>
+            <button class="track-play-btn" type="button" aria-label="Play Just Don’t Give A Fuck (Instrumental) [LP Version]">▶ Play</button>
+          </div>
           <div class="track-meta">
             <h2 class="track-title">
-              <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-jdgaf-lp" data-video-toggle="jdgaf-lp">Just Don’t Give A Fuck (Instrumental) [LP Version]</button>
+              <a href="/songs/slim-shady-lp/just-dont-give-a-fuck.html">Just Don’t Give A Fuck (Instrumental) [LP Version]</a>
             </h2>
             <p class="track-artist">Eminem</p>
             <p class="track-producer">Produced by F.B.T.</p>
@@ -808,12 +679,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-mni">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-mni" data-video-toggle="mni">
-          <img class="track-thumb" src="../images/album-covers/slim-shady-lp/my-name-is-cover.jpg" alt="My Name Is (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/slim-shady-lp/my-name-is.html">
+            <img class="track-thumb" src="../images/album-covers/slim-shady-lp/my-name-is-cover.jpg" alt="My Name Is (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play My Name Is (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-mni" data-video-toggle="mni">My Name Is (Instrumental)</button>
+            <a href="/songs/slim-shady-lp/my-name-is.html">My Name Is (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Dr. Dre</p>
@@ -829,12 +703,15 @@ details:not([open]) > summary.promo-summary:focus {
     
     <article class="track-card" id="track-anyman">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-anyman" data-video-toggle="anyman">
-          <img class="track-thumb" src="../images/album-covers/non-album/any-man-cover.jpg" alt="Any Man (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/non-album/any-man.html">
+            <img class="track-thumb" src="../images/album-covers/non-album/any-man-cover.jpg" alt="Any Man (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Any Man (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-anyman" data-video-toggle="anyman">Any Man (Instrumental)</button>
+            <a href="/songs/non-album/any-man.html">Any Man (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Da Beatminerz</p>
@@ -850,12 +727,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-rolemodel">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-rolemodel" data-video-toggle="rolemodel">
-          <img class="track-thumb" src="../images/album-covers/slim-shady-lp/role-model-instrumental-cover.jpg" alt="Role Model (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/slim-shady-lp/role-model.html">
+            <img class="track-thumb" src="../images/album-covers/slim-shady-lp/role-model-instrumental-cover.jpg" alt="Role Model (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Role Model (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-rolemodel" data-video-toggle="rolemodel">Role Model (Instrumental)</button>
+            <a href="/songs/slim-shady-lp/role-model.html">Role Model (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Dr. Dre &amp; Mel-Man</p>
@@ -871,12 +751,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-gc">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-gc" data-video-toggle="gc">
-          <img class="track-thumb" src="../images/album-covers/slim-shady-lp/guilty-conscience-cover.jpg" alt="Guilty Conscience (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/slim-shady-lp/guilty-conscience.html">
+            <img class="track-thumb" src="../images/album-covers/slim-shady-lp/guilty-conscience-cover.jpg" alt="Guilty Conscience (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Guilty Conscience (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-gc" data-video-toggle="gc">Guilty Conscience (Instrumental)</button>
+            <a href="/songs/slim-shady-lp/guilty-conscience.html">Guilty Conscience (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Dr. Dre &amp; Eminem</p>
@@ -892,12 +775,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-imshady">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-imshady" data-video-toggle="imshady">
-          <img class="track-thumb" src="../images/album-covers/slim-shady-lp/im-shady-cover.jpg" alt="I’m Shady (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/slim-shady-lp/im-shady.html">
+            <img class="track-thumb" src="../images/album-covers/slim-shady-lp/im-shady-cover.jpg" alt="I’m Shady (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play I’m Shady (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-imshady" data-video-toggle="imshady">I’m Shady (Instrumental)</button>
+            <a href="/songs/slim-shady-lp/im-shady.html">I’m Shady (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by F.B.T.</p>
@@ -913,12 +799,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-macosa">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-macosa" data-video-toggle="macosa">
-          <img class="track-thumb" src="../images/album-covers/feat/outsidaz-macosa-cover.jpg" alt="Macosa (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/feat/macosa.html">
+            <img class="track-thumb" src="../images/album-covers/feat/outsidaz-macosa-cover.jpg" alt="Macosa (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Macosa (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-macosa" data-video-toggle="macosa">Macosa (Instrumental)</button>
+            <a href="/songs/feat/macosa.html">Macosa (Instrumental)</a>
           </h2>
           <p class="track-artist">Outsidaz feat. Eminem</p>
           <p class="track-producer">Produced by Pace One</p>
@@ -934,12 +823,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-weshine">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-weshine" data-video-toggle="weshine">
-          <img class="track-thumb" src="../images/album-covers/feat/da-ruckus-we-shine-radio-remix-cover.jpg" alt="We Shine (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/feat/we-shine.html">
+            <img class="track-thumb" src="../images/album-covers/feat/da-ruckus-we-shine-radio-remix-cover.jpg" alt="We Shine (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play We Shine (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-weshine" data-video-toggle="weshine">We Shine (Instrumental)</button>
+            <a href="/songs/feat/we-shine.html">We Shine (Instrumental)</a>
           </h2>
           <p class="track-artist">Da Ruckus feat. Eminem</p>
           <p class="track-producer">Produced by Hush</p>
@@ -955,12 +847,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-getyoumad">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-getyoumad" data-video-toggle="getyoumad">
-          <img class="track-thumb" src="../images/album-covers/feat/sway-&-king-tech-get-you-mad-cover.jpeg" alt="Get You Mad (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/slim-shady-lp/get-you-mad.html">
+            <img class="track-thumb" src="../images/album-covers/feat/sway-&-king-tech-get-you-mad-cover.jpeg" alt="Get You Mad (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Get You Mad (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-getyoumad" data-video-toggle="getyoumad">Get You Mad (Instrumental)</button>
+            <a href="/songs/slim-shady-lp/get-you-mad.html">Get You Mad (Instrumental)</a>
           </h2>
           <p class="track-artist">Sway &amp; King Tech feat. Eminem</p>
           <p class="track-producer">Produced by DJ Revolution &amp; King Tech</p>
@@ -976,14 +871,17 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-anthem">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-anthem" data-video-toggle="anthem">
-          <img class="track-thumb" src="../images/album-covers/feat/sway-&-king-tech-the-anthem-single-cover.jpg" alt="The Anthem (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/feat/anthem.html">
+            <img class="track-thumb" src="../images/album-covers/feat/sway-&-king-tech-the-anthem-single-cover.jpg" alt="The Anthem (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play The Anthem (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-anthem" data-video-toggle="anthem">The Anthem (Instrumental)</button>
+            <a href="/songs/feat/anthem.html">The Anthem (Instrumental)</a>
           </h2>
-          <p class="track-artist">Sway &amp; King Tech feat. RZA, Tech N9ne, Eminem, Xzibit, Pharoahe Monch, Kool G Rap, Jayo Felony, Chino XL &amp; KRS-One</p>
+          <p class="track-artist">Sway &amp; King Tech feat. DJ Revolution</p>
           <p class="track-producer">Produced by King Tech</p>
           <p class="track-album">The Anthem [Single]</p>
         </div>
@@ -997,12 +895,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-deadwrong">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-deadwrong" data-video-toggle="deadwrong">
-          <img class="track-thumb" src="../images/album-covers/feat/notorious-big-dead-wrong_2-cover.jpg" alt="Dead Wrong (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/curtain-call/dead-wrong.html">
+            <img class="track-thumb" src="../images/album-covers/feat/notorious-big-dead-wrong_2-cover.jpg" alt="Dead Wrong (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Dead Wrong (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-deadwrong" data-video-toggle="deadwrong">Dead Wrong (Instrumental)</button>
+            <a href="/songs/curtain-call/dead-wrong.html">Dead Wrong (Instrumental)</a>
           </h2>
           <p class="track-artist">The Notorious B.I.G. feat. Eminem</p>
           <p class="track-producer">Produced by Mario Winans &amp; Chucky Thompson</p>
@@ -1018,12 +919,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-watcher">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-watcher" data-video-toggle="watcher">
-          <img class="track-thumb" src="../images/album-covers/feat/dr.-dre-2001-instrumentals-cover.jpg" alt="The Watcher (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/feat/watcher.html">
+            <img class="track-thumb" src="../images/album-covers/feat/dr.-dre-2001-instrumentals-cover.jpg" alt="The Watcher (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play The Watcher (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-watcher" data-video-toggle="watcher">The Watcher (Instrumental)</button>
+            <a href="/songs/feat/watcher.html">The Watcher (Instrumental)</a>
           </h2>
           <p class="track-artist">Dr. Dre</p>
           <p class="track-producer">Produced by Dr. Dre &amp; Mel-Man</p>
@@ -1039,12 +943,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-wtd">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-wtd" data-video-toggle="wtd">
-          <img class="track-thumb" src="../images/album-covers/feat/dr.-dre-2001-instrumentals-cover.jpg" alt="What’s The Difference (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/feat/whats-the-difference.html">
+            <img class="track-thumb" src="../images/album-covers/feat/dr.-dre-2001-instrumentals-cover.jpg" alt="What’s The Difference (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play What’s The Difference (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-wtd" data-video-toggle="wtd">What’s The Difference (Instrumental)</button>
+            <a href="/songs/feat/whats-the-difference.html">What’s The Difference (Instrumental)</a>
           </h2>
           <p class="track-artist">Dr. Dre feat. Eminem &amp; Xzibit</p>
           <p class="track-producer">Produced by Dr. Dre &amp; Mel-Man</p>
@@ -1060,12 +967,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-fad">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-fad" data-video-toggle="fad">
-          <img class="track-thumb" src="../images/album-covers/feat/dr.-dre-2001-instrumentals-cover.jpg" alt="Forgot About Dre (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/feat/forgot-about-dre.html">
+            <img class="track-thumb" src="../images/album-covers/feat/dr.-dre-2001-instrumentals-cover.jpg" alt="Forgot About Dre (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Forgot About Dre (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-fad" data-video-toggle="fad">Forgot About Dre (Instrumental)</button>
+            <a href="/songs/feat/forgot-about-dre.html">Forgot About Dre (Instrumental)</a>
           </h2>
           <p class="track-artist">Dr. Dre feat. Eminem</p>
           <p class="track-producer">Produced by Dr. Dre &amp; Mel-Man</p>
@@ -1081,12 +991,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-trss">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-trss" data-video-toggle="trss">
-          <img class="track-thumb" src="../images/album-covers/marshall-mathers-lp/real-slim-shady-cover.jpg" alt="The Real Slim Shady (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/marshall-mathers-lp/real-slim-shady.html">
+            <img class="track-thumb" src="../images/album-covers/marshall-mathers-lp/real-slim-shady-cover.jpg" alt="The Real Slim Shady (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play The Real Slim Shady (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-trss" data-video-toggle="trss">The Real Slim Shady (Instrumental)</button>
+            <a href="/songs/marshall-mathers-lp/real-slim-shady.html">The Real Slim Shady (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Dr. Dre &amp; Mel-Man</p>
@@ -1102,12 +1015,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-bp2">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-bp2" data-video-toggle="bp2">
-          <img class="track-thumb" src="../images/album-covers/marshall-mathers-lp/bitch-please-ii-cover.jpg" alt="Bitch Please II (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/marshall-mathers-lp/bitch-please-ii.html">
+            <img class="track-thumb" src="../images/album-covers/marshall-mathers-lp/bitch-please-ii-cover.jpg" alt="Bitch Please II (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Bitch Please II (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-bp2" data-video-toggle="bp2">Bitch Please II (Instrumental)</button>
+            <a href="/songs/marshall-mathers-lp/bitch-please-ii.html">Bitch Please II (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Dr. Dre</p>
@@ -1123,12 +1039,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-twia">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-twia" data-video-toggle="twia">
-          <img class="track-thumb" src="../images/album-covers/marshall-mathers-lp/way-i-am-cover.jpg" alt="The Way I Am (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/marshall-mathers-lp/way-i-am.html">
+            <img class="track-thumb" src="../images/album-covers/marshall-mathers-lp/way-i-am-cover.jpg" alt="The Way I Am (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play The Way I Am (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-twia" data-video-toggle="twia">The Way I Am (Instrumental)</button>
+            <a href="/songs/marshall-mathers-lp/way-i-am.html">The Way I Am (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Eminem</p>
@@ -1144,12 +1063,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-stan">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-stan" data-video-toggle="stan">
-          <img class="track-thumb" src="../images/album-covers/marshall-mathers-lp/stan-cover.jpg" alt="Stan (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/marshall-mathers-lp/stan.html">
+            <img class="track-thumb" src="../images/album-covers/marshall-mathers-lp/stan-cover.jpg" alt="Stan (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Stan (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-stan" data-video-toggle="stan">Stan (Instrumental)</button>
+            <a href="/songs/marshall-mathers-lp/stan.html">Stan (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by The 45 King<br>Co-Produced by Eminem</p>
@@ -1165,12 +1087,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-soy">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-soy" data-video-toggle="soy">
-          <img class="track-thumb" src="../images/album-covers/devils-night/shit-on-you-cover.jpg" alt="Shit On You (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/devils-night/shit-on-you.html">
+            <img class="track-thumb" src="../images/album-covers/devils-night/shit-on-you-cover.jpg" alt="Shit On You (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Shit On You (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-soy" data-video-toggle="soy">Shit On You (Instrumental)</button>
+            <a href="/songs/devils-night/shit-on-you.html">Shit On You (Instrumental)</a>
           </h2>
           <p class="track-artist">D12</p>
           <p class="track-producer">Produced by DJ Head</p>
@@ -1186,12 +1111,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-iremember">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-iremember" data-video-toggle="iremember">
-          <img class="track-thumb" src="../images/album-covers/devils-night/shit-on-you-cover.jpg" alt="I Remember (Dedicated To Whitey Ford) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/non-album/i-remember.html">
+            <img class="track-thumb" src="../images/album-covers/devils-night/shit-on-you-cover.jpg" alt="I Remember (Dedicated To Whitey Ford) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play I Remember (Dedicated To Whitey Ford)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-iremember" data-video-toggle="iremember">I Remember (Dedicated To Whitey Ford)</button>
+            <a href="/songs/non-album/i-remember.html">I Remember (Dedicated To Whitey Ford)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Eminem</p>
@@ -1207,12 +1135,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-ppills">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-ppills" data-video-toggle="ppills">
-          <img class="track-thumb" src="../images/album-covers/devils-night/purple-pills-cover.jpg" alt="Purple Pills (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/devils-night/purple-pills.html">
+            <img class="track-thumb" src="../images/album-covers/devils-night/purple-pills-cover.jpg" alt="Purple Pills (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Purple Pills (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-ppills" data-video-toggle="ppills">Purple Pills (Instrumental)</button>
+            <a href="/songs/devils-night/purple-pills.html">Purple Pills (Instrumental)</a>
           </h2>
           <p class="track-artist">D12</p>
           <p class="track-producer">Produced by Eminem<br>Additional Production by Jeff Bass</p>
@@ -1228,12 +1159,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-pistol">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-pistol" data-video-toggle="pistol">
-          <img class="track-thumb" src="../images/album-covers/devils-night/pistol-pistol-cover.jpg" alt="Pistol Pistol (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/devils-night/pistol-pistol.html">
+            <img class="track-thumb" src="../images/album-covers/devils-night/pistol-pistol-cover.jpg" alt="Pistol Pistol (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Pistol Pistol (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-pistol" data-video-toggle="pistol">Pistol Pistol (Instrumental)</button>
+            <a href="/songs/devils-night/pistol-pistol.html">Pistol Pistol (Instrumental)</a>
           </h2>
           <p class="track-artist">D12</p>
           <p class="track-producer">Produced by Eminem<br>Additional Production by Denaun Porter</p>
@@ -1249,12 +1183,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-fightmusic">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-fightmusic" data-video-toggle="fightmusic">
-          <img class="track-thumb" src="../images/album-covers/devils-night/fight-music-cover.jpg" alt="Fight Music (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/devils-night/fight-music.html">
+            <img class="track-thumb" src="../images/album-covers/devils-night/fight-music-cover.jpg" alt="Fight Music (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Fight Music (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-fightmusic" data-video-toggle="fightmusic">Fight Music (Instrumental)</button>
+            <a href="/songs/devils-night/fight-music.html">Fight Music (Instrumental)</a>
           </h2>
           <p class="track-artist">D12</p>
           <p class="track-producer">Produced by Dr. Dre</p>
@@ -1270,12 +1207,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-buzz">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-buzz" data-video-toggle="buzz">
-          <img class="track-thumb" src="../images/album-covers/devils-night/blow-my-buzz-cover.jpeg" alt="Blow My Buzz (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/devils-night/blow-my-buzz.html">
+            <img class="track-thumb" src="../images/album-covers/devils-night/blow-my-buzz-cover.jpeg" alt="Blow My Buzz (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Blow My Buzz (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-buzz" data-video-toggle="buzz">Blow My Buzz (Instrumental)</button>
+            <a href="/songs/devils-night/blow-my-buzz.html">Blow My Buzz (Instrumental)</a>
           </h2>
           <p class="track-artist">D12</p>
           <p class="track-producer">Produced by Eminem<br>Co-Produced by Jeff Bass</p>
@@ -1291,12 +1231,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-withoutme">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-withoutme" data-video-toggle="withoutme">
-          <img class="track-thumb" src="../images/album-covers/eminem-show/without-me-cover.jpg" alt="Without Me (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/eminem-show/without-me.html">
+            <img class="track-thumb" src="../images/album-covers/eminem-show/without-me-cover.jpg" alt="Without Me (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Without Me (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-withoutme" data-video-toggle="withoutme">Without Me (Instrumental)</button>
+            <a href="/songs/eminem-show/without-me.html">Without Me (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Eminem<br>Co-Produced by Jeff Bass<br>Additional Production by DJ Head</p>
@@ -1312,12 +1255,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-rockcity">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-rockcity" data-video-toggle="rockcity">
-          <img class="track-thumb" src="../images/album-covers/feat/royce-da-5'9-rock-city-cover.jpg" alt="Rock City (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/feat/rock-city.html">
+            <img class="track-thumb" src="../images/album-covers/feat/royce-da-5'9-rock-city-cover.jpg" alt="Rock City (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Rock City (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-rockcity" data-video-toggle="rockcity">Rock City (Instrumental)</button>
+            <a href="/songs/feat/rock-city.html">Rock City (Instrumental)</a>
           </h2>
           <p class="track-artist">Royce Da 5’9“ feat. Eminem</p>
           <p class="track-producer">Produced by Red Spyda</p>
@@ -1333,12 +1279,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-closet">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-closet" data-video-toggle="closet">
-          <img class="track-thumb" src="../images/album-covers/eminem-show/cleanin-out-my-closet-cover.jpg" alt="Cleanin’ Out My Closet (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/eminem-show/cleanin-out-my-closet.html">
+            <img class="track-thumb" src="../images/album-covers/eminem-show/cleanin-out-my-closet-cover.jpg" alt="Cleanin’ Out My Closet (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Cleanin’ Out My Closet (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-closet" data-video-toggle="closet">Cleanin’ Out My Closet (Instrumental)</button>
+            <a href="/songs/eminem-show/cleanin-out-my-closet.html">Cleanin’ Out My Closet (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Eminem &amp; Jeff Bass</p>
@@ -1354,12 +1303,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-collapse">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-collapse" data-video-toggle="collapse">
-          <img class="track-thumb" src="../images/album-covers/eminem-show/til-i-collapse-cover.jpg" alt="Till I Collapse (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/eminem-show/till-i-collapse.html">
+            <img class="track-thumb" src="../images/album-covers/eminem-show/til-i-collapse-cover.jpg" alt="Till I Collapse (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play ’Till I Collapse (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-collapse" data-video-toggle="collapse">’Till I Collapse (Instrumental)</button>
+            <a href="/songs/eminem-show/till-i-collapse.html">’Till I Collapse (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Eminem</p>
@@ -1375,12 +1327,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-superman">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-superman" data-video-toggle="superman">
-          <img class="track-thumb" src="../images/album-covers/eminem-show/superman-cover.jpg" alt="Superman (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/eminem-show/superman.html">
+            <img class="track-thumb" src="../images/album-covers/eminem-show/superman-cover.jpg" alt="Superman (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Superman (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-superman" data-video-toggle="superman">Superman (Instrumental)</button>
+            <a href="/songs/eminem-show/superman.html">Superman (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Eminem<br>Additional Production by Jeff Bass</p>
@@ -1396,12 +1351,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-sftm">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-sftm" data-video-toggle="sftm">
-          <img class="track-thumb" src="../images/album-covers/eminem-show/sing-for-the-moment-cover.jpg" alt="Sing For The Moment (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/eminem-show/sing-for-the-moment.html">
+            <img class="track-thumb" src="../images/album-covers/eminem-show/sing-for-the-moment-cover.jpg" alt="Sing For The Moment (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Sing For The Moment (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-sftm" data-video-toggle="sftm">Sing For The Moment (Instrumental)</button>
+            <a href="/songs/eminem-show/sing-for-the-moment.html">Sing For The Moment (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Eminem<br>Co-Produced by Jeff Bass</p>
@@ -1417,12 +1375,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-business">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-business" data-video-toggle="business">
-          <img class="track-thumb" src="../images/album-covers/eminem-show/business-cover.jpg" alt="Business (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/eminem-show/business.html">
+            <img class="track-thumb" src="../images/album-covers/eminem-show/business-cover.jpg" alt="Business (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Business (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-business" data-video-toggle="business">Business (Instrumental)</button>
+            <a href="/songs/eminem-show/business.html">Business (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Dr. Dre</p>
@@ -1438,12 +1399,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-squaredance">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-squaredance" data-video-toggle="squaredance">
-          <img class="track-thumb" src="../images/album-covers/eminem-show/eminem-show_2-cover.jpg" alt="Square Dance (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/eminem-show/square-dance.html">
+            <img class="track-thumb" src="../images/album-covers/eminem-show/eminem-show_2-cover.jpg" alt="Square Dance (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Square Dance (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-squaredance" data-video-toggle="squaredance">Square Dance (Instrumental)</button>
+            <a href="/songs/eminem-show/square-dance.html">Square Dance (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Eminem</p>
@@ -1459,12 +1423,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-swys">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-swys" data-video-toggle="swys">
-          <img class="track-thumb" src="../images/album-covers/eminem-show/eminem-show_2-cover.jpg" alt="Say What You Say (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/eminem-show/say-what-you-say.html">
+            <img class="track-thumb" src="../images/album-covers/eminem-show/eminem-show_2-cover.jpg" alt="Say What You Say (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Say What You Say (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-swys" data-video-toggle="swys">Say What You Say (Instrumental)</button>
+            <a href="/songs/eminem-show/say-what-you-say.html">Say What You Say (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Dr. Dre</p>
@@ -1480,12 +1447,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-loseyourself">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-loseyourself" data-video-toggle="loseyourself">
-          <img class="track-thumb" src="../images/album-covers/8-mile/lose-yourself-cover.jpg" alt="Lose Yourself (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/8-mile-soundtrack/lose-yourself.html">
+            <img class="track-thumb" src="../images/album-covers/8-mile/lose-yourself-cover.jpg" alt="Lose Yourself (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Lose Yourself (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-loseyourself" data-video-toggle="loseyourself">Lose Yourself (Instrumental)</button>
+            <a href="/songs/8-mile-soundtrack/lose-yourself.html">Lose Yourself (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Eminem<br>Additional Production by Jeff Bass</p>
@@ -1501,12 +1471,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-loveme">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-loveme" data-video-toggle="loveme">
-          <img class="track-thumb" src="../images/album-covers/8-mile/8-mile_2-cover.jpg" alt="Love Me (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/8-mile-soundtrack/love-me.html">
+            <img class="track-thumb" src="../images/album-covers/8-mile/8-mile_2-cover.jpg" alt="Love Me (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Love Me (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-loveme" data-video-toggle="loveme">Love Me (Instrumental)</button>
+            <a href="/songs/8-mile-soundtrack/love-me.html">Love Me (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem, Obie Trice &amp; 50 Cent</p>
           <p class="track-producer">Produced by Eminem<br>Additional Production by Luis Resto</p>
@@ -1522,12 +1495,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-8mile">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-8mile" data-video-toggle="8mile">
-          <img class="track-thumb" src="../images/album-covers/8-mile/8-mile_2-cover.jpg" alt="8 Mile (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/8-mile-soundtrack/8-mile.html">
+            <img class="track-thumb" src="../images/album-covers/8-mile/8-mile_2-cover.jpg" alt="8 Mile (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play 8 Mile (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-8mile" data-video-toggle="8mile">8 Mile (Instrumental)</button>
+            <a href="/songs/8-mile-soundtrack/8-mile.html">8 Mile (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Eminem<br>Additional Production by Luis Resto</p>
@@ -1543,12 +1519,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-rapgame">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-rapgame" data-video-toggle="rapgame">
-          <img class="track-thumb" src="../images/album-covers/8-mile/8-mile_2-cover.jpg" alt="Rap Game (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/8-mile-soundtrack/rap-game.html">
+            <img class="track-thumb" src="../images/album-covers/8-mile/8-mile_2-cover.jpg" alt="Rap Game (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Rap Game (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-rapgame" data-video-toggle="rapgame">Rap Game (Instrumental)</button>
+            <a href="/songs/8-mile-soundtrack/rap-game.html">Rap Game (Instrumental)</a>
           </h2>
           <p class="track-artist">D12</p>
           <p class="track-producer">Produced by Eminem &amp; Denaun Porter</p>
@@ -1564,12 +1543,15 @@ details:not([open]) > summary.promo-summary:focus {
 
      <article class="track-card" id="track-8milesandrunnin">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-8milesandrunnin" data-video-toggle="8milesandrunnin">
-          <img class="track-thumb" src="../images/album-covers/8-mile/8-mile_2-cover.jpg" alt="8 Miles And Runnin’ (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/8-mile-soundtrack/8-miles-and-runnin.html">
+            <img class="track-thumb" src="../images/album-covers/8-mile/8-mile_2-cover.jpg" alt="8 Miles And Runnin’ (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play 8 Miles And Runnin’ (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-8milesandrunnin" data-video-toggle="8milesandrunnin">8 Miles And Runnin’ (Instrumental)</button>
+            <a href="/songs/8-mile-soundtrack/8-miles-and-runnin.html">8 Miles And Runnin’ (Instrumental)</a>
           </h2>
           <p class="track-artist">JAY-Z feat. Freeway</p>
           <p class="track-producer">Produced by Eminem</p>
@@ -1585,12 +1567,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-rabbitrun">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-rabbitrun" data-video-toggle="rabbitrun">
-          <img class="track-thumb" src="../images/album-covers/8-mile/8-mile_2-cover.jpg" alt="Rabbit Run (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/8-mile-soundtrack/rabbit-run.html">
+            <img class="track-thumb" src="../images/album-covers/8-mile/8-mile_2-cover.jpg" alt="Rabbit Run (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Rabbit Run (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-rabbitrun" data-video-toggle="rabbitrun">Rabbit Run (Instrumental)</button>
+            <a href="/songs/8-mile-soundtrack/rabbit-run.html">Rabbit Run (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Eminem<br>Additional Production by Luis Resto</p>
@@ -1606,12 +1591,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-rapname">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-rapname" data-video-toggle="rapname">
-          <img class="track-thumb" src="../images/album-covers/feat/obie-trice-rap-name-cover.jpg" alt="Rap Name (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/produced-only/rap-name.html">
+            <img class="track-thumb" src="../images/album-covers/feat/obie-trice-rap-name-cover.jpg" alt="Rap Name (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Rap Name (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-rapname" data-video-toggle="rapname">Rap Name (Instrumental)</button>
+            <a href="/songs/produced-only/rap-name.html">Rap Name (Instrumental)</a>
           </h2>
           <p class="track-artist">Obie Trice</p>
           <p class="track-producer">Produced by Eminem</p>
@@ -1627,12 +1615,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-cross">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-cross" data-video-toggle="cross">
-          <img class="track-thumb" src="../images/album-covers/feat/nas-the-cross_2-cover.jpg" alt="The Cross (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/produced-only/cross.html">
+            <img class="track-thumb" src="../images/album-covers/feat/nas-the-cross_2-cover.jpg" alt="The Cross (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play The Cross (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-cross" data-video-toggle="cross">The Cross (Instrumental)</button>
+            <a href="/songs/produced-only/cross.html">The Cross (Instrumental)</a>
           </h2>
           <p class="track-artist">Nas</p>
           <p class="track-producer">Produced by Eminem</p>
@@ -1648,12 +1639,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-shtfan">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-shtfan" data-video-toggle="shtfan">
-          <img class="track-thumb" src="../images/album-covers/feat/obie-trice-shit-hits-the-fan-cover.jpg" alt="Shit Hits The Fan (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/feat/shit-hits-the-fan.html">
+            <img class="track-thumb" src="../images/album-covers/feat/obie-trice-shit-hits-the-fan-cover.jpg" alt="Shit Hits The Fan (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Shit Hits The Fan (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-shtfan" data-video-toggle="shtfan">Shit Hits The Fan (Instrumental)</button>
+            <a href="/songs/feat/shit-hits-the-fan.html">Shit Hits The Fan (Instrumental)</a>
           </h2>
           <p class="track-artist">Obie Trice feat. Dr. Dre</p>
           <p class="track-producer">Produced by Dr. Dre &amp; Mike Elizondo</p>
@@ -1669,12 +1663,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-gotsometeeth">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-gotsometeeth" data-video-toggle="gotsometeeth">
-          <img class="track-thumb" src="../images/album-covers/feat/obie-trice-got-some-teeth-cover.jpg" alt="Got Some Teeth (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/produced-only/got-some-teeth.html">
+            <img class="track-thumb" src="../images/album-covers/feat/obie-trice-got-some-teeth-cover.jpg" alt="Got Some Teeth (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Got Some Teeth (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-gotsometeeth" data-video-toggle="gotsometeeth">Got Some Teeth (Instrumental)</button>
+            <a href="/songs/produced-only/got-some-teeth.html">Got Some Teeth (Instrumental)</a>
           </h2>
           <p class="track-artist">Obie Trice</p>
           <p class="track-producer">Produced by Eminem<br>Additional Production by Luis Resto</p>
@@ -1690,12 +1687,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-runnin-dtl">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-runnin-dtl" data-video-toggle="runnin-dtl">
-          <img class="track-thumb" src="../images/album-covers/feat/2pac-runnin'-cover.jpg" alt="Runnin’ [Dying To Live] (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/produced-only/runnin-dying-to-live.html">
+            <img class="track-thumb" src="../images/album-covers/feat/2pac-runnin'-cover.jpg" alt="Runnin’ [Dying To Live] (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Runnin’ [Dying To Live] (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-runnin-dtl" data-video-toggle="runnin-dtl">Runnin’ [Dying To Live] (Instrumental)</button>
+            <a href="/songs/produced-only/runnin-dying-to-live.html">Runnin’ [Dying To Live] (Instrumental)</a>
           </h2>
           <p class="track-artist">2Pac feat. The Notorious B.I.G.</p>
           <p class="track-producer">Produced by Eminem</p>
@@ -1711,12 +1711,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-onedayems">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-onedayems" data-video-toggle="onedayems">
-          <img class="track-thumb" src="../images/album-covers/feat/2pac-one-day-at-a-time-cover.jpg" alt="One Day At A Time (Em’s Version) (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/feat/one-day-at-a-time.html">
+            <img class="track-thumb" src="../images/album-covers/feat/2pac-one-day-at-a-time-cover.jpg" alt="One Day At A Time (Em’s Version) (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play One Day At A Time [Em’s Version] (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-onedayems" data-video-toggle="onedayems">One Day At A Time [Em’s Version] (Instrumental)</button>
+            <a href="/songs/feat/one-day-at-a-time.html">One Day At A Time [Em’s Version] (Instrumental)</a>
           </h2>
           <p class="track-artist">2Pac with Eminem feat. Outlawz</p>
           <p class="track-producer">Produced by Eminem</p>
@@ -1732,12 +1735,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-dontcomedown">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-dontcomedown" data-video-toggle="dontcomedown">
-          <img class="track-thumb" src="../images/album-covers/feat/dont-come-down-cover.jpg" alt="Don’t Come Down (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/produced-only/dont-come-down.html">
+            <img class="track-thumb" src="../images/album-covers/feat/dont-come-down-cover.jpg" alt="Don’t Come Down (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Don’t Come Down (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-dontcomedown" data-video-toggle="dontcomedown">Don’t Come Down (Instrumental)</button>
+            <a href="/songs/produced-only/dont-come-down.html">Don’t Come Down (Instrumental)</a>
           </h2>
           <p class="track-artist">Obie Trice</p>
           <p class="track-producer">Produced by Eminem &amp; Emile Haynie</p>
@@ -1753,12 +1759,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-myband">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-myband" data-video-toggle="myband">
-          <img class="track-thumb" src="../images/album-covers/d12-world/my-band-cover.jpg" alt="My Band (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/d12-world/my-band.html">
+            <img class="track-thumb" src="../images/album-covers/d12-world/my-band-cover.jpg" alt="My Band (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play My Band (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-myband" data-video-toggle="myband">My Band (Instrumental)</button>
+            <a href="/songs/d12-world/my-band.html">My Band (Instrumental)</a>
           </h2>
           <p class="track-artist">D12</p>
           <p class="track-producer">Produced by Eminem<br>Additional Production by Luis Resto</p>
@@ -1774,12 +1783,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-40oz">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-40oz" data-video-toggle="40oz">
-          <img class="track-thumb" src="../images/album-covers/d12-world/40-oz-cover.jpg" alt="40 Oz. (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/d12-world/40-oz.html">
+            <img class="track-thumb" src="../images/album-covers/d12-world/40-oz-cover.jpg" alt="40 Oz. (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play 40 Oz. (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-40oz" data-video-toggle="40oz">40 Oz. (Instrumental)</button>
+            <a href="/songs/d12-world/40-oz.html">40 Oz. (Instrumental)</a>
           </h2>
           <p class="track-artist">D12</p>
           <p class="track-producer">Produced by Track Boyz</p>
@@ -1795,12 +1807,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-40oz-remix">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-40oz-remix" data-video-toggle="40oz-remix">
-          <img class="track-thumb" src="../images/album-covers/d12-world/40-oz-remix-lil-john-cover.jpg" alt="40 Oz. (Remix by Lil Jon) [Instrumental] cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/non-album/40-oz-lil-jon-remix.html">
+            <img class="track-thumb" src="../images/album-covers/d12-world/40-oz-remix-lil-john-cover.jpg" alt="40 Oz. (Remix by Lil Jon) [Instrumental] cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play 40 Oz. (Remix by Lil Jon) [Instrumental]">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-40oz-remix" data-video-toggle="40oz-remix">40 Oz. (Remix by Lil Jon) [Instrumental]</button>
+            <a href="/songs/non-album/40-oz-lil-jon-remix.html">40 Oz. (Remix by Lil Jon) [Instrumental]</a>
           </h2>
           <p class="track-artist">D12</p>
           <p class="track-producer">Produced by Lil Jon</p>
@@ -1816,12 +1831,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-ap2">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-ap2" data-video-toggle="ap2">
-          <img class="track-thumb" src="../images/album-covers/d12-world/american-psycho-2-cover.jpg" alt="American Psycho II (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/d12-world/american-psycho-2.html">
+            <img class="track-thumb" src="../images/album-covers/d12-world/american-psycho-2-cover.jpg" alt="American Psycho II (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play American Psycho II (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-ap2" data-video-toggle="ap2">American Psycho II (Instrumental)</button>
+            <a href="/songs/d12-world/american-psycho-2.html">American Psycho II (Instrumental)</a>
           </h2>
           <p class="track-artist">D12</p>
           <p class="track-producer">Produced by Dr. Dre &amp; Mike Elizondo</p>
@@ -1837,12 +1855,15 @@ details:not([open]) > summary.promo-summary:focus {
 
      <article class="track-card" id="track-onfire">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-onfire" data-video-toggle="onfire">
-          <img class="track-thumb" src="../images/album-covers/feat/lloyd-banks-on-fire-cover.jpg" alt="On Fire (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/produced-only/on-fire-lloyd-banks.html">
+            <img class="track-thumb" src="../images/album-covers/feat/lloyd-banks-on-fire-cover.jpg" alt="On Fire (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play On Fire (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-onfire" data-video-toggle="onfire">On Fire (Instrumental)</button>
+            <a href="/songs/produced-only/on-fire-lloyd-banks.html">On Fire (Instrumental)</a>
           </h2>
           <p class="track-artist">Lloyd Banks</p>
           <p class="track-producer" hidden>Produced by K1 Mil<br>Co-Produced by Eminem<br>Additional Production by Luis Resto</p>
@@ -1858,12 +1879,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-howcome">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-howcome" data-video-toggle="howcome">
-          <img class="track-thumb" src="../images/album-covers/d12-world/how-come-cover.jpg" alt="How Come (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/d12-world/how-come.html">
+            <img class="track-thumb" src="../images/album-covers/d12-world/how-come-cover.jpg" alt="How Come (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play How Come (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-howcome" data-video-toggle="howcome">How Come (Instrumental)</button>
+            <a href="/songs/d12-world/how-come.html">How Come (Instrumental)</a>
           </h2>
           <p class="track-artist">D12</p>
           <p class="track-producer">Produced by Witt &amp; Pep</p>
@@ -1879,12 +1903,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-warriorpt2">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-warriorpt2" data-video-toggle="warriorpt2">
-          <img class="track-thumb" src="../images/album-covers/feat/lloyd-banks-warrior-pt-2-cover.jpg" alt="Warrior, Pt. 2 (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/feat/warrior-pt-2.html">
+            <img class="track-thumb" src="../images/album-covers/feat/lloyd-banks-warrior-pt-2-cover.jpg" alt="Warrior, Pt. 2 (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Warrior, Pt. 2 (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-warriorpt2" data-video-toggle="warriorpt2">Warrior, Pt. 2 (Instrumental)</button>
+            <a href="/songs/feat/warrior-pt-2.html">Warrior, Pt. 2 (Instrumental)</a>
           </h2>
           <p class="track-artist">Lloyd Banks feat. Eminem, 50 Cent &amp; Nate Dogg</p>
           <p class="track-producer" hidden>Produced by Eminem</p>
@@ -1900,12 +1927,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-warriorpt2">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-warriorpt2" data-video-toggle="warriorpt2">
-          <img class="track-thumb" src="../images/album-covers/feat/dj-kay-slay-im-gone-cover.jpg" alt="Warrior, Pt. 2 (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/feat/im-gone.html">
+            <img class="track-thumb" src="../images/album-covers/feat/dj-kay-slay-im-gone-cover.jpg" alt="Warrior, Pt. 2 (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play I’m Gone (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-warriorpt2" data-video-toggle="warriorpt2">I’m Gone (Instrumental)</button>
+            <a href="/songs/feat/im-gone.html">I’m Gone (Instrumental)</a>
           </h2>
           <p class="track-artist">DJ Kay Slay feat. Eminem &amp; Obie Trice</p>
           <p class="track-producer" hidden>Produced by Eminem<br>Additional Production by Luis Resto</p>
@@ -1921,12 +1951,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-thugsgetlonely">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-thugsgetlonely" data-video-toggle="thugsgetlonely">
-          <img class="track-thumb" src="../images/album-covers/feat/2pac-thugs-get-lonely-too-cover.jpg" alt="Thugs Get Lonely Too (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/produced-only/thugs-get-lonely-too.html">
+            <img class="track-thumb" src="../images/album-covers/feat/2pac-thugs-get-lonely-too-cover.jpg" alt="Thugs Get Lonely Too (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Thugs Get Lonely Too (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-thugsgetlonely" data-video-toggle="thugsgetlonely">Thugs Get Lonely Too (Instrumental)</button>
+            <a href="/songs/produced-only/thugs-get-lonely-too.html">Thugs Get Lonely Too (Instrumental)</a>
           </h2>
           <p class="track-artist">2Pac feat. Nate Dogg</p>
           <p class="track-producer" hidden>Produced by Eminem<br>Additional Production by Luis Resto</p>
@@ -1942,12 +1975,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-justloseit">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-justloseit" data-video-toggle="justloseit">
-          <img class="track-thumb" src="../images/album-covers/encore/just-lose-it-cover.jpg" alt="Just Lose It (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/encore/just-lose-it.html">
+            <img class="track-thumb" src="../images/album-covers/encore/just-lose-it-cover.jpg" alt="Just Lose It (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Just Lose It (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-justloseit" data-video-toggle="justloseit">Just Lose It (Instrumental)</button>
+            <a href="/songs/encore/just-lose-it.html">Just Lose It (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Dr. Dre &amp; Mike Elizondo</p>
@@ -1963,12 +1999,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-encore">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-encore" data-video-toggle="encore">
-          <img class="track-thumb" src="../images/album-covers/encore/encore-single-cover.jpg" alt="Encore (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/encore/encore-curtains.html">
+            <img class="track-thumb" src="../images/album-covers/encore/encore-single-cover.jpg" alt="Encore (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Encore (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-encore" data-video-toggle="encore">Encore (Instrumental)</button>
+            <a href="/songs/encore/encore-curtains.html">Encore (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Dr. Dre &amp; Mark Batson</p>
@@ -1984,15 +2023,18 @@ details:not([open]) > summary.promo-summary:focus {
 
      <article class="track-card" id="track-ghettogospel">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-ghettogospel" data-video-toggle="ghettogospel">
-          <img class="track-thumb" src="../images/album-covers/feat/2pac-ghetto-gospel-cover.jpg" alt="Ghetto Gospel (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/produced-only/ghetto-gospel.html">
+            <img class="track-thumb" src="../images/album-covers/feat/2pac-ghetto-gospel-cover.jpg" alt="Ghetto Gospel (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Ghetto Gospel (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-ghettogospel" data-video-toggle="ghettogospel">Ghetto Gospel (Instrumental)</button>
+            <a href="/songs/produced-only/ghetto-gospel.html">Ghetto Gospel (Instrumental)</a>
           </h2>
           <p class="track-artist">2Pac</p>
-          <p class="track-producer" hidden>Produced by Eminem<br>Additional Production by Luis Resto</p>
+          <p class="track-producer">Produced by Eminem<br>Additional Production by Luis Resto</p>
           <p class="track-album">Ghetto Gospel [Single]</p>
         </div>
       </div>
@@ -2005,12 +2047,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-lts">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-lts" data-video-toggle="lts">
-          <img class="track-thumb" src="../images/album-covers/encore/like-toy-soldiers-cover.jpg" alt="Like Toy Soldiers (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/encore/like-toy-soldiers.html">
+            <img class="track-thumb" src="../images/album-covers/encore/like-toy-soldiers-cover.jpg" alt="Like Toy Soldiers (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Like Toy Soldiers (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-lts" data-video-toggle="lts">Like Toy Soldiers (Instrumental)</button>
+            <a href="/songs/encore/like-toy-soldiers.html">Like Toy Soldiers (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Eminem<br>Additional Production by Luis Resto</p>
@@ -2026,12 +2071,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-mockingbird">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-mockingbird" data-video-toggle="mockingbird">
-          <img class="track-thumb" src="../images/album-covers/encore/mockingbird-cover.jpeg" alt="Mockingbird (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/encore/mockingbird.html">
+            <img class="track-thumb" src="../images/album-covers/encore/mockingbird-cover.jpeg" alt="Mockingbird (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Mockingbird (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-mockingbird" data-video-toggle="mockingbird">Mockingbird (Instrumental)</button>
+            <a href="/songs/encore/mockingbird.html">Mockingbird (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Eminem<br>Additional Production by Luis Resto</p>
@@ -2047,15 +2095,18 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-rockstar">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-rockstar" data-video-toggle="rockstar">
-          <img class="track-thumb" src="../images/album-covers/feat/bizarre-rock-star-cover.jpg" alt="Rockstar (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/produced-only/rockstar.html">
+            <img class="track-thumb" src="../images/album-covers/feat/bizarre-rock-star-cover.jpg" alt="Rockstar (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Rockstar (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-rockstar" data-video-toggle="rockstar">Rockstar (Instrumental)</button>
+            <a href="/songs/produced-only/rockstar.html">Rockstar (Instrumental)</a>
           </h2>
           <p class="track-artist">Bizarre</p>
-          <p class="track-producer" hidden>Produced by Eminem<br>Additional Production by Luis Resto</p>
+          <p class="track-producer">Produced by Eminem<br>Additional Production by Luis Resto</p>
           <p class="track-album">Rockstar [Single]</p>
         </div>
       </div>
@@ -2068,12 +2119,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-alt">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-alt" data-video-toggle="alt">
-          <img class="track-thumb" src="../images/album-covers/encore/ass-like-that-cover.jpg" alt="Ass Like That (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/encore/ass-like-that.html">
+            <img class="track-thumb" src="../images/album-covers/encore/ass-like-that-cover.jpg" alt="Ass Like That (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Ass Like That (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-alt" data-video-toggle="alt">Ass Like That (Instrumental)</button>
+            <a href="/songs/encore/ass-like-that.html">Ass Like That (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Dr. Dre &amp; Mike Elizondo</p>
@@ -2089,12 +2143,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-illhurtyou">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-illhurtyou" data-video-toggle="illhurtyou">
-          <img class="track-thumb" src="../images/album-covers/feat/busta-rhymes-ill-hurt-you-cover.jpg" alt="I’ll Hurt You (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/feat/ill-hurt-you.html">
+            <img class="track-thumb" src="../images/album-covers/feat/busta-rhymes-ill-hurt-you-cover.jpg" alt="I’ll Hurt You (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play I’ll Hurt You (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-illhurtyou" data-video-toggle="illhurtyou">I’ll Hurt You (Instrumental)</button>
+            <a href="/songs/feat/ill-hurt-you.html">I’ll Hurt You (Instrumental)</a>
           </h2>
           <p class="track-artist">Busta Rhymes feat. Eminem</p>
           <p class="track-producer">Produced by Scott Storch</p>
@@ -2110,15 +2167,18 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-welcome2detroit">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-welcome2detroit" data-video-toggle="welcome2detroit">
-          <img class="track-thumb" src="../images/album-covers/feat/trick-trick-welcome-2-detroit_2-cover.jpg" alt="Welcome 2 Detroit (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/feat/welcome-2-detroit.html">
+            <img class="track-thumb" src="../images/album-covers/feat/trick-trick-welcome-2-detroit_2-cover.jpg" alt="Welcome 2 Detroit (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Welcome 2 Detroit (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-welcome2detroit" data-video-toggle="welcome2detroit">Welcome 2 Detroit (Instrumental)</button>
+            <a href="/songs/feat/welcome-2-detroit.html">Welcome 2 Detroit (Instrumental)</a>
           </h2>
           <p class="track-artist">Trick Trick feat. Eminem</p>
-          <p class="track-producer" hidden>Produced by Eminem<br>Additional Production by Luis Resto</p>
+          <p class="track-producer">Produced by Eminem<br>Additional Production by Luis Resto</p>
           <p class="track-album">Welcome 2 Detroit [Promo Single]</p>
         </div>
       </div>
@@ -2129,14 +2189,41 @@ details:not([open]) > summary.promo-summary:focus {
       </div>
     </article>
 
-    <article class="track-card" id="track-whenimgone">
+      <article class="track-card" id="track-welcome2detroit">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-whenimgone" data-video-toggle="whenimgone">
-          <img class="track-thumb" src="../images/album-covers/curtain-call/when-i'm-gone-cover.jpg" alt="When I’m Gone (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/feat/drama-setter.html">
+            <img class="track-thumb" src="../images/album-covers/feat/tony-yayo-drama-setter-cover.jpg" alt="Drama Setter (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Drama Setter (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-whenimgone" data-video-toggle="whenimgone">When I’m Gone (Instrumental)</button>
+            <a href="/songs/feat/drama-setter.html">Drama Setter (Instrumental)</a>
+          </h2>
+          <p class="track-artist">Tony Yayo feat. Eminem</p>
+          <p class="track-producer">Produced by Eminem<br>Co-produced by Jeff Bass & Luis Resto</p>
+          <p class="track-album">Drama Setter [Single]</p>
+        </div>
+      </div>
+      <div class="track-video" id="video-drama-setter" hidden>
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/lCDNDCn_rn0" title="Drama Setter (Instrumental)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </article>
+
+    <article class="track-card" id="track-whenimgone">
+      <div class="track-body">
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/curtain-call/when-im-gone.html">
+            <img class="track-thumb" src="../images/album-covers/curtain-call/when-i'm-gone-cover.jpg" alt="When I’m Gone (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play When I’m Gone (Instrumental)">▶ Play</button>
+        </div>
+        <div class="track-meta">
+          <h2 class="track-title">
+            <a href="/songs/curtain-call/when-im-gone.html">When I’m Gone (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Eminem<br>Additional Production by Luis Resto</p>
@@ -2152,12 +2239,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-shakethat">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-shakethat" data-video-toggle="shakethat">
-          <img class="track-thumb" src="../images/album-covers/curtain-call/shake-that-cover.jpg" alt="Shake That (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/curtain-call/shake-that.html">
+            <img class="track-thumb" src="../images/album-covers/curtain-call/shake-that-cover.jpg" alt="Shake That (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Shake That (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-shakethat" data-video-toggle="shakethat">Shake That (Instrumental)</button>
+            <a href="/songs/curtain-call/shake-that.html">Shake That (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Eminem<br>Additional Production by Luis Resto</p>
@@ -2173,12 +2263,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-handsup">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-handsup" data-video-toggle="handsup">
-          <img class="track-thumb" src="../images/album-covers/feat/lloyd-banks-hands-up-cover.jpg" alt="Hands Up (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/produced-only/hands-up.html">
+            <img class="track-thumb" src="../images/album-covers/feat/lloyd-banks-hands-up-cover.jpg" alt="Hands Up (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Hands Up (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-handsup" data-video-toggle="handsup">Hands Up (Instrumental)</button>
+            <a href="/songs/produced-only/hands-up.html">Hands Up (Instrumental)</a>
           </h2>
           <p class="track-artist">Lloyd Banks feat. 50 Cent</p>
           <p class="track-producer">Produced by Eminem, Chris Styles &amp; Bang Out<br>Additional Production by Luis Resto</p>
@@ -2194,12 +2287,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-jamaicangirl">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-jamaicangirl" data-video-toggle="jamaicangirl">
-          <img class="track-thumb" src="../images/album-covers/feat/obie-trice-jamaican-girl-cover.jpg" alt="Jamaican Girl (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/produced-only/jamaican-girl.html">
+            <img class="track-thumb" src="../images/album-covers/feat/obie-trice-jamaican-girl-cover.jpg" alt="Jamaican Girl (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Jamaican Girl (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-jamaicangirl" data-video-toggle="jamaicangirl">Jamaican Girl (Instrumental)</button>
+            <a href="/songs/produced-only/jamaican-girl.html">Jamaican Girl (Instrumental)</a>
           </h2>
           <p class="track-artist">Obie Trice feat. Brick &amp; Lace</p>
           <p class="track-producer">Produced by Eminem</p>
@@ -2215,12 +2311,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-smackthat">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-smackthat" data-video-toggle="smackthat">
-          <img class="track-thumb" src="../images/album-covers/feat/akon-smack-that-cover.jpg" alt="Smack That (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/feat/smack-that.html">
+            <img class="track-thumb" src="../images/album-covers/feat/akon-smack-that-cover.jpg" alt="Smack That (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Smack That (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-smackthat" data-video-toggle="smackthat">Smack That (Instrumental)</button>
+            <a href="/songs/feat/smack-that.html">Smack That (Instrumental)</a>
           </h2>
           <p class="track-artist">Akon feat. Eminem</p>
           <p class="track-producer">Produced by Eminem</p>
@@ -2236,12 +2335,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-ydk">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-ydk" data-video-toggle="ydk">
-          <img class="track-thumb" src="../images/album-covers/re-up/you-don't-know-cover.jpeg" alt="You Don’t Know (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/re-up/you-dont-know.html">
+            <img class="track-thumb" src="../images/album-covers/re-up/you-don't-know-cover.jpeg" alt="You Don’t Know (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play You Don’t Know (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-ydk" data-video-toggle="ydk">You Don’t Know (Instrumental)</button>
+            <a href="/songs/re-up/you-dont-know.html">You Don’t Know (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem, 50 Cent, Lloyd Banks &amp; Ca$his</p>
           <p class="track-producer">Produced by Eminem<br>Additional Production by Luis Resto</p>
@@ -2257,12 +2359,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-jcc">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-jcc" data-video-toggle="jcc">
-          <img class="track-thumb" src="../images/album-covers/non-album/jimmy-crack-corn-(vocal-remix)-cover.jpg" alt="Jimmy Crack Corn (Vocal Remix) [Instrumental] cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/non-album/jimmy-crack-corn-remix.html">
+            <img class="track-thumb" src="../images/album-covers/non-album/jimmy-crack-corn-(vocal-remix)-cover.jpg" alt="Jimmy Crack Corn (Vocal Remix) [Instrumental] cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Jimmy Crack Corn (Vocal Remix) [Instrumental]">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-jcc" data-video-toggle="jcc">Jimmy Crack Corn (Vocal Remix) [Instrumental]</button>
+            <a href="/songs/non-album/jimmy-crack-corn-remix.html">Jimmy Crack Corn (Vocal Remix) [Instrumental]</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Eminem<br>Additional Production by Luis Resto</p>
@@ -2278,12 +2383,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-lacmotion">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-lacmotion" data-video-toggle="lacmotion">
-          <img class="track-thumb" src="../images/album-covers/feat/ca$his-lac-motion-cover.jpg" alt="’Lac Motion (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/produced-only/lac-motion.html">
+            <img class="track-thumb" src="../images/album-covers/feat/ca$his-lac-motion-cover.jpg" alt="’Lac Motion (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play ’Lac Motion (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-lacmotion" data-video-toggle="lacmotion">’Lac Motion (Instrumental)</button>
+            <a href="/songs/produced-only/lac-motion.html">’Lac Motion (Instrumental)</a>
           </h2>
           <p class="track-artist">Ca$his</p>
           <p class="track-producer">Produced by Eminem</p>
@@ -2299,12 +2407,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-cab">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-cab" data-video-toggle="cab">
-          <img class="track-thumb" src="../images/album-covers/relapse/crack-a-bottle-cover.jpg" alt="Crack A Bottle (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/relapse/crack-a-bottle.html">
+            <img class="track-thumb" src="../images/album-covers/relapse/crack-a-bottle-cover.jpg" alt="Crack A Bottle (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Crack A Bottle (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-cab" data-video-toggle="cab">Crack A Bottle (Instrumental)</button>
+            <a href="/songs/relapse/crack-a-bottle.html">Crack A Bottle (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Dr. Dre</p>
@@ -2320,12 +2431,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-wmy">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-wmy" data-video-toggle="wmy">
-          <img class="track-thumb" src="../images/album-covers/relapse/we-made-you-cover.jpg" alt="We Made You (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/relapse/we-made-you.html">
+            <img class="track-thumb" src="../images/album-covers/relapse/we-made-you-cover.jpg" alt="We Made You (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play We Made You (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-wmy" data-video-toggle="wmy">We Made You (Instrumental)</button>
+            <a href="/songs/relapse/we-made-you.html">We Made You (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Dr. Dre &amp; Eminem<br>Additional Production by Doc Ish</p>
@@ -2341,12 +2455,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-beautiful">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-beautiful" data-video-toggle="beautiful">
-          <img class="track-thumb" src="../images/album-covers/relapse/beautiful-cover.jpg" alt="Beautiful (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/relapse/beautiful.html">
+            <img class="track-thumb" src="../images/album-covers/relapse/beautiful-cover.jpg" alt="Beautiful (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Beautiful (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-beautiful" data-video-toggle="beautiful">Beautiful (Instrumental)</button>
+            <a href="/songs/relapse/beautiful.html">Beautiful (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Eminem<br>Co-Produced by Jeff Bass</p>
@@ -2362,12 +2479,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-notafraid">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-notafraid" data-video-toggle="notafraid">
-          <img class="track-thumb" src="../images/album-covers/recovery/not-afraid-cover.jpg" alt="Not Afraid (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/recovery/not-afraid.html">
+            <img class="track-thumb" src="../images/album-covers/recovery/not-afraid-cover.jpg" alt="Not Afraid (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Not Afraid (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-notafraid" data-video-toggle="notafraid">Not Afraid (Instrumental)</button>
+            <a href="/songs/recovery/not-afraid.html">Not Afraid (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Boi-1da<br>Additional Production by Eminem, Jordan Evans &amp; Matthew Burnett</p>
@@ -2383,12 +2503,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-survival">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-survival" data-video-toggle="survival">
-          <img class="track-thumb" src="../images/album-covers/marshall-mathers-lp-2/marshall-mathers-lp-2_3-cover.jpg" alt="Survival (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/marshall-mathers-lp-2/survival.html">
+            <img class="track-thumb" src="../images/album-covers/marshall-mathers-lp-2/marshall-mathers-lp-2_3-cover.jpg" alt="Survival (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Survival (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-survival" data-video-toggle="survival">Survival (Instrumental)</button>
+            <a href="/songs/marshall-mathers-lp-2/survival.html">Survival (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by DJ Khalil</p>
@@ -2404,12 +2527,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-berzerk">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-berzerk" data-video-toggle="berzerk">
-          <img class="track-thumb" src="../images/album-covers/marshall-mathers-lp-2/marshall-mathers-lp-2_3-cover.jpg" alt="Berzerk (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/marshall-mathers-lp-2/berzerk.html">
+            <img class="track-thumb" src="../images/album-covers/marshall-mathers-lp-2/marshall-mathers-lp-2_3-cover.jpg" alt="Berzerk (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Berzerk (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-berzerk" data-video-toggle="berzerk">Berzerk (Instrumental)</button>
+            <a href="/songs/marshall-mathers-lp-2/berzerk.html">Berzerk (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Rick Rubin</p>
@@ -2425,12 +2551,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-rapgod">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-rapgod" data-video-toggle="rapgod">
-          <img class="track-thumb" src="../images/album-covers/marshall-mathers-lp-2/marshall-mathers-lp-2_3-cover.jpg" alt="Rap God (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/marshall-mathers-lp-2/rap-god.html">
+            <img class="track-thumb" src="../images/album-covers/marshall-mathers-lp-2/marshall-mathers-lp-2_3-cover.jpg" alt="Rap God (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Rap God (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-rapgod" data-video-toggle="rapgod">Rap God (Instrumental)</button>
+            <a href="/songs/marshall-mathers-lp-2/rap-god.html">Rap God (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by DVLP<br>Co-Produced by Filthy</p>
@@ -2446,12 +2575,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-monster">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-monster" data-video-toggle="monster">
-          <img class="track-thumb" src="../images/album-covers/marshall-mathers-lp-2/marshall-mathers-lp-2_3-cover.jpg" alt="The Monster (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/marshall-mathers-lp-2/monster.html">
+            <img class="track-thumb" src="../images/album-covers/marshall-mathers-lp-2/marshall-mathers-lp-2_3-cover.jpg" alt="The Monster (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play The Monster (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-monster" data-video-toggle="monster">The Monster (Instrumental)</button>
+            <a href="/songs/marshall-mathers-lp-2/monster.html">The Monster (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Frequency<br>Co-Produced by Aalias</p>
@@ -2467,12 +2599,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-headlights">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-headlights" data-video-toggle="headlights">
-          <img class="track-thumb" src="../images/album-covers/marshall-mathers-lp-2/marshall-mathers-lp-2_3-cover.jpg" alt="Headlights (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/marshall-mathers-lp-2/headlights.html">
+            <img class="track-thumb" src="../images/album-covers/marshall-mathers-lp-2/marshall-mathers-lp-2_3-cover.jpg" alt="Headlights (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Headlights (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-headlights" data-video-toggle="headlights">Headlights (Instrumental)</button>
+            <a href="/songs/marshall-mathers-lp-2/headlights.html">Headlights (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Emile Haynie &amp; Jeff Bhasker<br>Additional Production by Eminem</p>
@@ -2488,12 +2623,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-calmdown">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-calmdown" data-video-toggle="calmdown">
-          <img class="track-thumb" src="../images/album-covers/feat/busta-rhymes-calm-down_2-cover.jpg" alt="Calm Down (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/feat/calm-down.html">
+            <img class="track-thumb" src="../images/album-covers/feat/busta-rhymes-calm-down_2-cover.jpg" alt="Calm Down (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Calm Down (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-calmdown" data-video-toggle="calmdown">Calm Down (Instrumental)</button>
+            <a href="/songs/feat/calm-down.html">Calm Down (Instrumental)</a>
           </h2>
           <p class="track-artist">Busta Rhymes feat. Eminem</p>
           <p class="track-producer">Produced by Scoop Deville<br>Additional Production by Eminem</p>
@@ -2509,12 +2647,15 @@ details:not([open]) > summary.promo-summary:focus {
 
     <article class="track-card" id="track-godzilla">
       <div class="track-body">
-        <button class="track-thumb-btn" type="button" aria-expanded="false" aria-controls="video-godzilla" data-video-toggle="godzilla">
-          <img class="track-thumb" src="../images/album-covers/music-to-be-murdered-by/godzilla-cover.jpg" alt="Godzilla (Instrumental) cover">
-        </button>
+        <div class="track-media-col">
+          <a class="track-thumb-link" href="/songs/music-to-be-murdered-by/godzilla.html">
+            <img class="track-thumb" src="../images/album-covers/music-to-be-murdered-by/godzilla-cover.jpg" alt="Godzilla (Instrumental) cover">
+          </a>
+          <button class="track-play-btn" type="button" aria-label="Play Godzilla (Instrumental)">▶ Play</button>
+        </div>
         <div class="track-meta">
           <h2 class="track-title">
-            <button class="track-toggle-title" type="button" aria-expanded="false" aria-controls="video-godzilla" data-video-toggle="godzilla">Godzilla (Instrumental)</button>
+            <a href="/songs/music-to-be-murdered-by/godzilla.html">Godzilla (Instrumental)</a>
           </h2>
           <p class="track-artist">Eminem</p>
           <p class="track-producer">Produced by Royce Da 5’9“ &amp; Eminem<br>Additional Production by Luis Resto</p>
@@ -2688,7 +2829,7 @@ details:not([open]) > summary.promo-summary:focus {
     }
 
     if (!href) {
-      const titleText = card.querySelector('.track-toggle-title')?.textContent?.trim() || card.querySelector('.track-title')?.textContent?.trim() || '';
+      const titleText = card.querySelector('.track-title')?.textContent?.trim() || '';
       href = songHrefByTitle.get(normalizeKey(titleText)) || null;
     }
 
@@ -2760,7 +2901,7 @@ details:not([open]) > summary.promo-summary:focus {
   applyFilter('all');
 })();
 
-// Shared player for all instrumentals and title-only detail toggles.
+// Shared player for all instrumentals.
 (() => {
   const playerSection = document.getElementById('instrumentalPlayer');
   const playerFrame = document.getElementById('playlistPlayer');
@@ -2898,14 +3039,16 @@ details:not([open]) > summary.promo-summary:focus {
 
   const setPlaybackUi = () => {
     cards.forEach((card) => {
-      const thumbButton = card.querySelector('.track-thumb-btn');
+      const playButton = card.querySelector('.track-play-btn');
       const isCurrent = currentTrack && card === currentTrack.card;
       card.classList.toggle('is-playing', isCurrent && isPlaying);
       card.classList.toggle('is-current-track', isCurrent);
-      if (thumbButton) {
-        if (isCurrent && isPlaying) thumbButton.dataset.state = 'playing';
-        else if (isCurrent) thumbButton.dataset.state = 'paused';
-        else thumbButton.dataset.state = 'idle';
+      if (playButton) {
+        const playing = Boolean(isCurrent && isPlaying);
+        const title = card.querySelector('.track-title')?.textContent.trim() || 'instrumental';
+        playButton.textContent = playing ? '❚❚ Pause' : '▶ Play';
+        playButton.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${title}`);
+        playButton.classList.toggle('is-active', playing);
       }
     });
     playerHeading.textContent = isPlaying ? 'Now Playing' : 'Music Player';
@@ -3029,84 +3172,15 @@ details:not([open]) > summary.promo-summary:focus {
   playerFrame.addEventListener('load', bindPlayerStateListener);
   window.addEventListener('message', handlePlayerMessage);
 
-  const handleMobileDetailsToggle = (card, isOpen) => {
-    if (!isMobileViewport()) return;
-    const trackRef = tracks.find((track) => track.card === card);
-    if (!trackRef || !trackRef.src) return;
-
-    if (isOpen) {
-      if (currentTrack === trackRef) {
-        if (!isPlaying) {
-          resumeCurrentTrack();
-        }
-      } else {
-        openTrack(trackRef, true);
-      }
-      return;
-    }
-
-    if (currentTrack === trackRef && isPlaying) {
-      pauseCurrentTrack();
-    }
-  };
-
-  const closeOtherOpenCards = (activeCard) => {
-    if (!isMobileViewport()) return;
-    cards.forEach((otherCard) => {
-      if (otherCard === activeCard || !otherCard.classList.contains('show-details')) return;
-      otherCard.classList.remove('show-details');
-      otherCard.setAttribute('aria-pressed', 'false');
-
-      const otherTitleBtn = otherCard.querySelector('.track-toggle-title');
-      if (otherTitleBtn) {
-        otherTitleBtn.setAttribute('aria-expanded', 'false');
-      }
-
-      const otherToggle = otherCard.querySelector('.track-toggle');
-      if (otherToggle) {
-        otherToggle.setAttribute('aria-expanded', 'false');
-        otherToggle.classList.remove('open');
-        otherToggle.textContent = '▾';
-      }
-
-      handleMobileDetailsToggle(otherCard, false);
-    });
-  };
-
-  window.handleInstrumentalDetailsToggle = handleMobileDetailsToggle;
-
   cards.forEach((card) => {
-    const thumbButton = card.querySelector('.track-thumb-btn');
-    const titleButton = card.querySelector('.track-toggle-title');
+    const playButton = card.querySelector('.track-play-btn');
     const trackVideo = card.querySelector('.track-video');
     const iframe = trackVideo ? trackVideo.querySelector('iframe') : null;
-    const title = titleButton ? titleButton.textContent.trim() : card.querySelector('.track-title')?.textContent.trim() || 'Instrumental';
+    const title = card.querySelector('.track-title')?.textContent.trim() || 'Instrumental';
     const src = iframe ? (iframe.getAttribute('src') || '') : '';
 
     tracks.push({ card, title, src });
     const trackRef = tracks[tracks.length - 1];
-
-    if (titleButton) {
-      titleButton.addEventListener('click', (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        card.classList.toggle('show-details');
-        const isOpen = card.classList.contains('show-details');
-        titleButton.setAttribute('aria-expanded', String(isOpen));
-        const detailToggle = card.querySelector('.track-toggle');
-        if (detailToggle) {
-          detailToggle.setAttribute('aria-expanded', String(isOpen));
-          detailToggle.textContent = isOpen ? '▴' : '▾';
-          detailToggle.classList.toggle('open', isOpen);
-        }
-        card.setAttribute('aria-pressed', String(isOpen));
-
-        if (isOpen) {
-          closeOtherOpenCards(card);
-        }
-        handleMobileDetailsToggle(card, isOpen);
-      });
-    }
 
     if (iframe) {
       iframe.remove();
@@ -3115,9 +3189,8 @@ details:not([open]) > summary.promo-summary:focus {
       trackVideo.remove();
     }
 
-    if (thumbButton && src) {
-      thumbButton.addEventListener('click', (event) => {
-        event.preventDefault();
+    if (playButton && src) {
+      playButton.addEventListener('click', () => {
         if (currentTrack === trackRef && isPlaying) {
           pauseCurrentTrack();
           return;
@@ -3174,148 +3247,6 @@ details:not([open]) > summary.promo-summary:focus {
 })();
 </script>
 
-<script id="collection-dropdown-enhancements-script">
-(() => {
-  const cards = Array.from(document.querySelectorAll('.track-card'));
-  if (!cards.length) return;
-  const isMobileViewport = () => window.matchMedia('(max-width: 720px)').matches;
-
-  const notifyDetailsToggle = (card, showing) => {
-    if (typeof window.handleInstrumentalDetailsToggle === 'function') {
-      window.handleInstrumentalDetailsToggle(card, showing);
-    }
-  };
-
-  const closeOtherOpenCards = (activeCard) => {
-    if (!isMobileViewport()) return;
-    cards.forEach((otherCard) => {
-      if (otherCard === activeCard || !otherCard.classList.contains('show-details')) return;
-      otherCard.classList.remove('show-details');
-      otherCard.setAttribute('aria-pressed', 'false');
-
-      const otherToggle = otherCard.querySelector('.track-toggle');
-      if (otherToggle) {
-        otherToggle.setAttribute('aria-expanded', 'false');
-        otherToggle.classList.remove('open');
-        otherToggle.textContent = '▾';
-      }
-
-      const otherTitleBtn = otherCard.querySelector('.track-toggle-title');
-      if (otherTitleBtn) {
-        otherTitleBtn.setAttribute('aria-expanded', 'false');
-      }
-
-      notifyDetailsToggle(otherCard, false);
-    });
-  };
-
-  const toggleDetails = (card) => {
-    const showing = card.classList.toggle('show-details');
-    const toggle = card.querySelector('.track-toggle');
-    if (toggle) {
-      toggle.setAttribute('aria-expanded', showing ? 'true' : 'false');
-      toggle.textContent = '▾';
-      toggle.classList.toggle('open', showing);
-    }
-    card.setAttribute('aria-pressed', showing ? 'true' : 'false');
-  };
-
-  cards.forEach((card) => {
-    const meta = card.querySelector('.track-meta');
-    const title = meta ? meta.querySelector('.track-title') : null;
-    if (!meta || !title || meta.querySelector('.track-toggle')) return;
-
-    const producer = meta.querySelector('.track-producer');
-    if (producer && producer.innerHTML.includes('Additional Production by')) {
-      const producerLines = producer.innerHTML.split(/<br\s*\/?\s*>/i).map((line) => line.trim()).filter(Boolean);
-      producer.innerHTML = producerLines.map((line) => (
-        line.startsWith('Additional Production by') ? `<span class="track-credit-line">${line}</span>` : line
-      )).join('<br>');
-    }
-
-    const promoBlocks = Array.from(meta.querySelectorAll(':scope > .promo-info'));
-    promoBlocks.forEach((block) => {
-      const note = block.querySelector('.promo-note');
-      if (!note) {
-        block.remove();
-        return;
-      }
-      const inlineNote = document.createElement('p');
-      inlineNote.className = 'promo-note';
-      inlineNote.innerHTML = note.innerHTML;
-      block.replaceWith(inlineNote);
-    });
-
-    const toggle = document.createElement('button');
-    toggle.type = 'button';
-    toggle.className = 'track-toggle';
-    toggle.setAttribute('aria-label', 'Toggle track details');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.textContent = '▾';
-
-    const titleRow = document.createElement('div');
-    titleRow.className = 'track-title-row';
-    title.parentNode.insertBefore(titleRow, title);
-    titleRow.appendChild(title);
-    titleRow.appendChild(toggle);
-
-    const details = document.createElement('div');
-    details.className = 'track-details';
-    const detailClassOrder = ['track-artist', 'track-album', 'track-release', 'track-producer', 'promo-note'];
-    const detailNodes = detailClassOrder.reduce((nodes, className) => {
-      const matches = Array.from(meta.querySelectorAll(`:scope > .${className}`));
-      return nodes.concat(matches);
-    }, []);
-    detailNodes.forEach((node) => details.appendChild(node));
-    meta.appendChild(details);
-
-    card.setAttribute('role', 'button');
-    card.tabIndex = 0;
-    card.setAttribute('aria-pressed', 'false');
-
-    toggle.addEventListener('click', (event) => {
-      event.stopPropagation();
-      const showing = card.classList.toggle('show-details');
-      if (showing) {
-        closeOtherOpenCards(card);
-      }
-      toggle.setAttribute('aria-expanded', showing ? 'true' : 'false');
-      toggle.textContent = '▾';
-      toggle.classList.toggle('open', showing);
-      card.setAttribute('aria-pressed', showing ? 'true' : 'false');
-      notifyDetailsToggle(card, showing);
-    });
-    toggle.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.stopPropagation();
-      }
-    });
-
-    card.addEventListener('click', (event) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-      if (target.closest('a,button,details,summary,iframe,video')) return;
-      const showing = card.classList.toggle('show-details');
-      if (showing) {
-        closeOtherOpenCards(card);
-      }
-      toggle.setAttribute('aria-expanded', showing ? 'true' : 'false');
-      toggle.textContent = '▾';
-      toggle.classList.toggle('open', showing);
-      card.setAttribute('aria-pressed', showing ? 'true' : 'false');
-      notifyDetailsToggle(card, showing);
-    });
-
-    card.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        card.click();
-      }
-    });
-
-  });
-})();
-</script>
 
 </body>
 </html>
