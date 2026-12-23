@@ -3121,7 +3121,7 @@ body {
       if (playButton) {
         const playing = Boolean(isCurrent && isPlaying);
         const title = card.querySelector('.track-title')?.textContent.trim() || 'instrumental';
-        playButton.textContent = playing ? '❚❚ Pause' : '▶ Play';
+        playButton.textContent = playing ? 'Pause' : '▶ Play';
         playButton.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${title}`);
         playButton.classList.toggle('is-active', playing);
       }
