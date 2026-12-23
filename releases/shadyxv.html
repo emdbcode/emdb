@@ -134,6 +134,10 @@ body {
 
 /* TRACKLIST */
 .tracklist { max-width: 900px; margin: 2rem auto; padding: 6px 0; }
+.album-version-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 6px; }
+.album-version-filters button { border: 1px solid #222; background: #111; color: #aaa; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 12px; cursor: pointer; transition: border-color 120ms ease, color 120ms ease; }
+.album-version-filters button:hover, .album-version-filters button:focus-visible { color: #eaeaea; border-color: #444; }
+.album-version-filters button.is-active { color: #eaeaea; border-color: #E21C21; }
 .track { border-bottom: 1px solid #333; padding: clamp(8px, 2.5vw, 12px) 0; cursor: pointer; }
 .track-header { display: flex; align-items: center; gap: clamp(8px, 2.5vw, 12px); }
 .track-number {
@@ -211,22 +215,6 @@ body {
 .bonus-btn { margin: 12px 0 8px; padding: clamp(6px, 2.5vw, 8px) clamp(10px, 3vw, 12px); border: 1px solid #444; display: block; width: fit-content; cursor: pointer; font-size: clamp(13px, 3.5vw, 14px); }
 .bonus-btn.active { color: #E21C21; border-color: #E21C21; }
 .bonus-tracks { display: none; }
-.track-title a,
-
-.track-title a:hover,
-.track-title a:focus,
-.song-title-singles a:hover,
-
-/* small gap between Disc X and Disc V */
-.total-length + .track-note { margin-top: 26px; }
-
-/* Disc V collapsible section */
-.disc-toggle { cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-.disc-toggle .toggle-arrow { margin-left: 6px; font-size: clamp(10px, 3vw, 11px); color: #777; transition: transform 0.3s ease; }
-.disc-toggle.active .toggle-arrow { transform: rotate(180deg); }
-.disc-section { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
-.disc-section.open { max-height: 2000px; }
-
 /* SINGLES SECTION */
 .singles-container { background-color: #151515; padding: 1.5rem; margin: 2rem auto 3rem auto; border-radius: 6px; max-width: 900px;  border: 1px solid #222;
 }
@@ -884,9 +872,11 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
 
   <!-- TRACKLIST -->
     <div class="tracklist">
-
-    <div class="track-note"><strong>Disc X — New Material</strong></div>
-
+    <div class="album-version-filters" role="group" aria-label="Select disc">
+      <button class="is-active" type="button" data-disc="discX" aria-controls="discX" aria-pressed="true">Disc X</button>
+      <button type="button" data-disc="discV" aria-controls="discV" aria-pressed="false">Disc V</button>
+    </div>
+    <div id="discX">
     <div class="track" data-video="sWLxIdano-g"><div class="track-header"><div class="track-number">1</div><div class="track-title-container"><div class="track-title"><a href="../songs/shadyxv/shadyxv-song.html">ShadyXV</a></div><div class="track-feat">Eminem</div></div><div class="track-length">5:01 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Eminem<br>Mixed by Mike Strange</div></div>
     <div class="track" data-video="4rkajdP5LBw"><div class="track-header"><div class="track-number">2</div><div class="track-title-container"><div class="track-title"><a href="../songs/shadyxv/psychopath-killer.html">Psychopath Killer</a></div><div class="track-feat">Slaughterhouse feat. Eminem & Yelawolf</div></div><div class="track-length">5:19 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Boi-1da<br>Co-Produced by Just Blaze<br>Mixed by Eminem, Just Blaze & Mike Strange</div></div>
     <div class="track" data-video="hKdm6TuzqPU"><div class="track-header"><div class="track-number">3</div><div class="track-title-container"><div class="track-title"><a href="../songs/shadyxv/die-alone.html">Die Alone</a></div><div class="track-feat">Eminem feat. Kobe</div></div><div class="track-length">3:36 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Eminem<br>Additional Production by Luis Resto<br>Mixed by Mike Strange</div></div>
@@ -906,10 +896,9 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
     <div class="bonus-tracks" id="discXBonusTracks">
       <div class="track" data-video="WT5B5vtY8Qk"><div class="track-header"><div class="track-number"></div><div class="track-title-container"><div class="track-title">Till It’s Gone</div><div class="track-feat">Yelawolf</div></div><div class="track-length">4:36 <span class="arrow">▼</span></div></div><div class="track-details">Produced by WLPWR</div></div>
     </div>
+    </div>
 
-    <div class="track-note disc-toggle" id="discVToggle" role="button" aria-expanded="false">Disc V — Greatest Hits <span class="toggle-arrow">▼</span></div>
-
-    <div id="discV" class="disc-section">
+    <div id="discV" hidden>
     <div class="track" data-video="h8pSHfSQjuk"><div class="track-header"><div class="track-number">1</div><div class="track-title-container"><div class="track-title">I Get Money</div><div class="track-feat">50 Cent</div></div><div class="track-length">3:43 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Apex<br>Mixed by Steve Baughman<br><em>From 50 Cent’s album Curtis</em></div></div>
     <div class="track"><div class="track-header"><div class="track-number">2</div><div class="track-title-container"><div class="track-title"><a href="../songs/devils-night/purple-pills.html">Purple Pills</a></div><div class="track-feat">D12</div></div><div class="track-length">5:04 <span class="arrow">▼</span></div></div><div class="track-details"><div class="credit-bubbles"><span class="credit-bubble">Verses: Eminem, Kuniva, Kon Artis, Proof, Swift, Bizarre</span><span class="credit-bubble chorus">Chorus: Eminem</span></div>Produced by Eminem<br>Additional Production by Jeff Bass<br>Mixed by Richard “Segal” Huredia<br><em>From Devil’s Night</em></div></div>
     <div class="track"><div class="track-header"><div class="track-number">3</div><div class="track-title-container"><div class="track-title"><a href="../songs/8-mile-soundtrack/lose-yourself.html">Lose Yourself</a></div><div class="track-feat">Eminem</div></div><div class="track-length">5:20 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Eminem<br>Additional Production by Jeff Bass<br>Mixed by Eminem & Steve King<br><em>From 8 Mile (Music from and Inspired by the Motion Picture)</em></div></div>
@@ -978,7 +967,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
       <div class="single-section-video" data-video="Ndpryp2OlUQ">
         <img src="https://img.youtube.com/vi/Ndpryp2OlUQ/hqdefault.jpg" alt="Till It's Gone video thumbnail">
         <div class="single-info-video">
-          <span class="song-title-video">Till It's Gone</span>
+          <span class="song-title-video">Till It’s Gone</span>
           <span class="song-date-video">Yelawolf</span>
           <span class="song-date-video">Directed by Mike Mihail</span>
         </div>
@@ -990,7 +979,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
       <div class="single-section-video" data-video="baEqe2_vH30">
         <img src="https://img.youtube.com/vi/baEqe2_vH30/hqdefault.jpg" alt="Y'all Ready Know video thumbnail">
         <div class="single-info-video">
-          <span class="song-title-video">Y'all Ready Know</span>
+          <span class="song-title-video">Y’all Ready Know</span>
           <span class="song-date-video">Slaughterhouse</span>
           <span class="song-date-video">Directed by N/A</span>
         </div>
@@ -1015,7 +1004,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
         <img src="https://img.youtube.com/vi/hCdgDxQbW_U/hqdefault.jpg" alt="Detroit Vs. Everybody video thumbnail">
         <div class="single-info-video">
           <span class="song-title-video">Detroit vs. Everybody</span>
-          <span class="song-date-video">Eminem, Royce Da 5'9", Big Sean, Danny Brown, Dej Loaf & Trick Trick</span>
+          <span class="song-date-video">Eminem, Royce Da 5’9”, Big Sean, Danny Brown, Dej Loaf & Trick Trick</span>
           <span class="song-date-video">Directed by James Larese</span>
         </div>
       </div>
@@ -1116,6 +1105,17 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
       const isOpen = target.style.display === 'block';
       target.style.display = isOpen ? 'none' : 'block';
       btn.classList.toggle('active', !isOpen);
+    });
+  });
+
+  document.querySelectorAll('.album-version-filters [data-disc]').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.album-version-filters [data-disc]').forEach(option => {
+        const selected = option === button;
+        option.classList.toggle('is-active', selected);
+        option.setAttribute('aria-pressed', String(selected));
+        document.getElementById(option.dataset.disc).hidden = !selected;
+      });
     });
   });
 
@@ -1797,18 +1797,6 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
     }
   })();
 
-
-  // Disc V collapse toggle
-  (function setupDiscVToggle(){
-    const toggle = document.getElementById('discVToggle');
-    const section = document.getElementById('discV');
-    if (!toggle || !section) return;
-    toggle.addEventListener('click', () => {
-      const open = section.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.classList.toggle('active', open);
-    });
-  })();
 
   /* ========================= */
 /* CRITIC SCORE COLOUR LOGIC */

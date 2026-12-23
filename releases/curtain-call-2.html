@@ -134,6 +134,10 @@ body {
 
 /* TRACKLIST */
 .tracklist { max-width: 900px; margin: 2rem auto; padding: 6px 0; }
+.album-version-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 6px; }
+.album-version-filters button { border: 1px solid #222; background: #111; color: #aaa; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 12px; cursor: pointer; transition: border-color 120ms ease, color 120ms ease; }
+.album-version-filters button:hover, .album-version-filters button:focus-visible { color: #eaeaea; border-color: #444; }
+.album-version-filters button.is-active { color: #eaeaea; border-color: #E21C21; }
 .track { border-bottom: 1px solid #333; padding: clamp(8px, 2.5vw, 12px) 0; cursor: pointer; }
 .track-header { display: flex; align-items: center; gap: clamp(8px, 2.5vw, 12px); }
 .track-number {
@@ -217,9 +221,6 @@ body {
 .track-details { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; font-size: clamp(12px, 3.5vw, 13px); color: #aaa; line-height: 1.6; margin-top: 6px; }
 .track.open .track-details { max-height: 800px; }
 .track.open .arrow { transform: rotate(180deg); }
-.track-note { font-size: clamp(12px, 3.5vw, 13px); color: #aaa; line-height: 1.6; margin-top: 10px; }
-/* small gap between Disc X and following sections (match shady-xv) */
-.total-length + .track-note { margin-top: 26px; }
 .total-length { display: flex; justify-content: space-between; padding: clamp(8px, 2.5vw, 12px) 0; border-bottom: 1px solid #333; font-size: clamp(13px, 3.5vw, 14px); color: #aaa; }
 .bonus-btn { margin: 12px 0 8px; padding: clamp(6px, 2.5vw, 8px) clamp(10px, 3vw, 12px); border: 1px solid #444; display: inline-flex; align-items: center; justify-content: center; min-width: 90px; text-align: center; cursor: pointer; font-size: clamp(13px, 3.5vw, 14px); }
 .bonus-btn.active { color: #E21C21; border-color: #E21C21; }
@@ -886,8 +887,11 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
 
   <!-- TRACKLIST -->
     <div class="tracklist">
-
-    <div class="track-note"><strong>Disc 1</strong></div>
+    <div class="album-version-filters" role="group" aria-label="Select disc">
+      <button class="is-active" type="button" data-disc="disc1" aria-controls="disc1" aria-pressed="true">Disc 1</button>
+      <button type="button" data-disc="disc2" aria-controls="disc2" aria-pressed="false">Disc 2</button>
+    </div>
+    <div id="disc1">
     <div class="track">
       <div class="track-header">
         <div class="track-number">1</div>
@@ -1051,8 +1055,9 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
     </div>
 
     <div class="total-length"><span>Total length</span><span>1 hour, 18 minutes</span></div>
+    </div>
 
-    <div class="track-note"><strong>Disc 2</strong></div>
+    <div id="disc2" hidden>
     <div class="track">
       <div class="track-header">
         <div class="track-number">1</div>
@@ -1210,6 +1215,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
         <div class="track-details">Produced by Mr. Cii<br>Available on digital only<br><em>Previously unreleased</em></div>
       </div>
     </div>
+    </div>
 
     </div>
     </div>
@@ -1328,6 +1334,17 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
   bonusBtn.addEventListener('click', () => {
       bonusTracks.style.display = bonusTracks.style.display === 'block' ? 'none' : 'block';
       bonusBtn.classList.toggle('active');
+  });
+
+  document.querySelectorAll('.album-version-filters [data-disc]').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.album-version-filters [data-disc]').forEach(option => {
+        const selected = option === button;
+        option.classList.toggle('is-active', selected);
+        option.setAttribute('aria-pressed', String(selected));
+        document.getElementById(option.dataset.disc).hidden = !selected;
+      });
+    });
   });
 
   // Back-to-top button
