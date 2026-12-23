@@ -3847,6 +3847,16 @@ function enforceTriviaBullets() {
   });
 }
 
+(function loadSongPlayer() {
+  if (!window.location.pathname.startsWith('/songs/') || !document.getElementById('songVideo')) return;
+  if (document.querySelector('script[data-song-player]')) return;
+  const script = document.createElement('script');
+  script.src = '/scripts/collection-floating-player.js';
+  script.setAttribute('data-song-player', '');
+  script.addEventListener('error', () => console.error('Failed to load the song player.'));
+  document.head.appendChild(script);
+})();
+
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', bootstrapLayoutPartials);
 } else {

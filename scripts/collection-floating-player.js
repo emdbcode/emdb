@@ -3,8 +3,11 @@
   window.__emdbCollectionFloatingPlayerInit = true;
 
   const cards = Array.from(document.querySelectorAll('.track-card'));
-  const isBeatlesSongPage = window.location.pathname.startsWith('/beatles-project/songs/');
-  if (!cards.length && !isBeatlesSongPage) return;
+  const isOptedInSongPage = Boolean(document.currentScript?.hasAttribute('data-song-player'));
+  const isSongPage = window.location.pathname.startsWith('/beatles-project/songs/') || isOptedInSongPage;
+  const isCollectionPage = window.location.pathname.startsWith('/collections/');
+  const usesAutoCollapse = isOptedInSongPage || isCollectionPage;
+  if (!cards.length && !isSongPage) return;
   const inlineRatingsEnabled = !document.querySelector('[data-ratings-disabled]');
   const editableRatingsEnabled = inlineRatingsEnabled;
 
@@ -293,12 +296,57 @@
 }
 .playlist-container.is-collapsed .player-expand-btn { display: inline-block; }
 
-#collectionPlayer.beatles-song-player.is-collapsed {
+#collectionPlayer.player-auto-collapse .player-reveal {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 500ms cubic-bezier(.2,.9,.2,1);
+}
+#collectionPlayer.player-auto-collapse .playlist-player {
+  position: relative;
+  max-height: none;
+  overflow: visible;
+  opacity: 1;
+  margin: 0;
+}
+#collectionPlayer.player-auto-collapse .playlist-embed {
+  position: relative;
+  inset: auto;
+  display: block;
+  height: 420px;
+}
+#collectionPlayer.player-auto-collapse.is-floating .playlist-embed {
+  height: clamp(200px, 35vh, 260px);
+}
+@media (max-width: 720px) {
+  #collectionPlayer.player-auto-collapse .playlist-embed { height: 320px; }
+  #collectionPlayer.player-auto-collapse.is-floating .playlist-embed {
+    height: clamp(120px, 22vh, 160px);
+  }
+}
+#collectionPlayer.player-auto-collapse .player-reveal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  overflow: hidden;
+}
+#collectionPlayer.player-auto-collapse.is-collapsed .player-reveal { grid-template-rows: 0fr; }
+#collectionPlayer.player-auto-collapse.is-collapsed .section-heading,
+#collectionPlayer.player-auto-collapse.is-collapsed .playlist-player { display: block; }
+#collectionPlayer.player-auto-collapse.is-collapsed .player-collapse-btn {
+  display: block;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  #collectionPlayer.player-auto-collapse .player-reveal { transition: none; }
+}
+
+#collectionPlayer.player-with-collapsed-bar.is-collapsed {
   border-top: 0;
   border-radius: 0 0 10px 10px;
 }
-#collectionPlayer.beatles-song-player .player-collapsed-bar { display: none; }
-#collectionPlayer.beatles-song-player.is-collapsed .player-collapsed-bar {
+#collectionPlayer.player-with-collapsed-bar .player-collapsed-bar { display: none; }
+#collectionPlayer.player-with-collapsed-bar.is-collapsed .player-collapsed-bar {
   position: absolute;
   top: -29px;
   left: -1px;
@@ -331,7 +379,7 @@
   color: #E21C21;
   outline: none;
 }
-#collectionPlayer.beatles-song-player .player-collapsed-bar:hover:not(:has(.player-collapsed-action:last-child:hover)) .player-collapsed-action:first-child {
+#collectionPlayer.player-with-collapsed-bar .player-collapsed-bar:hover:not(:has(.player-collapsed-action:last-child:hover)) .player-collapsed-action:first-child {
   color: #E21C21;
 }
 
@@ -458,9 +506,10 @@
   const playerPanel = playerSection.querySelector('.playlist-panel');
   const controls = playerSection.querySelector('.now-playing-controls');
   if (!playerPanel || !controls) return;
-  if (isBeatlesSongPage) playerSection.classList.add('beatles-song-player');
+  if (isSongPage || isCollectionPage) playerSection.classList.add('player-with-collapsed-bar');
   const songVideo = document.getElementById('songVideo');
   const songVideoButton = document.getElementById('playBtn');
+  if (isOptedInSongPage && songVideoButton) songVideoButton.setAttribute('aria-controls', 'collectionPlayer');
 
   let collapseBtn = playerSection.querySelector('.player-collapse-btn');
   if (!collapseBtn) {
@@ -473,7 +522,7 @@
   }
 
   let collapsedBar = playerSection.querySelector('.player-collapsed-bar');
-  if (isBeatlesSongPage && !collapsedBar) {
+  if ((isSongPage || isCollectionPage) && !collapsedBar) {
     collapsedBar = document.createElement('div');
     collapsedBar.className = 'player-collapsed-bar';
     collapsedBar.setAttribute('aria-label', 'Collapsed player controls');
@@ -482,6 +531,22 @@
       <button class="player-collapsed-action" type="button" aria-label="Close player">×</button>
     `;
     playerPanel.before(collapsedBar);
+  }
+
+  let playerReveal = null;
+  if (usesAutoCollapse) {
+    const playlistPlayer = playerPanel.querySelector('.playlist-player');
+    if (!playlistPlayer) return;
+    playerSection.classList.add('player-auto-collapse');
+    // Song pages use .video-player for their separate music-video embeds.
+    if (isOptedInSongPage) playlistPlayer.classList.remove('video-player');
+    playerReveal = document.createElement('div');
+    playerReveal.className = 'player-reveal';
+    const revealContent = document.createElement('div');
+    revealContent.className = 'player-reveal-content';
+    playerReveal.appendChild(revealContent);
+    controls.before(playerReveal);
+    revealContent.append(playerHeading, collapseBtn, playlistPlayer);
   }
 
   let expandBtn = controls.querySelector('.player-expand-btn');
@@ -507,6 +572,7 @@
   let dragOffsetX = 0;
   let dragOffsetY = 0;
   let isCollapsed = false;
+  let autoCollapseTimer = null;
 
   const isMobileViewport = () => window.matchMedia('(max-width: 720px)').matches;
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -530,8 +596,14 @@
   };
 
   const setCollapsed = (collapsed) => {
+    window.clearTimeout(autoCollapseTimer);
+    autoCollapseTimer = null;
     isCollapsed = collapsed;
     playerSection.classList.toggle('is-collapsed', collapsed);
+    if (playerReveal) {
+      playerReveal.inert = collapsed;
+      playerReveal.setAttribute('aria-hidden', String(collapsed));
+    }
     collapseBtn.setAttribute('aria-expanded', String(!collapsed));
     playerTitle.setAttribute('aria-expanded', String(!collapsed));
     const restoreButton = collapsedBar?.querySelector('[aria-label="Open full player"]');
@@ -1123,10 +1195,16 @@
     playerFrame.title = track.playerTitle || track.title;
     playerTitle.textContent = track.playerTitle || track.title;
     isPlaying = autoplay;
-    if (isBeatlesSongPage && (!playerSection.classList.contains('is-floating') || isCollapsed)) {
+    const showPlayer = usesAutoCollapse && !playerSection.classList.contains('is-floating');
+    if (showPlayer) {
+      setCollapsed(false);
+    } else if (isSongPage && !isOptedInSongPage && (!playerSection.classList.contains('is-floating') || isCollapsed)) {
       setCollapsed(true);
     }
     setPlaybackUi();
+    if (showPlayer) {
+      autoCollapseTimer = window.setTimeout(() => setCollapsed(true), 5000);
+    }
     syncControls();
   };
 
@@ -1155,6 +1233,23 @@
     if (isPlaying) pauseCurrentTrack();
     if (currentTrack) setCollapsed(true);
   });
+
+  if (isOptedInSongPage) {
+    document.addEventListener('click', (event) => {
+      const row = event.target.closest('.single-section-video');
+      const videoPlayer = row?.closest('.video-item')?.querySelector('.video-player');
+      if (videoPlayer && !videoPlayer.classList.contains('open')) {
+        document.dispatchEvent(new Event('collection-player-pause'));
+      }
+    }, true);
+
+    document.addEventListener('collection-player-play', () => {
+      document.querySelectorAll('.single-section-video').forEach((row) => {
+        const videoPlayer = row.closest('.video-item')?.querySelector('.video-player');
+        if (videoPlayer?.classList.contains('open')) row.click();
+      });
+    });
+  }
 
   if (songVideo && songVideoButton) {
     songVideoButton.addEventListener('click', () => {
@@ -1336,7 +1431,7 @@
     });
   });
 
-  if (isBeatlesSongPage && songVideo && songVideoButton && songVideo.dataset.video) {
+  if (isSongPage && songVideo && songVideoButton && songVideo.dataset.video) {
     const headerVideoId = songVideo.dataset.video.trim();
     const albumName = document.querySelector('.album-name-text');
     const albumNav = document.querySelector('.album-name.nav-trigger');
@@ -1373,11 +1468,12 @@
       if (songVideo.classList.contains('open')) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      if (currentTrack && currentTrack.card === headerTrack.card && isPlaying) {
-        pauseCurrentTrack();
-      } else {
-        void openTrack(headerTrack, true);
+      if (currentTrack && currentTrack.card === headerTrack.card) {
+        if (isPlaying) pauseCurrentTrack();
+        else resumeCurrentTrack();
+        return;
       }
+      void openTrack(headerTrack, true);
     }, true);
   }
 

@@ -366,10 +366,63 @@ body {
 .playlist-container.is-floating .playlist-embed {
   height: clamp(200px, 35vh, 260px);
 }
-.playlist-container.is-collapsed .section-heading,
-.playlist-container.is-collapsed .playlist-player,
+.player-reveal {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 500ms cubic-bezier(.2,.9,.2,1);
+}
+.player-reveal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  overflow: hidden;
+}
+.playlist-container.is-collapsed .player-reveal { grid-template-rows: 0fr; }
 .playlist-container.is-collapsed .player-collapse-btn {
-  display: none;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .player-reveal { transition: none; }
+}
+.player-collapsed-bar { display: none; }
+.playlist-container.is-collapsed {
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+}
+.playlist-container.is-collapsed .player-collapsed-bar {
+  position: absolute;
+  top: -29px;
+  left: -1px;
+  right: -1px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  border: 1px solid #333;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: #101010;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.player-collapsed-action {
+  border: 0;
+  background: transparent;
+  color: #cfcfcf;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  padding: 3px 6px;
+}
+.player-collapsed-action:hover,
+.player-collapsed-action:focus-visible,
+.player-collapsed-bar:hover:not(:has(.player-collapsed-action:last-child:hover)) .player-collapsed-action:first-child {
+  color: #E21C21;
+  outline: none;
 }
 .playlist-container.is-collapsed .now-playing-controls {
   border-top: none;
@@ -2677,11 +2730,19 @@ body {
 
   <div class="singles-container playlist-container" id="instrumentalPlayer" aria-label="Main instrumental player">
     <div class="player-divider" aria-hidden="true"></div>
-    <div class="section-heading" id="musicPlayerHeading">Music Player</div>
-    <button class="player-collapse-btn" id="instrumentalCollapseBtn" type="button" aria-label="Hide player">Hide</button>
+    <div class="player-collapsed-bar" aria-label="Collapsed player controls">
+      <button class="player-collapsed-action" id="instrumentalRestoreBtn" type="button" aria-label="Open full player" aria-expanded="false">o</button>
+      <button class="player-collapsed-action" id="instrumentalCloseBtn" type="button" aria-label="Close player">×</button>
+    </div>
     <div class="playlist-panel">
-      <div class="video-player open playlist-player">
-        <iframe class="playlist-embed" id="playlistPlayer" src="about:blank" title="Now Playing" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <div class="player-reveal">
+        <div class="player-reveal-content">
+          <div class="section-heading" id="musicPlayerHeading">Music Player</div>
+          <button class="player-collapse-btn" id="instrumentalCollapseBtn" type="button" aria-label="Hide player">Hide</button>
+          <div class="video-player open playlist-player">
+            <iframe class="playlist-embed" id="playlistPlayer" src="about:blank" title="Now Playing" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        </div>
       </div>
       <div class="now-playing-controls">
         <button class="now-playing-btn" id="instrumentalPrevBtn" type="button" aria-label="Previous track">⏮</button>
@@ -2911,8 +2972,12 @@ body {
   const nextBtn = document.getElementById('instrumentalNextBtn');
   const collapseBtn = document.getElementById('instrumentalCollapseBtn');
   const expandBtn = document.getElementById('instrumentalExpandBtn');
+  const restoreBtn = document.getElementById('instrumentalRestoreBtn');
+  const closeBtn = document.getElementById('instrumentalCloseBtn');
+  const collapsedBar = playerSection?.querySelector('.player-collapsed-bar');
+  const playerReveal = playerSection?.querySelector('.player-reveal');
   const cards = Array.from(document.querySelectorAll('.track-card'));
-  if (!playerSection || !playerFrame || !playerTitle || !playerHeading || !prevBtn || !nextBtn || !collapseBtn || !expandBtn || !cards.length) return;
+  if (!playerSection || !playerFrame || !playerTitle || !playerHeading || !prevBtn || !nextBtn || !collapseBtn || !expandBtn || !restoreBtn || !closeBtn || !collapsedBar || !playerReveal || !cards.length) return;
 
   const tracks = [];
   let currentTrack = null;
@@ -2921,6 +2986,7 @@ body {
   let dragOffsetX = 0;
   let dragOffsetY = 0;
   let isCollapsed = false;
+  let autoCollapseTimer = null;
   const isMobileViewport = () => window.matchMedia('(max-width: 720px)').matches;
 
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -2944,9 +3010,14 @@ body {
   };
 
   const setCollapsed = (collapsed) => {
+    window.clearTimeout(autoCollapseTimer);
+    autoCollapseTimer = null;
     isCollapsed = collapsed;
     playerSection.classList.toggle('is-collapsed', collapsed);
+    playerReveal.inert = collapsed;
+    playerReveal.setAttribute('aria-hidden', String(collapsed));
     collapseBtn.setAttribute('aria-expanded', String(!collapsed));
+    restoreBtn.setAttribute('aria-expanded', String(!collapsed));
     playerTitle.setAttribute('aria-expanded', String(!collapsed));
   };
 
@@ -3107,6 +3178,7 @@ body {
 
   const openTrack = (track, autoplay = true, forceFrameLoad = false) => {
     if (!track || !track.src) return;
+    const showPlayer = !playerSection.classList.contains('is-floating');
     const videoId = getVideoIdFromSrc(track.src);
     const frameReadyForApi = playerFrame.src && playerFrame.src !== 'about:blank';
 
@@ -3122,7 +3194,9 @@ body {
     playerFrame.title = track.title;
     playerTitle.textContent = track.title;
     isPlaying = autoplay;
+    if (showPlayer) setCollapsed(false);
     setPlaybackUi();
+    if (showPlayer) autoCollapseTimer = window.setTimeout(() => setCollapsed(true), 5000);
     syncControls();
   };
 
@@ -3219,6 +3293,25 @@ body {
   });
 
   collapseBtn.addEventListener('click', () => setCollapsed(true));
+
+  const expandCollapsedBar = (event) => {
+    if (closeBtn.contains(event.target)) return;
+    setCollapsed(false);
+  };
+  collapsedBar.addEventListener('click', expandCollapsedBar);
+  collapsedBar.addEventListener('pointerup', (event) => {
+    if (event.pointerType === 'touch') expandCollapsedBar(event);
+  });
+  closeBtn.addEventListener('click', () => {
+    playerFrame.src = 'about:blank';
+    currentTrack = null;
+    isPlaying = false;
+    playerTitle.textContent = 'Choose a track';
+    setCollapsed(false);
+    resetFloatingPosition();
+    setPlaybackUi();
+    syncControls();
+  });
 
   expandBtn.addEventListener('click', () => {
     if (isPlaying) pauseCurrentTrack();

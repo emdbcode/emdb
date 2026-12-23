@@ -666,6 +666,28 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
   color: #fff;
   outline: none;
 }
+.player-collapsed-bar {
+  display: none;
+}
+.player-collapsed-action {
+  border: 0;
+  background: transparent;
+  color: #cfcfcf;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  padding: 3px 6px;
+}
+.player-collapsed-action:hover,
+.player-collapsed-action:focus-visible {
+  color: #E21C21;
+  outline: none;
+}
+.playlist-container.is-collapsed .player-collapsed-bar:hover:not(:has(#playerCloseBtn:hover)) #playerRestoreBtn {
+  color: #E21C21;
+}
 .playlist-container.is-floating {
   display: block;
   position: fixed;
@@ -692,10 +714,43 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
 .playlist-container.is-floating .playlist-embed {
   height: clamp(200px, 35vh, 260px);
 }
-.playlist-container.is-collapsed .section-heading,
-.playlist-container.is-collapsed .playlist-player,
+.player-reveal {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 500ms cubic-bezier(.2,.9,.2,1);
+}
+.player-reveal-content {
+  min-height: 0;
+  overflow: hidden;
+}
+.playlist-container.is-collapsed .player-reveal {
+  grid-template-rows: 0fr;
+}
 .playlist-container.is-collapsed .player-collapse-btn {
-  display: none;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .player-reveal {
+    transition: none;
+  }
+}
+.playlist-container.is-collapsed .player-collapsed-bar {
+  position: absolute;
+  top: -29px;
+  left: -1px;
+  right: -1px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  border: 1px solid #333;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: #101010;
+}
+.playlist-container.is-collapsed {
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
 }
 .playlist-container.is-collapsed .now-playing-controls {
   border-top: none;
@@ -713,6 +768,9 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
     transform: translateX(-50%);
     padding: 8px;
     border-radius: 8px;
+  }
+  .playlist-container.is-floating.is-collapsed {
+    border-radius: 0 0 8px 8px;
   }
   .playlist-container.is-floating .section-heading {
     font-size: 15px;
@@ -1048,12 +1106,20 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
   </div>
 
   <div class="singles-container playlist-container">
-    <div class="section-heading" id="musicPlayerHeading">Music Player</div>
-    <button class="player-collapse-btn" id="playerCollapseBtn" type="button" aria-label="Hide player">Hide</button>
-    <div class="playlist-panel">
-      <div class="video-player open playlist-player">
-        <iframe class="playlist-embed" id="playlistPlayer" src="https://www.youtube.com/embed/qM00SPx-Gao" title="The Slim Shady LP now playing" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="player-reveal">
+      <div class="player-reveal-content">
+        <div class="section-heading" id="musicPlayerHeading">Music Player</div>
+        <button class="player-collapse-btn" id="playerCollapseBtn" type="button" aria-label="Hide player">Hide</button>
+        <div class="video-player open playlist-player">
+          <iframe class="playlist-embed" id="playlistPlayer" src="https://www.youtube.com/embed/qM00SPx-Gao" title="The Slim Shady LP now playing" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
       </div>
+    </div>
+    <div class="player-collapsed-bar" aria-label="Collapsed player controls">
+      <button class="player-collapsed-action" id="playerRestoreBtn" type="button" aria-label="Open full player" aria-expanded="false">o</button>
+      <button class="player-collapsed-action" id="playerCloseBtn" type="button" aria-label="Close player">×</button>
+    </div>
+    <div class="playlist-panel">
       <div class="now-playing-controls">
         <button class="now-playing-btn" id="nowPrevBtn" type="button" aria-label="Previous song">⏮</button>
         <div class="now-playing-center">
@@ -1269,20 +1335,32 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
     const nextBtn = document.getElementById('nowNextBtn');
     const heading = document.getElementById('musicPlayerHeading');
     const collapseBtn = document.getElementById('playerCollapseBtn');
+    const restoreBtn = document.getElementById('playerRestoreBtn');
+    const closeBtn = document.getElementById('playerCloseBtn');
+    const collapsedBar = document.querySelector('.player-collapsed-bar');
     const expandBtn = document.getElementById('playerExpandBtn');
     const controls = document.querySelector('.now-playing-controls');
     const playerContainer = document.querySelector('.playlist-container');
-    if (!player || !nowTitle || !prevBtn || !nextBtn || !heading || !playerContainer || !collapseBtn || !expandBtn || !controls) return;
+    const playerReveal = document.querySelector('.player-reveal');
+    if (!player || !nowTitle || !prevBtn || !nextBtn || !heading || !playerContainer || !playerReveal || !collapseBtn || !restoreBtn || !closeBtn || !collapsedBar || !expandBtn || !controls) return;
 
     const showFloatingPlayer = () => {
-      if (!playerContainer.classList.contains('is-floating')) {
-        playerContainer.classList.add('is-floating');
-      }
+      if (playerContainer.classList.contains('is-floating')) return false;
+      playerContainer.classList.add('is-floating');
+      setCollapsed(false);
+      autoCollapseTimer = window.setTimeout(() => setCollapsed(true), 7000);
+      return true;
     };
 
+    let autoCollapseTimer = null;
     const setCollapsed = (collapsed) => {
+      window.clearTimeout(autoCollapseTimer);
+      autoCollapseTimer = null;
       playerContainer.classList.toggle('is-collapsed', collapsed);
+      playerReveal.inert = collapsed;
+      playerReveal.setAttribute('aria-hidden', String(collapsed));
       collapseBtn.setAttribute('aria-expanded', String(!collapsed));
+      restoreBtn.setAttribute('aria-expanded', String(!collapsed));
       nowTitle.setAttribute('aria-expanded', String(!collapsed));
     };
 
@@ -1376,13 +1454,18 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
     let pausedIndex = -1;
     let hasPlayedOnce = false;
     let ytPlayer = null;
+    let ytPlayerReady = false;
+    let pendingVideo = null;
 
     function setVideo(videoId, autoplay){
       if (!videoId) return;
       if (ytPlayer) {
-        if (autoplay) ytPlayer.loadVideoById(videoId);
-        else ytPlayer.cueVideoById(videoId);
-        return;
+        if (ytPlayerReady) {
+          if (autoplay) ytPlayer.loadVideoById(videoId);
+          else ytPlayer.cueVideoById(videoId);
+          return;
+        }
+        pendingVideo = { videoId, autoplay };
       }
       const autoplayFlag = autoplay ? '1' : '0';
       player.src = `https://www.youtube.com/embed/${videoId}?autoplay=${autoplayFlag}&enablejsapi=1`;
@@ -1412,6 +1495,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
         const isCurrent = row.dataset.video === current.id;
         const isPausedCurrent = isCurrent && pausedIndex === currentIndex && !isPlaying;
         btn.textContent = isCurrent && isPlaying ? '❚❚' : '▶';
+        btn.setAttribute('aria-label', `${isCurrent && isPlaying ? 'Pause' : 'Play'} ${(row.querySelector('.track-title') || {}).textContent || 'track'}`);
         btn.classList.toggle('playing', isCurrent && isPlaying);
         btn.classList.toggle('paused', isPausedCurrent);
         row.classList.toggle('playing', isCurrent && isPlaying);
@@ -1437,24 +1521,28 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
 
     function playAtIndex(index, options = {}){
       if (index < 0 || index >= playlist.length) return;
-      const keepCollapsed = options.keepCollapsed === true || playerContainer.classList.contains('is-collapsed');
-      showFloatingPlayer();
-      if (!keepCollapsed) setCollapsed(false);
+      const keepCollapsed = options.keepCollapsed === true
+        || playerContainer.classList.contains('is-collapsed')
+        || !playerContainer.classList.contains('is-floating');
+      const justOpened = showFloatingPlayer();
+      if (!justOpened && playerContainer.classList.contains('is-collapsed') !== keepCollapsed) {
+        setCollapsed(keepCollapsed);
+      }
       closeOpenVideoPlayers();
       pausedIndex = -1;
       isPlaying = true;
       setIndex(index, true);
-      if (keepCollapsed) setCollapsed(true);
     }
 
     function pauseCurrent(){
       const current = playlist[currentIndex];
+      if (!current) return;
       isPlaying = false;
       if (hasPlayedOnce) pausedIndex = currentIndex;
-      if (ytPlayer) {
+      if (ytPlayer && ytPlayerReady) {
         ytPlayer.pauseVideo();
       } else {
-        player.src = `https://www.youtube.com/embed/${current.id}?enablejsapi=1`;
+        setVideo(current.id, false);
       }
       showFloatingPlayer();
       setCollapsed(true);
@@ -1465,14 +1553,16 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
       const keepCollapsed = options.keepCollapsed === true;
       const current = playlist[currentIndex];
       if (!current) return;
-      showFloatingPlayer();
-      if (!keepCollapsed) setCollapsed(false);
+      const justOpened = showFloatingPlayer();
+      if (!justOpened && playerContainer.classList.contains('is-collapsed') !== keepCollapsed) {
+        setCollapsed(keepCollapsed);
+      }
       closeOpenVideoPlayers();
       pausedIndex = -1;
-      if (ytPlayer) {
+      if (ytPlayer && ytPlayerReady) {
         ytPlayer.playVideo();
       } else {
-        player.src = `https://www.youtube.com/embed/${current.id}?autoplay=1&enablejsapi=1`;
+        setVideo(current.id, true);
       }
       isPlaying = true;
       hasPlayedOnce = true;
@@ -1486,7 +1576,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
         event.stopPropagation();
         if (index === currentIndex) {
           if (isPlaying) pauseCurrent();
-          else resumeCurrent({ keepCollapsed: playerContainer.classList.contains('is-collapsed') });
+          else resumeCurrent({ keepCollapsed: playerContainer.classList.contains('is-collapsed') || !playerContainer.classList.contains('is-floating') });
           return;
         }
         playAtIndex(index);
@@ -1505,6 +1595,14 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
       if (ytPlayer || !window.YT || !window.YT.Player) return;
       ytPlayer = new YT.Player('playlistPlayer', {
         events: {
+          onReady: () => {
+            ytPlayerReady = true;
+            if (pendingVideo) {
+              const { videoId, autoplay } = pendingVideo;
+              pendingVideo = null;
+              setVideo(videoId, autoplay);
+            }
+          },
           onStateChange: (event) => {
             if (event.data === YT.PlayerState.ENDED) {
               if (currentIndex < playlist.length - 1) playAtIndex(currentIndex + 1);
@@ -1565,6 +1663,31 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
       setCollapsed(true);
     });
 
+    restoreBtn.addEventListener('click', () => {
+      setCollapsed(false);
+    });
+
+    const expandCollapsedBar = (event) => {
+      if (closeBtn.contains(event.target)) return;
+      setCollapsed(false);
+    };
+    collapsedBar.addEventListener('click', expandCollapsedBar);
+    collapsedBar.addEventListener('pointerup', (event) => {
+      if (event.pointerType === 'touch') expandCollapsedBar(event);
+    });
+
+    closeBtn.addEventListener('click', () => {
+      pendingVideo = null;
+      if (ytPlayer && ytPlayerReady) ytPlayer.stopVideo();
+      else player.removeAttribute('src');
+      isPlaying = false;
+      pausedIndex = -1;
+      setCollapsed(false);
+      playerContainer.classList.remove('is-floating');
+      resetFloatingPosition();
+      updateUI();
+    });
+
     expandBtn.addEventListener('click', () => {
       if (isPlaying) {
         pauseCurrent();
@@ -1592,7 +1715,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
       if (!playlist.length) return;
       if (isPlaying) {
         pauseCurrent();
-      } else if (ytPlayer) {
+      } else if (ytPlayer && ytPlayerReady) {
         ytPlayer.pauseVideo();
       }
     };
