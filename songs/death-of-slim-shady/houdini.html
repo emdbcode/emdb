@@ -810,6 +810,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -828,8 +829,23 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Houdini</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Samples and Interpolations</a>
+    <a href="#section-song-2">Music Video</a>
+    <a href="#section-song-3">Trivia</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-4">Lyrics</a>
+    <a class="section-menu-action" href="../../charts/charts-houdini.html"><span class="section-menu-icon" aria-hidden="true">≡</span><span>Charts</span></a>
+    <a class="section-menu-action" href="/songs/death-of-slim-shady/tobey.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/feat/doomsday-pt-2.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/feat/doomsday-pt-2.html" data-next="/songs/death-of-slim-shady/tobey.html" data-charts="../../charts/charts-houdini.html">
@@ -933,7 +949,7 @@ body {
 
 
   <div class="song-samples" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Samples and Interpolations</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Samples and Interpolations</h3>
     <div class="sample-entry">
       <a href="/samples/abracadabra-steve-miller-band.html">
         <img class="sample-thumb" src="/images/sample-covers/houdini-sample.jpg" alt="Abracadabra cover">
@@ -955,7 +971,7 @@ body {
   </div>
 
   <div class="music-videos-container">
-    <div class="section-heading">Music Video</div>
+    <div class="section-heading" id="section-song-2">Music Video</div>
 
     <div class="video-item">
       <div class="single-section-video" data-video="22tVWwmTie8">
@@ -970,7 +986,7 @@ body {
   </div>
 
    <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li style="margin-bottom:8px;">“Houdini” was released as the album’s lead single, peaking at No. 2 on the Billboard Hot 100 and topping the charts in multiple countries, including the UK, Switzerland, Portugal, Norway, New Zealand, Hungary, Canada, and Australia.</li>
       <li style="margin-bottom:8px;">The song marks the first “funny” lead single released by Eminem since “<a href="/songs/relapse/we-made-you.html">We Made You</a>” in 2009, a trope he used across his first five major-label studio albums.</li>
@@ -997,7 +1013,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-4">Lyrics</h3>
     <div id='rg_embed_link_10465609' class='rg_embed_link' data-song-id='10465609'>Read <a href='https://genius.com/Eminem-houdini-lyrics'>“Houdini” by Eminem</a> on Genius</div> <script crossorigin src='//genius.com/songs/10465609/embed.js'></script>
   </div>
     <!-- USER RATING POPUP -->
@@ -1615,5 +1631,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

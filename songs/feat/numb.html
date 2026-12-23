@@ -781,6 +781,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -796,8 +797,22 @@ body {
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Numb</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Samples and Interpolations</a>
+    <a href="#section-song-2">Trivia</a>
+    <a href="#section-song-3">Words from Rihanna</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-4">Lyrics</a>
+    <a class="section-menu-action" href="/songs/feat/my-life.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/feat/here-comes-the-weekend.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/feat/here-comes-the-weekend.html" data-next="/songs/feat/my-life.html">
@@ -891,7 +906,7 @@ body {
 
 
   <div class="song-samples" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Samples and Interpolations</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Samples and Interpolations</h3>
     <div class="sample-entry">
       <img class="sample-thumb" src="/images/sample-covers/numb-sample.jpg" alt="Can’t Tell Me Nothing cover">
       <div>
@@ -902,14 +917,14 @@ body {
   </div>
 
    <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li>“Numb” marks the third collaboration between <button type="button" class="credit-name-search-global" data-search-term="Rihanna">Rihanna</button> and Eminem, following “<a href="/songs/recovery/love-the-way-you-lie.html">Love The Way You Lie</a>” and “<a href="/songs/feat/love-the-way-you-lie-part-ii.html">Love The Way You Lie (Part 2)</a>.”</li>
     </ul>
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Rihanna</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Words from Rihanna</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">The moment I worked with him on “Love The Way You Lie,” I wanted to work with him again, and we did “Love The Way You Lie Part 2.” And then I wanted to work with him again. I just love working with Eminem. He’s just one of my favorite rappers, and his lyrics — he’s a true poet, and I enjoy that about him. For this song, I needed someone with not only his skill, but his personality. And I needed someone who really understands the perspective and the metaphor in the song of going numb and being numb to everything around and to say, “Fuck you.” Eminem is definitely the perfect guy for that.</p>
@@ -931,7 +946,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-4">Lyrics</h3>
     <div id='rg_embed_link_97067' class='rg_embed_link' data-song-id='97067'>Read <a href='https://genius.com/Rihanna-numb-lyrics'>“Numb” by Rihanna</a> on Genius</div> <script crossorigin src='//genius.com/songs/97067/embed.js'></script>
   </div>
     <!-- USER RATING POPUP -->
@@ -1387,5 +1402,6 @@ body {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

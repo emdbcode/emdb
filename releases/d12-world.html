@@ -817,6 +817,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
 }
 /* floating-player-update:end */
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -832,8 +833,22 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>D12 World</strong></a></h2>
+    <a href="#section-tracklist">Tracklist</a>
+    <a href="#section-singles">Singles</a>
+    <a href="#section-videos">Music Videos</a>
+    <a href="#arReviewsSection">User Reviews</a>
+    <a class="section-menu-action" href="../charts/charts-d12-world.html"><span class="section-menu-icon" aria-hidden="true">≡</span><span>Charts</span></a>
+    <a class="section-menu-action" href="../user-reviews/d12-world-user-reviews.html"><span class="section-menu-icon" aria-hidden="true">✎</span><span>Add a review</span></a>
+    <a class="section-menu-action" href="encore.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next release</span></a>
+    <a class="section-menu-action" href="8-mile-soundtrack.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous release</span></a>
+  </div>
+</nav>
 <main>
   <!-- ALBUM COVER + INFO -->
   <div class="album-container" data-prev="8-mile-soundtrack.html" data-next="encore.html" data-charts="../charts/charts-d12-world.html" data-user-reviews="../user-reviews/d12-world-user-reviews.html">
@@ -920,7 +935,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
   </div>
 
   <!-- TRACKLIST -->
-    <div class="tracklist">
+    <div class="tracklist" id="section-tracklist">
 
     <div class="track"><div class="track-header"><div class="track-number">1</div><div class="track-title-container"><div class="track-title"><a href="../songs/d12-world/git-up.html">Git Up</a></div></div><div class="track-length">4:03 <span class="arrow">▼</span></div></div><div class="track-details"><div class="credit-bubbles"><span class="credit-bubble">Verse: Eminem, Swift, Kuniva</span><span class="credit-bubble chorus">Chorus: Eminem</span></div>Produced by Eminem<br>Additional Production by Luis Resto<br>Mixed by Eminem & Steve King</div></div>
 
@@ -1004,7 +1019,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
     </div>
 
   <!-- SINGLES SECTION -->
-  <div class="singles-container">
+  <div class="singles-container" id="section-singles">
     <div class="section-heading">Singles</div>
      <a class="single-section-singles" href="../songs/d12-world/6-in-the-morning.html">
       <img src="../images/album-covers/d12-world/6-in-the-morning-cover.jpg" alt="6 In The Morning cover">
@@ -1058,7 +1073,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
   </div>
 
   <!-- MUSIC VIDEOS SECTION -->
-  <div class="music-videos-container">
+  <div class="music-videos-container" id="section-videos">
     <div class="section-heading">Music Videos</div>
 
     <div class="video-item">
@@ -1975,5 +1990,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeMenu(); });
 })();
 </script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

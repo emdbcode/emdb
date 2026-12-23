@@ -819,6 +819,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -837,8 +838,20 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>My Darling</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Trivia</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-2">Lyrics</a>
+    <a class="section-menu-action" href="/songs/relapse/careful-what-you-wish-for.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/relapse/underground.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/relapse/underground.html" data-next="/songs/relapse/careful-what-you-wish-for.html">
@@ -928,7 +941,7 @@ body {
 
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li>“My Darling” was initially recorded for an earlier version of <em><a href="/releases/relapse.html">Relapse</a></em>, before Eminem went into the studio with <button type="button" class="credit-name-search-global" data-search-term="Dr. Dre">Dr. Dre</button> and recorded 19 of the 20 tracks that made the standard edition of the album.</li>
       <li>A demo version of the song leaked in January 2025. It features an intro with children being chased away by Slim Shady after they discover his chainsaw and hockey mask. The intro ends with Eminem waking up, identical to the ending of the <em><a href="/releases/relapse.html">Relapse</a></em> intro “<a href="/songs/relapse/dr-west-skit.html">Dr. West (Skit)</a>” — the recording was simply switched once “<a href="/songs/relapse/3-am.html">3 a.m</a>.” was recorded and “My Darling” was omitted from the standard edition of the album.</li>
@@ -949,7 +962,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0 0.5rem 0;" id="section-song-2">Lyrics</h3>
     <div id='rg_embed_link_851' class='rg_embed_link' data-song-id='851'>Read <a href='https://genius.com/Eminem-my-darling-lyrics'>“My Darling” by Eminem</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/851/embed.js'></script>
   </div>
@@ -1581,5 +1594,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

@@ -827,6 +827,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -845,8 +846,21 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Bad Influence</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Trivia</a>
+    <a href="#section-song-2">Words from Eminem</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-3">Lyrics</a>
+    <a class="section-menu-action" href="/songs/non-album/my-fault-pizza-mix.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/curtain-call/dead-wrong.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/curtain-call/dead-wrong.html" data-next="/songs/non-album/my-fault-pizza-mix.html">
@@ -934,7 +948,7 @@ body {
 
 
    <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li style="margin-bottom:8px;">“Bad Influence” was recorded during the sessions for <em><a href="/releases/marshall-mathers-lp.html">The Marshall Mathers LP</a></em>.</li>
       <li>The song was issued as a split promotional single with Limp Bizkit’s “<a href="/gallery/crushed-limp-bizkik.html">Crushed</a>”.</li>
@@ -943,7 +957,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Eminem</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Words from Eminem</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">The hook to “Bad Influence” wasn’t originally a hook, but part of an ill rhyme that I had written. […] I wrote a song two years ago that I wanted to record with the rhyme “People say that I’m a bad influence.” I just wrote the rhyme but never really practiced it. I was gonna practice saying it in my head, but the day after I wrote it, I had lost the sheet of paper that I had written the shit on. […] The only things I could remember from that song were “People say that I’m a bad influence / I say the world’s already fucked, I’m just addin’ to it” and “They say I’m suicidal.” Since those were the only lines I could recall, I used them as a hook.<br><br>[It] was one of the few tracks that F.B.T. ever did without me being there. […] I recorded it right after the “Kim” song. I was gonna use it for [<em>The Marshall Mathers LP</em>] and then for the <em>Celebrity Deathmatch</em> soundtrack.</p>
@@ -966,7 +980,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0 0.5rem 0;" id="section-song-3">Lyrics</h3>
     <div id='rg_embed_link_1495' class='rg_embed_link' data-song-id='1495'>Read <a href='https://genius.com/Eminem-bad-influence-lyrics'>“Bad Influence” by Eminem</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/1495/embed.js'></script>
   </div>
@@ -1584,5 +1598,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

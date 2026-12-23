@@ -827,6 +827,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -842,8 +843,20 @@ body {
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Throw It Up</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Words from Yelawolf</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-2">Lyrics</a>
+    <a class="section-menu-action" href="/songs/feat/things-get-worse.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/feat/writers-block-remix.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/feat/writers-block-remix.html" data-next="/songs/feat/things-get-worse.html">
@@ -940,7 +953,7 @@ body {
 
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Yelawolf</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Words from Yelawolf</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">I just feel like no one’s heard Marshall in this particular world, this Southern gritty club vibe. When I heard it, I knew that it was more special than I expected it to be. I was like, “This is a serious record. This ain’t no mixtape record, this is for my album.” The idea [of getting Marshall on the song], as soon as I heard it, I was like, “Man, if I could just get Marshall on this record.” And honestly, I was thinking how impossible that was going to be to get him on this record because it’s something that’s out of his zone — I just didn’t know if it would make sense creatively for him. I just didn’t know.<br><br>So I went to Detroit, played him the song, and he sat with it for a while to try and figure out whether, I guess, he wanted to do it or not, and I was like, “Come on, man, please, please do this record.”<br>His creative process… it’s a mystery to me. I don’t know. He goes off into some obscure cave in the Caucasus Mountains and fuckin’ writes his verses over a fuckin’ single candle in a dark room with a séance, Ouija boards — I don’t know what the fuck. Mad scientist.</p>
@@ -963,7 +976,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Lyrics</h3>
     <div id='rg_embed_link_58914' class='rg_embed_link' data-song-id='58914'>Read <a href='https://genius.com/Yelawolf-throw-it-up-lyrics'>“Throw It Up” by Yelawolf</a> on Genius</div> <script crossorigin src='//genius.com/songs/58914/embed.js'></script>
   </div>
     <!-- USER RATING POPUP -->
@@ -1579,5 +1592,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

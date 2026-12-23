@@ -826,6 +826,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -841,8 +842,22 @@ body {
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Premonition (Intro)</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Samples and Interpolations</a>
+    <a href="#section-song-2">Trivia</a>
+    <a href="#section-song-3">Words from Eminem</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-4">Lyrics</a>
+    <a class="section-menu-action" href="/songs/music-to-be-murdered-by/unaccommodating.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/feat/lord-above.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/feat/lord-above.html" data-next="/songs/music-to-be-murdered-by/unaccommodating.html">
@@ -946,7 +961,7 @@ body {
 
 
   <div class="song-samples" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Samples and Interpolations</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Samples and Interpolations</h3>
     <div class="sample-entry">
       <img class="sample-thumb" src="/images/sample-covers/mtbmb-sample.jpg" alt="Music To Be Murdered By cover">
       <div>
@@ -957,7 +972,7 @@ body {
   </div>
 
    <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li style="margin-bottom:8px;">The original beat by <button type="button" class="credit-name-search-global" data-search-term="Dr. Dre">Dr. Dre</button> and <button type="button" class="credit-name-search-global" data-search-term="Mark Batson">Mark Batson</button> was created in the mid-2000s. It was at one point set to appear on <button type="button" class="credit-name-search-global" data-search-term="Snoop Dogg">Snoop Dogg</button>’s 2006 album <em>Tha Blue Carpet Treatment</em> for a song titled “Murder Dem Murderers,” but the song did not make the final cut. Snoop’s version has never surfaced, although an earlier <a href="/gallery/murder-dem-muderers-kam.html">reference version</a> performed by Kam has.</li>
     </ul>
@@ -965,7 +980,7 @@ body {
   </div>
 
 <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Eminem</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Words from Eminem</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">Dre had the [Alfred Hitchcock] sample years ago, and he made a beat to it, and one day it just popped in my head, I can’t remember why, so I hit him, and I was like, “Yo, whatever happened to that beat?” And he was like, “Oh, it’s still around.” But the beat was different, I just updated it a little bit with drums and shit. But it was off that that I started thinking, “Yo, that whole concept is crazy, ‘Music to Be Murdered By’ — I wonder if I could play off this whole Alfred Hitchcock thing.”</p>
@@ -988,7 +1003,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-4">Lyrics</h3>
     <div id='rg_embed_link_5180476' class='rg_embed_link' data-song-id='5180476'>Read <a href='https://genius.com/Eminem-premonition-intro-lyrics'>“Premonition (Intro)” by Eminem</a> on Genius</div> <script crossorigin src='//genius.com/songs/5180476/embed.js'></script>
   </div>
     <!-- USER RATING POPUP -->
@@ -1604,5 +1619,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

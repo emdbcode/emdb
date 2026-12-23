@@ -826,6 +826,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -841,8 +842,21 @@ body {
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>What’s The Difference</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Samples and Interpolations</a>
+    <a href="#section-song-2">Trivia</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-3">Lyrics</a>
+    <a class="section-menu-action" href="/songs/feat/forgot-about-dre.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/feat/watcher.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/feat/watcher.html" data-next="/songs/feat/forgot-about-dre.html">
@@ -942,7 +956,7 @@ body {
 
 
   <div class="song-samples" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Samples and Interpolations</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Samples and Interpolations</h3>
     <div class="sample-entry">
       <a href="/samples/parce-que-tu-crois-charles-aznavou.html"><img class="sample-thumb" src="/images/sample-covers/wtd.jpg" alt="Parce que tu crois cover"></a>
       <div>
@@ -953,7 +967,7 @@ body {
   </div>
 
    <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li>A demo version of the song surfaced online sometime in the 2000s featuring <button type="button" class="credit-name-search-global" data-search-term="Hittman">Hittman</button> in place of <button type="button" class="credit-name-search-global" data-search-term="Xzibit">Xzibit</button>.</li>
     </ul>
@@ -974,7 +988,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Lyrics</h3>
     <div id='rg_embed_link_324' class='rg_embed_link' data-song-id='324'>Read <a href='https://genius.com/Dr-dre-whats-the-difference-lyrics'>“What’s the Difference” by Dr. Dre</a> on Genius</div> <script crossorigin src='//genius.com/songs/324/embed.js'></script>
   </div>
     <!-- USER RATING POPUP -->
@@ -1590,5 +1604,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

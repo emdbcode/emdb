@@ -811,6 +811,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -829,8 +830,21 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>We As Americans</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Trivia</a>
+    <a href="#section-song-2">Words from Eminem</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-3">Lyrics</a>
+    <a class="section-menu-action" href="/songs/encore/love-you-more.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/encore/final-thought-skit.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/encore/final-thought-skit.html" data-next="/songs/encore/love-you-more.html">
@@ -923,7 +937,7 @@ body {
 
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li>The song is based on Eminem’s two-year probation sentence, which he received in April 2001 after pistol-whipping bouncer <button type="button" class="credit-name-search-global" data-search-term="John Guerra">John Guerra</button> on June 4, 2000, at the Hot Rock nightclub in Warren, Michigan. Eminem claimed he saw Guerra kissing his then-wife, <button type="button" class="credit-name-search-global" data-search-term="Kim">Kim Scott</button>, and ultimately pleaded guilty to the concealed weapons charge.
       <p></p>While sentencing Eminem, the judge stated that he took into consideration the fact that the gun was unloaded and was not pointed at anyone. During the two-year probation period, Eminem was ordered to refrain from alcohol or controlled substances unless prescribed by a doctor, submit to drug tests administered by his probation officer, avoid contact with Guerra, refrain from “assaultive behavior,” undergo counseling, and not own or possess firearms or any other weapons — the latter serving as the main theme of “We As Americans.”</li>
@@ -932,7 +946,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Eminem</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Words from Eminem</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">“We As Americans” [and] “Love You More” […] ended up on the bonus disc because they leaked and that disappointed me. So, I had to start over, which felt like a mountain I had to climb. You climb half the mountain, and then all of a sudden, you get knocked back down. “We As Americans” was going to start the album, then “Bully.” […] If that would’ve been on <em>Encore</em>, and the other couple songs that leaked, to me it would’ve been right there with <em>The Eminem Show</em> as far as its caliber.</p>
@@ -954,7 +968,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0 0.5rem 0;" id="section-song-3">Lyrics</h3>
     <div id='rg_embed_link_2013' class='rg_embed_link' data-song-id='2013'>Read <a href='https://genius.com/Eminem-we-as-americans-lyrics'>“We As Americans” by Eminem</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/2013/embed.js'></script>
   </div>
@@ -1573,5 +1587,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

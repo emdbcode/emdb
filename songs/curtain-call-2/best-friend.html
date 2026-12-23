@@ -804,6 +804,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -822,8 +823,23 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Best Friend</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Music Video</a>
+    <a href="#section-song-2">Trivia</a>
+    <a href="#section-song-3">Words from Yelawolf</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-4">Lyrics</a>
+    <a class="section-menu-action" href="../../charts/charts-best-friend.html"><span class="section-menu-icon" aria-hidden="true">≡</span><span>Charts</span></a>
+    <a class="section-menu-action" href="/songs/feat/speedom-wwc2.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/shadyxv/lose-youself-original-demo-version.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/shadyxv/lose-youself-original-demo-version.html" data-next="/songs/feat/speedom-wwc2.html" data-charts="../../charts/charts-best-friend.html">
@@ -934,7 +950,7 @@ body {
 
 
   <div class="music-videos-container">
-    <div class="section-heading">Music Video</div>
+    <div class="section-heading" id="section-song-1">Music Video</div>
 
     <div class="video-item">
       <div class="single-section-video" data-video="it_04dk_97E">
@@ -949,14 +965,14 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li>“Best Friend” was released as the fifth single from <button type="button" class="credit-name-search-global" data-search-term="Yelawolf">Yelawolf</button>’s album <em>Love Story</em> and is the only song outside of Eminem and <button type="button" class="credit-name-search-global" data-search-term="Bad Meets Evil">Bad Meets Evil</button> releases to appear on Eminem’s second greatest hits album, <em><a href="/releases/curtain-call-2.html">Curtain Call 2</a></em>.</li>
     </ul>
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Yelawolf</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Words from Yelawolf</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">The song was already really strong, and then I knew that I was touching on something that was serious, or to me it was, and the melody in the song, it came together, and I just thought “If Marshall gets on this and understands this concept, that it would be out of here.” So I just crossed my fingers and sent it to him. Luckily, he understood it perfectly and obviously killed it. It’s the perfect record for him and I, for this album, because it’s me standing my own ground creatively and where I’m at creatively, and Marshall being Marshall — so it’s like [me] to not rap… I don’t keep up with that dude. I can rock with him, but nobody can actually keep up with him. He’s an asshole, so don’t print that. He doesn’t even deserve for me to tell him how good he is..</p>
@@ -978,7 +994,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0 0.5rem 0;" id="section-song-4">Lyrics</h3>
     <div id='rg_embed_link_743272' class='rg_embed_link' data-song-id='743272'>Read <a href='https://genius.com/Yelawolf-best-friend-lyrics'>“Best Friend” by Yelawolf</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/743272/embed.js'></script>
   </div>
@@ -1615,5 +1631,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

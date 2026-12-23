@@ -827,6 +827,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -842,8 +843,20 @@ body {
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Black Magic</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Words from Skyler Grey</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-2">Lyrics</a>
+    <a class="section-menu-action" href="/songs/music-to-be-murdered-by/alfreds-theme.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/music-to-be-murdered-by/alfred-intro.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/music-to-be-murdered-by/alfred-intro.html" data-next="/songs/music-to-be-murdered-by/alfreds-theme.html">
@@ -938,7 +951,7 @@ body {
 
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Skyler Grey</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Words from Skyler Grey</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">Because of “Black Magic,” my Spotify surpassed 4 million monthly listeners today… which is double what it was just a couple weeks ago. I want to take this moment to publicly express my gratitude for Marshall and everything he has done for me in the past 10 years. When he cut “Love The Way You Lie,” my career was suddenly on fire. And he could have stopped there… but he didn’t. Black Magic is the 14th song we’ve worked on together… over the years, he’s continued to include me in projects, bring me on tour, and show me tons of support. Even when other people gave up on me, he never did. Even after I parted ways with Interscope Records, he still believed in me. So to me, he’s beyond a collaborator, a mentor, or a friend… he’s family. From the bottom of my heart, THANK YOU, Marshall… for all of the incredible opportunities, and for always having my back… I am forever indebted to you. Love you so much, homie.</p>
@@ -961,7 +974,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0 0.5rem 0;" id="section-song-2">Lyrics</h3>
     <div id='rg_embed_link_6286291' class='rg_embed_link' data-song-id='6286291'>Read <a href='https://genius.com/Eminem-and-skylar-grey-black-magic-lyrics'>“Black Magic” by Eminem &amp; Skylar Grey</a> on Genius</div> <script crossorigin src='//genius.com/songs/6286291/embed.js'></script>
   </div>
     <!-- USER RATING POPUP -->
@@ -1577,5 +1590,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

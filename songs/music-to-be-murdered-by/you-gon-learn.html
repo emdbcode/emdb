@@ -827,6 +827,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -842,8 +843,21 @@ body {
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>You Gon’ Learn</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Samples and Interpolations</a>
+    <a href="#section-song-2">Words from Eminem and Royce Da 5’9”</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-3">Lyrics</a>
+    <a class="section-menu-action" href="/songs/music-to-be-murdered-by/alfred-interlude.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/music-to-be-murdered-by/unaccommodating.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/music-to-be-murdered-by/unaccommodating.html" data-next="/songs/music-to-be-murdered-by/alfred-interlude.html">
@@ -942,7 +956,7 @@ body {
 
 
   <div class="song-samples" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Samples and Interpolations</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Samples and Interpolations</h3>
     <div class="sample-entry">
       <img class="sample-thumb" src="/images/sample-covers/ygl.jpg" alt="With You I’m Born Again cover">
       <div>
@@ -953,7 +967,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Eminem and Royce Da 5’9”</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Words from Eminem and Royce Da 5’9”</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">It’s really fucking weird [that Royce all of a sudden makes beats]. I told him years ago, because of the way he was picking his beats and his ear for them, I was like “Yo, why don’t you just make beats?” Because you can control what you make, so it’s like making the song “Lose Yourself” and sitting there from the beginning down to the end of the completed song — you can make that trajectory go wherever you want, but he would rather put his time into the pen. I kept telling him, even years later, like, “Yo, man, I’m telling you you’d be good at it,” and he started doing the shit. Then I didn’t hear from him for a couple months, and he started hitting me off with beats, and I was like “Yo! This shit is crazy.” [Then he sent me] the “You gon’ learn” one, and I was like “What the fuck!? Like, bro, how did you get this good this quick?”</p>
@@ -982,7 +996,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Lyrics</h3>
     <div id='rg_embed_link_5180465' class='rg_embed_link' data-song-id='5180465'>Read <a href='https://genius.com/Eminem-you-gon-learn-lyrics'>“You Gon’ Learn” by Eminem</a> on Genius</div> <script crossorigin src='//genius.com/songs/5180465/embed.js'></script>
   </div>
     <!-- USER RATING POPUP -->
@@ -1598,5 +1612,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

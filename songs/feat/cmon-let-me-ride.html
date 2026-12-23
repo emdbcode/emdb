@@ -811,6 +811,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -829,8 +830,22 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>C’mon Let Me Ride</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Music Video</a>
+    <a href="#section-song-2">Words from Skylar Grey</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-3">Lyrics</a>
+    <a class="section-menu-action" href="../../charts/charts-cmon-let-me-ride.html"><span class="section-menu-icon" aria-hidden="true">≡</span><span>Charts</span></a>
+    <a class="section-menu-action" href="/songs/feat/from-da-d-remix.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/feat/my-life.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/feat/my-life.html" data-next="/songs/feat/from-da-d-remix.html" data-charts="../../charts/charts-cmon-let-me-ride.html">
@@ -931,7 +946,7 @@ body {
 
 
   <div class="music-videos-container">
-    <div class="section-heading">Music Video</div>
+    <div class="section-heading" id="section-song-1">Music Video</div>
 
     <div class="video-item">
       <div class="single-section-video" data-video="QhxPBrxxaqc">
@@ -946,7 +961,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Skylar Grey</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Words from Skylar Grey</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">[This song] is very sarcastic. It’s a spoof on pop songs, so that’s kind of where I was going with it. A lot of people didn’t realize that, but that’s why I had Eminem on the [song], because he’s sarcastic and it helps the funny aspect. There’s also the bridge, “I’m only fucking with you.” So it’s kind of a joke song. But for some reason I love it because it’s so damn catchy.</p>
@@ -968,7 +983,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Lyrics</h3>
     <div id='rg_embed_link_99700' class='rg_embed_link' data-song-id='99700'>Read <a href='https://genius.com/Skylar-grey-cmon-let-me-ride-lyrics'>“C’mon Let Me Ride” by Skylar Grey</a> on Genius</div> <script crossorigin src='//genius.com/songs/99700/embed.js'></script>
   </div>
     <!-- USER RATING POPUP -->
@@ -1586,5 +1601,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

@@ -827,6 +827,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -842,8 +843,22 @@ body {
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Steve Berman (Skit)</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Samples and Interpolations</a>
+    <a href="#section-song-2">Trivia</a>
+    <a href="#section-song-3">Words from Steve Berman</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-4">Lyrics</a>
+    <a class="section-menu-action" href="/songs/relapse/underground.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/relapse/beautiful.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/relapse/beautiful.html" data-next="/songs/relapse/underground.html">
@@ -933,7 +948,7 @@ body {
 
 
   <div class="song-samples" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Samples and Interpolations</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Samples and Interpolations</h3>
     <div class="sample-entry">
       <a href="/samples/old-times-sake-eminem.html"><img class="sample-thumb" src="/images/sample-covers/sb-4.jpg" alt="Old Time’s Sake cover"></a>
       <div>
@@ -944,7 +959,7 @@ body {
   </div>
 
    <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li style="margin-bottom:8px;">Presumed dead, this track marks the return of Steve Berman after being shot by Eminem on <em><a href="/releases/eminem-show.html">The Eminem Show</a></em> and not appearing on his previous album <em><a href="/releases/encore.html">Encore</a></em> or <button type="button" class="credit-name-search-global" data-search-term="D12">D12</button>’s second album <em><a href="/releases/d12-world.html">D12 World</a></em>.</li>
       <li style="margin-bottom:8px;">The track marks the fourth <button type="button" class="credit-name-search-global" data-search-term="Steve Berman">“Steve Berman”</button> skit in Eminem’s discography and the first of those skits to feature a song from the same album it appears on.</li>
@@ -953,7 +968,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Steve Berman</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Words from Steve Berman</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">I was so anxious when we were finally coming to Relapse, and I remember having the conversation with [Paul] about that and [he] was like, “You lived,” and it was such a moment for me. I felt like redemption, like “I made it, I really lived.” I feel like that’s the one that took it all the way - to the most extreme place. [...] I feel I reverted back to the worst version of the horrible, mean record executive that was not gonna take anything from this guy - just no sympathy at all, not giving him one break.<br><br>It’s interesting to look at it through [the] lens of where he was at creatively at that point and how important for all of us Relapse was. And I think it gave all of us a little bit of a setback to know that he’s not some big selfish superstar. He’s a real person and a real artist and he was gonna stick to who he was and who he is. And I feel like that’s what that period in history was to me and the importance of that time.</p>
@@ -975,7 +990,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-4">Lyrics</h3>
     <div id='rg_embed_link_106529' class='rg_embed_link' data-song-id='106529'>Read <a href='https://genius.com/Eminem-steve-berman-skit-lyrics'>“Steve Berman (Skit)” by Eminem</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/106529/embed.js'></script>
   </div>
@@ -1592,5 +1607,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

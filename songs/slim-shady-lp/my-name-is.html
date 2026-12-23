@@ -773,6 +773,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -791,8 +792,24 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>My Name Is</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Samples and Interpolations</a>
+    <a href="#section-song-2">Music Video</a>
+    <a href="#section-song-3">Trivia</a>
+    <a href="#section-song-4">Words from Eminem and Dr. Dre</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-5">Lyrics</a>
+    <a class="section-menu-action" href="../../charts/charts-my-name-is.html"><span class="section-menu-icon" aria-hidden="true">≡</span><span>Charts</span></a>
+    <a class="section-menu-action" href="/songs/slim-shady-lp/public-service-announcement.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/snippet-tape-sslp/taj-mahal.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/snippet-tape-sslp/taj-mahal.html" data-next="/songs/slim-shady-lp/public-service-announcement.html" data-charts="../../charts/charts-my-name-is.html">
@@ -886,7 +903,7 @@ body {
   </div>
 
   <div class="song-samples" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Samples and Interpolations</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Samples and Interpolations</h3>
     <div class="sample-entry">
       <img class="sample-thumb" src="/images/sample-covers/labi-siffre-i-got-the-cover.jpeg" alt="I Got The... cover">
       <div>
@@ -897,7 +914,7 @@ body {
   </div>
 
   <div class="music-videos-container">
-    <div class="section-heading">Music Video</div>
+    <div class="section-heading" id="section-song-2">Music Video</div>
 
     <div class="video-item">
       <div class="single-section-video" data-video="LDj8kkVwisY">
@@ -912,7 +929,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li style="margin-bottom:8px;">“My Name Is” was released as the album’s lead single, following the “street” release of “<a href="/songs/slim-shady-lp/just-dont-give-a-fuck.html">Just Don’t Give A Fuck</a>.” The latter was strategically issued to build underground buzz ahead of the project’s commercial rollout.</li>
       <li style="margin-bottom:8px;">The track became Eminem’s breakout hit, peaking at No. 36 on the Billboard Hot 100 and reaching No. 2 on the UK Singles Chart. Beyond its success in the US and UK, it also reached the top 10 in several European countries and won Best Rap Solo Performance at the 42nd Annual Grammy Awards.</li>
@@ -928,7 +945,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Eminem and Dr. Dre</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-4">Words from Eminem and Dr. Dre</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">I fell behind the beat too much. I fucking hate that song anyways. […] I didn’t hate that song when I first made it. But the shit that I put my heart and soul into, I don’t get recognized for – like “The Way I Am.” There’s a difference between me being funny and me being real. I feel like I don’t get recognized for my best shit – the shit that’s my real, true feelings and emotions.</p>
@@ -957,7 +974,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-5">Lyrics</h3>
     <div id='rg_embed_link_68' class='rg_embed_link' data-song-id='68'>Read <a href='https://genius.com/Eminem-my-name-is-lyrics'></a></div>
     <script crossorigin src='//genius.com/songs/68/embed.js'></script>
   </div>
@@ -1586,5 +1603,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

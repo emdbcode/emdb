@@ -811,6 +811,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -829,8 +830,24 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Sing For The Moment</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Samples and Interpolations</a>
+    <a href="#section-song-2">Music Video</a>
+    <a href="#section-song-3">Trivia</a>
+    <a href="#section-song-4">Words from Eminem</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-5">Lyrics</a>
+    <a class="section-menu-action" href="../../charts/charts-sing-for-the-moment.html"><span class="section-menu-icon" aria-hidden="true">≡</span><span>Charts</span></a>
+    <a class="section-menu-action" href="/songs/eminem-show/superman.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/eminem-show/paul-skit-3.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/eminem-show/paul-skit-3.html" data-next="/songs/eminem-show/superman.html" data-charts="../../charts/charts-sing-for-the-moment.html">
@@ -937,7 +954,7 @@ body {
 
 
   <div class="song-samples" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Samples and Interpolations</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Samples and Interpolations</h3>
     <div class="sample-entry">
       <img class="sample-thumb" src="/images/sample-covers/sftm-1.jpg" alt="Dream On cover">
       <div>
@@ -955,7 +972,7 @@ body {
   </div>
 
     <div class="music-videos-container">
-    <div class="section-heading">Music Video</div>
+    <div class="section-heading" id="section-song-2">Music Video</div>
 
     <div class="video-item">
       <div class="single-section-video" data-video="D4hAVemuQXY">
@@ -970,7 +987,7 @@ body {
   </div>
 
    <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li style="margin-bottom:8px;">“Sing For The Moment” was released as the album’s fourth major single, following “<a href="/songs/eminem-show/without-me.html">Without Me</a>,” “<a href="/songs/eminem-show/cleanin-out-my-closet.html">Cleanin’ Out My Closet</a>,” and “<a href="/songs/eminem-show/superman.html">Superman</a>.” It peaked at No. 14 on the Billboard Hot 100 and No. 6 on the UK Singles Chart.</li>
       <li style="margin-bottom:8px;">In the song, Eminem touches on his legal troubles following his altercation with bouncer <button type="button" class="credit-name-search-global" data-search-term="John Guerra">John Guerra</button>, a topic revisited several times across the album.</li>
@@ -979,7 +996,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Eminem</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-4">Words from Eminem</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">“Sing For The Moment” was the first song I wrote for the album. […] I didn’t know what was going to happen to me – I thought I was going to jail. But the scariest thought was, “How am I going to tell this to Hailie?” What am I going to say – “Daddy’s going away and he’s bad, and you have to come visit him in jail?” I never told her anything, because if there was a slim chance that I’d get off, then I didn’t want to put her through that emotionally – being scared. She hates when I go away, anytime. <br><br>“Sing For The Moment” is that frustration and all that shit. There I was, in the fucking precinct getting booked, and the cops were asking me for autographs while they were fucking booking me, and I’m doing it, I’m giving them the autographs. But I’m like, “My life is in fucking shambles right now, and you look at me like I am not a fucking person. I am a walking spectacle.” <br><br>I signed it. They’re the police, and I’m sure that if Marshall is a good guy, word will get around, so OK, fuck it, lemme do it. OK, yeah, I’m a criminal and I did a couple of things that I shouldn’a did, but I’m still a human, and people make mistakes. I didn’t do anything different than any other person would have done that night [when he caught Kim kissing another man]. Some people would have done more than me, but I don’t know of a man on this fuckin’ earth that would have done less.</p>
@@ -1001,7 +1018,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-5">Lyrics</h3>
     <div id='rg_embed_link_1010' class='rg_embed_link' data-song-id='1010'>Read <a href='https://genius.com/Eminem-sing-for-the-moment-lyrics'>“Sing For The Moment” by Eminem</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/1010/embed.js'></script>
   </div>
@@ -1620,5 +1637,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

@@ -827,6 +827,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -845,8 +846,22 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Survival</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Trivia</a>
+    <a href="#section-song-2">Words from Paul Rosenberg</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-3">Lyrics</a>
+    <a class="section-menu-action" href="../../charts/charts-survival.html"><span class="section-menu-icon" aria-hidden="true">≡</span><span>Charts</span></a>
+    <a class="section-menu-action" href="/songs/marshall-mathers-lp-2/rap-god.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/marshall-mathers-lp-2/berzerk.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/marshall-mathers-lp-2/berzerk.html" data-next="/songs/marshall-mathers-lp-2/rap-god.html" data-single-nav="true" data-charts="../../charts/charts-survival.html">
@@ -945,7 +960,7 @@ body {
 
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li style="margin-bottom:8px;">“Survival” was released as the album’s second single, following “<a href="/songs/marshall-mathers-lp-2/berzerk.html">Berzerk</a>.” It peaked at No. 16 on the Billboard Hot 100 and No. 4 on the UK Singles Chart.</li>
       <li>The song was premiered in the trailer for the video game <em>Call of Duty: Ghosts</em>, making it Eminem’s third song to promote a Call of Duty game, following “<a href="/songs/eminem-show/till-i-collapse.html">‘Till I Collapse</a>,” used in the <em>Call of Duty: Modern Warfare 2</em> trailer, and “<a href="/songs/recovery/wont-back-down.html">Won’t Back Down</a>,” used in the <em>Call of Duty: Black Ops</em> trailer.</li>
@@ -953,7 +968,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Paul Rosenberg</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Words from Paul Rosenberg</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">With [the song being featured on] Call of Duty, not only have we done stuff with Activision in the past with the DJ Hero game — we did with them through licensing music and being involved with previous Call of Duty games — but when they do research for their fanbase, and trust me, they do a lot of it, they continually get feedback that Eminem is one of the most popular, if not the most popular artist for their fans.<br><br>
@@ -977,7 +992,7 @@ So we had this song, “Survival,” which is just a natural fit for a game like
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0 0.5rem 0;" id="section-song-3">Lyrics</h3>
     <div id='rg_embed_link_204622' class='rg_embed_link' data-song-id='204622'>Read <a href='https://genius.com/Eminem-survival-lyrics'>“Survival” by Eminem</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/204622/embed.js'></script>
   </div>
@@ -1595,5 +1610,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

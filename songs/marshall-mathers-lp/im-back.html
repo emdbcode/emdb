@@ -827,6 +827,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -845,8 +846,23 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>I’m Back</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Samples and Interpolations</a>
+    <a href="#section-song-2">Trivia</a>
+    <a href="#section-song-3">Words from Eminem</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-4">Lyrics</a>
+    <a class="section-menu-action" href="../../charts/charts-im-back.html"><span class="section-menu-icon" aria-hidden="true">≡</span><span>Charts</span></a>
+    <a class="section-menu-action" href="/songs/marshall-mathers-lp/marshall-mathers.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/marshall-mathers-lp/remember-me.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/marshall-mathers-lp/remember-me.html" data-next="/songs/marshall-mathers-lp/marshall-mathers.html" data-charts="../../charts/charts-im-back.html">
@@ -961,7 +977,7 @@ body {
 
 
   <div class="song-samples" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Samples and Interpolations</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Samples and Interpolations</h3>
     <div class="sample-entry">
       <img class="sample-thumb" src="/images/sample-covers/ib.jpg" alt="My Melody cover">
       <div>
@@ -972,7 +988,7 @@ body {
   </div>
 
    <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li style="margin-bottom:8px;">“I’m Back” was released as a single exclusively in France on April 9, 2001.</li>
       <li style="margin-bottom:8px;">Eminem originally intended either this track or “<a href="/songs/marshall-mathers-lp/who-knew.html">Who Knew</a>” to serve as the album’s lead single, but the label instead requested a new song, resulting in the creation of both “<a href="/songs/marshall-mathers-lp/way-i-am.html">The Way I Am</a>” and “<a href="/songs/marshall-mathers-lp/real-slim-shady.html">The Real Slim Shady</a>.”</li>
@@ -982,7 +998,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Eminem</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Words from Eminem</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">“I’m Back” was just one of those songs that happened by accident. Dre and I booked our studio time, went in there, and he came up with a track while I was thinking of a rhyme and it all worked out. We both thought that this was the joint for the first single, but when we took it to the label they said, “Nope, this isn’t it.” I would’ve made it the first track on the album to officially reintroduce myself, but I already had my mind set on “Kill You.”<br><br>Spontaneous sessions like this one make me appreciate the chemistry that has grown between the Doc and me. It’s one thing to strain ourselves for a good song. But when his vibe and mine naturally connect on a quick song that’s just as good, the results reassure me and make me feel that I’m not just a rapper on one of his beats, but I’m also a partner in the music-making process.</p>
@@ -1004,7 +1020,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-4">Lyrics</h3>
     <div id='rg_embed_link_913' class='rg_embed_link' data-song-id='913'>Read <a href='https://genius.com/Eminem-im-back-lyrics'>“I’m Back” by Eminem</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/913/embed.js'></script>
   </div>
@@ -1656,5 +1672,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

@@ -827,6 +827,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -845,8 +846,23 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>The Real Slim Shady</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Music Video</a>
+    <a href="#section-song-2">Trivia</a>
+    <a href="#section-song-3">Words from Eminem</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-4">Lyrics</a>
+    <a class="section-menu-action" href="../../charts/charts-the-real-slim-shady.html"><span class="section-menu-icon" aria-hidden="true">≡</span><span>Charts</span></a>
+    <a class="section-menu-action" href="/songs/snippet-tape-mmlp/intro-mmlp-snippet.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/feat/get-back.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/feat/get-back.html" data-next="/songs/snippet-tape-mmlp/intro-mmlp-snippet.html" data-charts="../../charts/charts-the-real-slim-shady.html">
@@ -960,7 +976,7 @@ body {
 
 
   <div class="music-videos-container">
-    <div class="section-heading">Music Video</div>
+    <div class="section-heading" id="section-song-1">Music Video</div>
 
     <div class="video-item">
       <div class="single-section-video" data-video="eJO5HU_7_1w">
@@ -975,7 +991,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li style="margin-bottom:8px;">“The Real Slim Shady” was released as the album’s lead single, becoming Eminem’s biggest hit to that point. It peaked at No. 4 on the Billboard Hot 100 and became his first song to reach No. 1 on the UK Singles Chart. It also won Best Rap Solo Performance at the 43rd Annual Grammy Awards.</li>
       <li>The song was the final track recorded for the album, written after the label felt the project lacked a definitive lead single. The search for a hit also resulted in the creation of “<a href="/songs/marshall-mathers-lp/way-i-am.html">The Way I Am</a>,” which ultimately served as the album’s second major single.</li>
@@ -985,7 +1001,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Eminem</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Words from Eminem</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">Eminem had the hook for “The Real Slim Shady” written before the beat existed, but finding the right instrumental proved difficult. After several unsuccessful attempts in the studio, keyboardist Tommy Coster played a melody that immediately caught Eminem’s attention. “What was that?” he recalled asking before bringing Dr. Dre back into the room to hear it. The beat was completed shortly afterward.<br><br>
@@ -1009,7 +1025,7 @@ During that weekend, fresh inspiration arrived. Will Smith had publicly criticiz
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0 0.5rem 0;" id="section-song-4">Lyrics</h3>
     <div id='rg_embed_link_531' class='rg_embed_link' data-song-id='531'>Read <a href='https://genius.com/Eminem-the-real-slim-shady-lyrics'>“The Real Slim Shady” by Eminem</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/531/embed.js'></script>
   </div>
@@ -1661,5 +1677,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

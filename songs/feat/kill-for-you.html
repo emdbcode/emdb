@@ -811,6 +811,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -826,8 +827,21 @@ body {
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Kill For You</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Trivia</a>
+    <a href="#section-song-2">Words from Skylar Grey</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-3">Lyrics</a>
+    <a class="section-menu-action" href="/songs/non-album/campaign-speech.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/feat/devils-night-intro.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/feat/devils-night-intro.html" data-next="/songs/non-album/campaign-speech.html">
@@ -920,14 +934,14 @@ body {
 
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li>“Kill For You” draws inspiration from Bonnie and Clyde, a notorious American criminal duo and lovers who became infamous for their bank robberies and crime spree during the 1930s, during which they were responsible for the deaths of at least 12 people.</li>
     </ul>
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Skylar Grey</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Words from Skylar Grey</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">During one of my trips to Detroit, I worked on a bunch of different hook ideas for some tracks Marshall, Mark Batson and Mike Elizondo had made. “Kill For You” was one of them. I remember us all being in the studio together in Detroit working on it, and I remember working on the verses in my hotel room there in Detroit. But I think that might have been two separate trips because we had found out Rihanna was interested in the song. I believe we got back together to finish and flesh it out with her in mind. She even tweeted the line, “You could make me a believer, even if that shit ain’t true,” way back then in 2014. Rih ended up not using the song which I was secretly happy about because I wanted it.</p>
@@ -949,7 +963,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Lyrics</h3>
     <div id='rg_embed_link_2849094' class='rg_embed_link' data-song-id='2849094'>Read <a href='https://genius.com/Skylar-grey-kill-for-you-lyrics'>“Kill for You” by Skylar Grey</a> on Genius</div> <script crossorigin src='//genius.com/songs/2849094/embed.js'></script>
   </div>
     <!-- USER RATING POPUP -->
@@ -1566,5 +1580,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

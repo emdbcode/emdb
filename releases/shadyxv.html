@@ -767,6 +767,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
 }
 /* floating-player-update:end */
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -782,8 +783,22 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>SHADYXV</strong></a></h2>
+    <a href="#section-tracklist">Tracklist</a>
+    <a href="#section-singles">Singles</a>
+    <a href="#section-videos">Music Videos</a>
+    <a href="#arReviewsSection">User Reviews</a>
+    <a class="section-menu-action" href="../charts/charts-shadyxv.html"><span class="section-menu-icon" aria-hidden="true">≡</span><span>Charts</span></a>
+    <a class="section-menu-action" href="../user-reviews/shadyxv-user-reviews.html"><span class="section-menu-icon" aria-hidden="true">✎</span><span>Add a review</span></a>
+    <a class="section-menu-action" href="southpaw-soundtrack.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next release</span></a>
+    <a class="section-menu-action" href="marshall-mathers-lp-2.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous release</span></a>
+  </div>
+</nav>
 <main>
   <!-- ALBUM COVER + INFO -->
   <div class="album-container" data-prev="marshall-mathers-lp-2.html" data-next="southpaw-soundtrack.html" data-charts="../charts/charts-shadyxv.html" data-user-reviews="../user-reviews/shadyxv-user-reviews.html">
@@ -871,7 +886,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
   </div>
 
   <!-- TRACKLIST -->
-    <div class="tracklist">
+    <div class="tracklist" id="section-tracklist">
     <div class="album-version-filters" role="group" aria-label="Select disc">
       <button class="is-active" type="button" data-disc="discX" aria-controls="discX" aria-pressed="true">Disc X</button>
       <button type="button" data-disc="discV" aria-controls="discV" aria-pressed="false">Disc V</button>
@@ -925,7 +940,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
     </div>
 
   <!-- SINGLES SECTION -->
-  <div class="singles-container">
+  <div class="singles-container" id="section-singles">
     <div class="section-heading">Singles</div>
     <a class="single-section-singles" href="../songs/shadyxv/guts-over-fear.html">
       <img src="../images/album-covers/shady-xv/guts-over-fear-cover.jpg" alt="Guts Over Fear cover">
@@ -961,7 +976,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
   </div>
 
   <!-- MUSIC VIDEOS SECTION -->
-  <div class="music-videos-container">
+  <div class="music-videos-container" id="section-videos">
     <div class="section-heading">Music Videos</div>
     <div class="video-item">
       <div class="single-section-video" data-video="Ndpryp2OlUQ">
@@ -1872,5 +1887,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeMenu(); });
 })();
 </script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

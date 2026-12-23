@@ -811,6 +811,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -829,8 +830,23 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Lose Yourself</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Music Video</a>
+    <a href="#section-song-2">Trivia</a>
+    <a href="#section-song-3">Words from Eminem and Jeff Bass</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-4">Lyrics</a>
+    <a class="section-menu-action" href="../../charts/charts-lose-yourself.html"><span class="section-menu-icon" aria-hidden="true">≡</span><span>Charts</span></a>
+    <a class="section-menu-action" href="/songs/8-mile-soundtrack/love-me.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/feat/my-name.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/feat/my-name.html" data-next="/songs/8-mile-soundtrack/love-me.html" data-charts="../../charts/charts-lose-yourself.html">
@@ -936,7 +952,7 @@ body {
   </div>
 
   <div class="music-videos-container">
-    <div class="section-heading">Music Video</div>
+    <div class="section-heading" id="section-song-1">Music Video</div>
     <div class="video-item">
       <div class="single-section-video" data-video="xFYQQPAOz7Y">
         <img src="https://img.youtube.com/vi/xFYQQPAOz7Y/hqdefault.jpg" alt="Lose Yourself video thumbnail">
@@ -950,7 +966,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li style="margin-bottom:8px;">“Lose Yourself” was released as the lead single from the <em><a href="/releases/8-mile-soundtrack.html">8 Mile</a></em> soundtrack, becoming Eminem’s first No. 1 on the Billboard Hot 100, where it remained for twelve consecutive weeks, while also topping the charts in over 20 countries worldwide.</li>
       <li style="margin-bottom:8px;">The song won the Academy Award for Best Original Song at the 2003 Oscars, making Eminem the first hip-hop artist to win in the category. He did not attend the ceremony to accept the award.</li>
@@ -963,7 +979,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Eminem and Jeff Bass</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Words from Eminem and Jeff Bass</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">When we were making 8 Mile, I was revisiting this old CD from two years before, going through old loops. I found the “Lose Yourself” demo on this session where me and Jeff Bass were just making beats. Jeff was just sitting on those guitar chords, and then it went into something different. I was just like “Yo, that section, right there, I gotta make a beat out of that.” I recorded the demo version of it the same day I made the beat. I didn’t like the rhyme, and put it off to the side. But it’s one of those beats I never gave up on. That beat was definitely a highlight of my producing. I ended up doing the new version on the set of the movie, just writing between takes.</p>
@@ -997,7 +1013,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0 0.5rem 0;" id="section-song-4">Lyrics</h3>
     <div id='rg_embed_link_207' class='rg_embed_link' data-song-id='207'>Read <a href='https://genius.com/Eminem-lose-yourself-lyrics'>“Lose Yourself” by Eminem</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/207/embed.js'></script>
   </div>
@@ -1634,5 +1650,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

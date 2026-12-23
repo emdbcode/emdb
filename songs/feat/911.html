@@ -811,6 +811,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -829,8 +830,20 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>911</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Words from Monsta G</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-2">Lyrics</a>
+    <a class="section-menu-action" href="/songs/feat/one-day-at-a-time.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/feat/funk-flex-interlude.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/feat/funk-flex-interlude.html" data-next="/songs/feat/one-day-at-a-time.html">
@@ -922,7 +935,7 @@ body {
 
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Monsta G</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Words from Monsta G</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">Paul Rosenberg reached out. Him and Em was getting extorted by some Crips. Maybe he was like paying them money, like getting bullied — I don’t know the exact details, but I know a few phone calls were made and that’s how the feature came about ’cause they were like, “Anything in return, what you want”, and they was like, “I want a feature from Em.”</p>
@@ -944,7 +957,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Lyrics</h3>
     <div id='rg_embed_link_77843' class='rg_embed_link' data-song-id='77843'>Read <a href='https://genius.com/Boo-yaa-tribe-911-lyrics'>“911” by Boo-Yaa T.R.I.B.E.</a> on Genius</div> <script crossorigin src='//genius.com/songs/77843/embed.js'></script>
   </div>
     <!-- USER RATING POPUP -->
@@ -1562,5 +1575,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

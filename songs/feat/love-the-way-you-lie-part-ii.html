@@ -765,6 +765,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -780,8 +781,21 @@ body {
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Love The Way You Lie (Part II)</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Trivia</a>
+    <a href="#section-song-2">Words from Rihanna</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-3">Lyrics</a>
+    <a class="section-menu-action" href="/songs/feat/where-im-at.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/feat/romans-revenge.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/feat/romans-revenge.html" data-next="/songs/feat/where-im-at.html">
@@ -867,7 +881,7 @@ body {
 
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li>“Love The Way You Lie (Part II)” serves as a sequel to “<a href="/songs/recovery/love-the-way-you-lie.html">Love The Way You Lie</a>” by Eminem, offering a continuation of the same relationship narrative from a reversed perspective.</li>
       <li>The track was initially recorded over a piano-driven instrumental without drums and without Eminem, based on <a href="/gallery/love-the-way-you-lie-part-iii-original-demo-skylar-grey.html">Skylar Grey’s original demo</a>, but that version went unreleased. The Skylar Grey demo later appeared as an iTunes-exclusive bonus track on Skylar Grey’s 2013 album <em>Don’t Look Down</em>. In 2023, Skylar Grey released a <a href="/gallery/love-the-way-you-lie-part-iii-skylar-grey.html">finished, re-recorded version</a> of Part III as a non-album single.</li>
@@ -875,7 +889,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Rihanna</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Words from Rihanna</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">When I first heard the idea about doing a part two, I was just completely against it. I just felt like you couldn’t beat the original. There’s no way you can outdo that, so why compete with it? We heard a broken-down version that was stripped down, just piano... I fell in love with it. We recorded it, then we did another version to the stripped-down version with drums, then we did another version with drums and Eminem. And then that was the one that just felt really good. I love both: I love the broken-down version, as well as the new one with Eminem.</p>
@@ -897,7 +911,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Lyrics</h3>
     <div id='rg_embed_link_1805' class='rg_embed_link' data-song-id='1805'>Read <a href='https://genius.com/Rihanna-love-the-way-you-lie-pt-ii-lyrics'>“Love the Way You Lie, Pt. II” by Rihanna</a> on Genius</div> <script crossorigin src='//genius.com/songs/1805/embed.js'></script>
   </div>
     <!-- USER RATING POPUP -->
@@ -1354,5 +1368,6 @@ body {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

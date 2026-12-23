@@ -862,6 +862,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
 }
 /* floating-player-update:end */
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -880,8 +881,18 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Infinite</strong></a></h2>
+    <a href="#section-tracklist">Tracklist</a>
+    <a href="#arReviewsSection">User Reviews</a>
+    <a class="section-menu-action" href="../user-reviews/infinite-user-reviews.html"><span class="section-menu-icon" aria-hidden="true">✎</span><span>Add a review</span></a>
+    <a class="section-menu-action" href="slim-shady-ep.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next release</span></a>
+  </div>
+</nav>
 <main>
   <div class="album-container" data-next="slim-shady-ep.html" data-user-reviews="../user-reviews/infinite-user-reviews.html">
 <a class="permalink" id="pagePermalink" aria-label="Share this page" title="Share this page" href="#" role="button" aria-expanded="false" aria-controls="shareMenu">
@@ -951,7 +962,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
     </div>
   </div>
 
-  <div class="tracklist">
+  <div class="tracklist" id="section-tracklist">
     <div class="track" data-video="JsPj38pRiYQ"><div class="track-header"><div class="track-number"><span class="track-number-text">1</span><button class="track-play-btn" type="button" aria-label="Play Infinite">▶</button></div><div class="track-title-container"><div class="track-title"><a href="../songs/infinite/infinite-song.html">Infinite</a></div></div><div class="track-length">4:03 <span class="arrow">▼</span></div></div><div class="track-details">Produced by <button type="button" class="credit-name-search-global" data-search-term="Denaun Porter">Denaun Porter</button><br>Co-Produced by <button type="button" class="credit-name-search-global" data-search-term="Slim">Slim</button><br>Mixed by <button type="button" class="credit-name-search-global" data-search-term="Kevin Wilder">Kevin Wilder</button> &amp; <button type="button" class="credit-name-search-global" data-search-term="Robert Handy">Robert Handy</button></div></div>
 
     <div class="track" data-video="3PrgRvuEP8g"><div class="track-header"><div class="track-number"><span class="track-number-text">2</span><button class="track-play-btn" type="button" aria-label="Play W.E.G.O.">▶</button></div><div class="track-title-container"><div class="track-title"><a href="../songs/infinite/wego.html">W.E.G.O.</a></div></div><div class="track-length">0:21 <span class="arrow">▼</span></div></div><div class="track-details">Performed by <button type="button" class="credit-name-search-global" data-search-term="Proof">Proof</button> &amp; <button type="button" class="credit-name-search-global" data-search-term="DJ Head">DJ Head</button><br>Produced by <button type="button" class="credit-name-search-global" data-search-term="Denaun Porter">Denaun Porter</button><br>Co-Produced by <button type="button" class="credit-name-search-global" data-search-term="Slim">Slim</button><br>Mixed by <button type="button" class="credit-name-search-global" data-search-term="Kevin Wilder">Kevin Wilder</button> &amp; <button type="button" class="credit-name-search-global" data-search-term="Robert Handy">Robert Handy</button></div></div>
@@ -1711,5 +1722,6 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeMenu(); });
 })();
 </script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

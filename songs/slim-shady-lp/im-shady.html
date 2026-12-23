@@ -827,6 +827,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -845,8 +846,22 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>I’m Shady</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Samples and Interpolations</a>
+    <a href="#section-song-2">Trivia</a>
+    <a href="#section-song-3">Words from Eminem</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-4">Lyrics</a>
+    <a class="section-menu-action" href="bad-meets-evil.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="as-the-world-turns.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="as-the-world-turns.html" data-next="bad-meets-evil.html">
@@ -944,7 +959,7 @@ body {
 
 
   <div class="song-samples" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Samples and Interpolations</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Samples and Interpolations</h3>
     <div class="sample-entry">
       <img class="sample-thumb" src="/images/sample-covers/is-1.jpg" alt="Milk And Honey - Bonnie Dobson cover">
       <div>
@@ -962,7 +977,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5; display:flex; flex-direction:column; gap:12px;">
       <li style="margin:0;">“I’m Shady” was released as the album’s second promotional single, following “<a href="/songs/slim-shady-lp/role-model.html">Role Model</a>.” Some copies were issued as a double release on the same vinyl as “<a href="/songs/slim-shady-lp/guilty-conscience.html">Guilty Conscience</a>.”</li>
       <li style="margin:0;">On a leaked demo version of <em><a href="/releases/slim-shady-lp.html">The Slim Shady LP</a></em>, the song appears as track 2, following “<a href="/songs/slim-shady-lp/public-service-announcement.html">Public Service Announcement</a>,” with “<a href="/songs/slim-shady-lp/my-name-is.html">My Name Is</a>” placed later on the album.</li>
@@ -970,7 +985,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Eminem</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Words from Eminem</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">This is a song I wrote in Kim’s upstairs apartment. Oh, the memories. I originally wrote this to one of Sade’s tracks. I thought of the bass line and we made the song. I already had the rhyme written, so we did the track to the rhyme. Then I kind of fucked with Curtis Mayfield’s “Pusherman.” It’s funny ’cause I didn’t get the idea from Mayfield’s song. I got it from Ice-T’s “Power” record. I didn’t know Ice got it from “Pusherman.” I used the melody, but I changed the words.</p>
@@ -992,7 +1007,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-4">Lyrics</h3>
     <div id='rg_embed_link_1101' class='rg_embed_link' data-song-id='1101'>Read <a href='https://genius.com/Eminem-im-shady-lyrics'>“I’m Shady” by Eminem</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/1101/embed.js'></script>
   </div>
@@ -1643,5 +1658,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

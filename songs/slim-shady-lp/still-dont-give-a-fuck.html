@@ -828,6 +828,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -843,8 +844,21 @@ body {
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Still Don’t Give A Fuck</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Trivia</a>
+    <a href="#section-song-2">Words from Eminem</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-3">Lyrics</a>
+    <a class="section-menu-action" href="/songs/feat/hustlers-and-hardcore.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="bad-meets-evil.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="bad-meets-evil.html" data-next="/songs/feat/hustlers-and-hardcore.html">
@@ -934,7 +948,7 @@ body {
 
 
 <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5; display:flex; flex-direction:column; gap:12px;">
       <li style="margin:0;">“Still Don’t Give A Fuck” serves as a sequel to the album’s first single, “<a href="/songs/slim-shady-lp/just-dont-give-a-fuck.html">Just Don’t Give A Fuck</a>.” Eminem later attempted to create a third version for his next album, <em><a href="/releases/marshall-mathers-lp.html">The Marshall Mathers LP</a></em>, which resulted in two songs: “<a href="/songs/marshall-mathers-lp/marshall-mathers.html">Marshall Mathers</a>” and “<a href="/songs/marshall-mathers-lp/criminal.html">Criminal</a>.” He later said that “Marshall Mathers” failed to capture the feeling needed to be considered a true sequel, whereas “Criminal” did, describing it as his new “Still Don’t Give A Fuck.”</li>
       <li>The song’s opening line, “A lot of people ask me…,” is repeated on later songs: “Criminal,” “<a href="/songs/relapse/underground.html">Underground</a>,” and “Temporary.” Like “Still Don’t Give A Fuck,” both “Criminal” and “Underground” close their respective albums.</li>
@@ -944,7 +958,7 @@ body {
   <!-- No samples or interpolations for this song -->
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Eminem</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Words from Eminem</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">This was my manager Paul’s concept. He called me one day while I was in Cali, saying “You need to do a Just Don’t Give A Fuck, Part 2.” I responded, “Yeah... still don’t give a fuck.” He said, “Just make it have the same feel” … The drums on this are the same drums as on “Just Don’t Give a Fuck.” Only difference was that we added a high hat all through it. Whereas in “Just Don’t...” the high hat continues so it gives a little more drive to it. To top it off, Jeff from F.B.T. had this ill-ass guitar loop and I thought, “This is it,” and then I came up with “I’m zonin’ off of one joint / Stoppin’ a limo, hopped in the window, shoppin’ a demo / at gunpoint” … I wanted this song to sum up the whole album. Basically what the song was sayin’ is that no matter what you say about me, or what you think I should do, or what you think of me, of how I should sound or anything... I don’t give a fuck. This is me. I’ma be it and I’ma stay that way.</p>
@@ -966,7 +980,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0 0.5rem 0;" id="section-song-3">Lyrics</h3>
     <div id='rg_embed_link_867' class='rg_embed_link' data-song-id='867'>Read <a href='https://genius.com/Eminem-still-dont-give-a-fuck-lyrics'>“Still Don’t Give a Fuck” by Eminem</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/867/embed.js'></script>
   </div>
@@ -1603,5 +1617,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

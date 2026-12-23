@@ -763,6 +763,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
 }
 /* floating-player-update:end */
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -781,8 +782,22 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>The Eminem Show</strong></a></h2>
+    <a href="#section-tracklist">Tracklist</a>
+    <a href="#section-singles">Singles</a>
+    <a href="#section-videos">Music Videos</a>
+    <a href="#arReviewsSection">User Reviews</a>
+    <a class="section-menu-action" href="../charts/charts-eminem-show.html"><span class="section-menu-icon" aria-hidden="true">≡</span><span>Charts</span></a>
+    <a class="section-menu-action" href="../user-reviews/eminem-show-user-reviews.html"><span class="section-menu-icon" aria-hidden="true">✎</span><span>Add a review</span></a>
+    <a class="section-menu-action" href="8-mile-soundtrack.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next release</span></a>
+    <a class="section-menu-action" href="devils-night.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous release</span></a>
+  </div>
+</nav>
 <main>
   <!-- ALBUM COVER + INFO -->
   <div class="album-container" data-prev="devils-night.html" data-next="8-mile-soundtrack.html" data-charts="../charts/charts-eminem-show.html" data-user-reviews="../user-reviews/eminem-show-user-reviews.html">
@@ -869,7 +884,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
   </div>
 
   <!-- TRACKLIST -->
-    <div class="tracklist">
+    <div class="tracklist" id="section-tracklist">
 
     <div class="track"><div class="track-header"><div class="track-number">1</div><div class="track-title-container"><div class="track-title"><a href="/songs/eminem-show/curtains-up-skit.html">Curtains Up (Skit)</a></div></div><div class="track-length">0:29 <span class="arrow">▼</span></div></div><div class="track-details">Performed by Eminem</div></div>
 
@@ -1036,7 +1051,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
     </div>
 
   <!-- SINGLES SECTION -->
-    <div class="singles-container">
+    <div class="singles-container" id="section-singles">
     <div class="section-heading">Singles</div>
     <a class="single-section-singles" href="/songs/eminem-show/without-me.html">
       <img src="../images/album-covers/eminem-show/without-me-cover.jpg" alt="Without Me cover">
@@ -1080,7 +1095,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
   </div>
 
   <!-- MUSIC VIDEOS SECTION -->
-  <div class="music-videos-container">
+  <div class="music-videos-container" id="section-videos">
     <div class="section-heading">Music Videos</div>
 
     <div class="video-item">
@@ -1978,5 +1993,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeMenu(); });
 })();
 </script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

@@ -827,6 +827,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -845,8 +846,22 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Marshall Mathers</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Samples and Interpolations</a>
+    <a href="#section-song-2">Trivia</a>
+    <a href="#section-song-3">Words from Eminem</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-4">Lyrics</a>
+    <a class="section-menu-action" href="/songs/marshall-mathers-lp/ken-kaniff-skit-2.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/marshall-mathers-lp/im-back.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/marshall-mathers-lp/im-back.html" data-next="/songs/marshall-mathers-lp/ken-kaniff-skit-2.html">
@@ -947,7 +962,7 @@ body {
 
 
   <div class="song-samples" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Samples and Interpolations</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Samples and Interpolations</h3>
     <div class="sample-entry">
       <img class="sample-thumb" src="/images/sample-covers/mm.jpg" alt="Summer Girls cover">
       <div>
@@ -958,7 +973,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li style="margin-bottom:8px;">In “Marshall Mathers,” Eminem takes shots at Backstreet Boys, Ricky Martin, NSYNC, Britney Spears, and New Kids on the Block; fires back at Vanilla Ice for criticizing his voice, Insane Clown Posse for their diss track “<a href="/gallery/insane-clown-posse-slim-anus.html">Slim Anus</a>,” and XXL for publishing a disrespectful <a href="/gallery/xxl-illustration.html">illustration</a> of him; and targets his mother and her attorney, Fred Gibson, whose name is censored — likely for legal reasons — for the slander lawsuit she filed against her son.</li>
       <li style="margin-bottom:8px;">Eminem performs a chorus with a similar melody in his <button type="button" class="credit-name-search-global" data-search-term="Everlast">Everlast</button> diss track “<a href="/songs/non-album/quitter.html">Quitter</a>,” which was recorded later that same year.</li>
@@ -966,7 +981,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Eminem</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Words from Eminem</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">While putting together my second album, I kind of wanted to come up with an “I Don’t Give A Fuck”, Part 3. Jeff from F.B.T. was playin’ this acoustic guitar track. He then started singing the hook, “’Cause I’m just Marshall Mathers.” It’s ill, because every time we’re fucking around in the studio we seem to come up with the dopest shit. […]<br><br> When I thought [of the rest] of the chorus, I felt that what I needed to talk about in the verses was just me and my opinions. I wanted to just spit fire in each verse and have that soft-ass innocent chorus. I think it captures the whole “front porch” feel depicted on the album’s cover. When I recorded this I decided to call the album <em>The Marshall Mathers LP</em>.</p>
@@ -988,7 +1003,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-4">Lyrics</h3>
     <div id='rg_embed_link_282' class='rg_embed_link' data-song-id='282'>Read <a href='https://genius.com/Eminem-marshall-mathers-lyrics'>“Marshall Mathers” by Eminem</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/282/embed.js'></script>
   </div>
@@ -1626,5 +1641,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

@@ -758,6 +758,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
 }
 /* floating-player-update:end */
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -773,8 +774,19 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Snippet Tape (The Slim Shady LP)</strong></a></h2>
+    <a href="#section-tracklist">Tracklist</a>
+    <a href="#arReviewsSection">User Reviews</a>
+    <a class="section-menu-action" href="../user-reviews/snippet-tape-sslp-user-reviews.html"><span class="section-menu-icon" aria-hidden="true">✎</span><span>Add a review</span></a>
+    <a class="section-menu-action" href="slim-shady-lp.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next release</span></a>
+    <a class="section-menu-action" href="slim-shady-ep.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous release</span></a>
+  </div>
+</nav>
 <main>
   <div class="album-container" data-prev="slim-shady-ep.html" data-next="slim-shady-lp.html" data-charts="" data-user-reviews="../user-reviews/snippet-tape-sslp-user-reviews.html">
 <a class="permalink" id="pagePermalink" aria-label="Share this page" title="Share this page" href="#" role="button" aria-expanded="false" aria-controls="shareMenu">
@@ -840,7 +852,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
     </div>
   </div>
 
-  <div class="tracklist">
+  <div class="tracklist" id="section-tracklist">
     <div class="track"><div class="track-header"><div class="track-number">1</div><div class="track-title-container"><div class="track-title"><a href="../songs/snippet-tape-sslp/intro-sslp-snippet.html">Intro</a></div></div><div class="track-length">0:30 <span class="arrow">▼</span></div></div><div class="track-details">Crank call, performed by Eminem</div></div>
     <div class="track"><div class="track-header"><div class="track-number">2</div><div class="track-title-container"><div class="track-title"><a href="../songs/snippet-tape-sslp/record-store-1.html">Record Store 1</a></div></div><div class="track-length">0:46 <span class="arrow">▼</span></div></div><div class="track-details">Crank call, performed by Eminem</div></div>
     <div class="track"><div class="track-header"><div class="track-number">3</div><div class="track-title-container"><div class="track-title"><a href="../songs/slim-shady-lp/my-name-is.html">My Name Is (Snippet)</a></div></div><div class="track-length">1:53 <span class="arrow">▼</span></div></div><div class="track-details">Produced by <button type="button" class="credit-name-search-global" data-search-term="Dr. Dre">Dr. Dre</button></div></div>
@@ -1654,5 +1666,6 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeMenu(); });
 })();
 </script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

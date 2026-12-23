@@ -811,6 +811,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -826,8 +827,21 @@ body {
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>8 Miles And Runnin’</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Trivia</a>
+    <a href="#section-song-2">Words from Freeway</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-3">Lyrics</a>
+    <a class="section-menu-action" href="/songs/produced-only/rap-name.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/8-mile-soundtrack/places-to-go.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/8-mile-soundtrack/places-to-go.html" data-next="/songs/produced-only/rap-name.html">
@@ -923,14 +937,14 @@ body {
 
 
    <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li style="margin-bottom:8px;">Eminem featured <button type="button" class="credit-name-search-global" data-search-term="JAY-Z">Jay-Z</button> and <button type="button" class="credit-name-search-global" data-search-term="Nas">Nas</button> on the <em><a href="/releases/8-mile-soundtrack.html">8 Mile</a></em> soundtrack during the height of their feud, with neither artist reportedly knowing the other would appear. Nas was supposedly upset that he wasn’t informed and that Jay-Z could feature <button type="button" class="credit-name-search-global" data-search-term="Freeway">Freeway</button> while he wasn’t allowed to include the Bravehearts on his track, “<a href="/releases/8-mile-soundtrack.html">U Wanna Be Me</a>.” It has been rumored that Eminem later apologized by producing Nas’s song “<a href="/songs/produced-only/cross.html">The Cross</a>” for his sixth studio album, <em>God’s Son</em>.</li>
     </ul>
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Freeway</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Words from Freeway</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">I remember when Jay put me on that joint. I came to the studio, he’s like, “I got something for you, come in here,” and he put the beat on. He’s like, “This is for the 8 Mile soundtrack, for the Eminem soundtrack.” He’s like, “Put a verse on it.” So I’m in there taking my time. I didn’t know if Eminem was gonna be on the record, I just knew what he told me, so I’m like, I gotta take my time on this joint. I’m in there probably working on it for like an hour, then Jay comes in the room like, “What, do you need some weed? What’s wrong with you? Why you taking so long?” And then I finished that joint up, got it done - he actually brought me some weed too, because he must have thought that I was slipping a little bit. But I actually wanted to take my time with it because I knew it was going to be a special joint. That was a blessing to be on that.</p>
@@ -952,7 +966,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0 0.5rem 0;" id="section-song-3">Lyrics</h3>
     <div id='rg_embed_link_3258' class='rg_embed_link' data-song-id='3258'>Read <a href='https://genius.com/Jay-z-and-freeway-8-miles-and-runnin-lyrics'>“8 Miles And Runnin’” by JAY-Z & Freeway</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/3258/embed.js'></script>
   </div>
@@ -1570,5 +1584,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

@@ -812,6 +812,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -830,8 +831,23 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Caterpillar</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Music Video</a>
+    <a href="#section-song-2">Trivia</a>
+    <a href="#section-song-3">Words from Royce Da 5’9”</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-4">Lyrics</a>
+    <a class="section-menu-action" href="../../charts/charts-caterpillar.html"><span class="section-menu-icon" aria-hidden="true">≡</span><span>Charts</span></a>
+    <a class="section-menu-action" href="/songs/feat/majesty.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/non-album/chloraseptic-remix.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/non-album/chloraseptic-remix.html" data-next="/songs/feat/majesty.html" data-charts="../../charts/charts-caterpillar.html">
@@ -933,7 +949,7 @@ body {
 
 
   <div class="music-videos-container">
-    <div class="section-heading">Music Video</div>
+    <div class="section-heading" id="section-song-1">Music Video</div>
 
     <div class="video-item">
       <div class="single-section-video" data-video="dARAN1z2KqY">
@@ -948,7 +964,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
         <li style="margin-bottom:8px;">“Caterpillar” was released as the album’s fourth single, arriving one day before the album itself.</li>
       <li style="margin-bottom:8px;">The <a href="/gallery/caterpillar-remix-royce-da-59.html">remix</a>, featuring <button type="button" class="credit-name-search-global" data-search-term="Logic">Logic</button> in place of Eminem, was actually recorded first.</li>
@@ -957,7 +973,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Royce Da 5’9”</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Words from Royce Da 5’9”</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">I remember I wanted Em on something because <em>Book Of Ryan</em> is my self-defining album. I wanted that to be the album in my catalog that I’m not supposed to be able to top, so of course I had to have my brother on that one. “Caterpillar” just spoke to me in that way, like, “You should put Marshall on this.”<br><br>
@@ -982,7 +998,7 @@ I still used the Logic version, but it ended up being more of a B version.</p>
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-4">Lyrics</h3>
     <div id='rg_embed_link_3598075' class='rg_embed_link' data-song-id='3598075'>Read <a href='https://genius.com/Royce-da-59-caterpillar-lyrics'>“Caterpillar” by Royce Da 5’9”</a> on Genius</div> <script crossorigin src='//genius.com/songs/3598075/embed.js'></script>
   </div>
     <!-- USER RATING POPUP -->
@@ -1600,5 +1616,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

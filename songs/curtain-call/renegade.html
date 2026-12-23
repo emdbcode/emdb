@@ -802,6 +802,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -820,8 +821,21 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Renegade</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Trivia</a>
+    <a href="#section-song-2">Words from JAY-Z and Royce Da 5’9”</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-3">Lyrics</a>
+    <a class="section-menu-action" href="/songs/devils-night/freestyle-b-side.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/devils-night/these-drugs.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/devils-night/these-drugs.html" data-next="/songs/devils-night/freestyle-b-side.html">
@@ -918,7 +932,7 @@ body {
 
 
  <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li style="margin-bottom:8px;"><a href="/songs/feat/renegades.html">The original version</a> of “Renegade” by <button type="button" class="credit-name-search-global" data-search-term="Royce Da 5’9”">Royce Da 5’9”</button> featuring Eminem was self-released by Royce on June 3, 2003, on his mixtape <em>Build and Destroy</em>. The song was later omitted when the mixtape was reissued as a compilation album by Trouble Records on July 29, 2003.</li>
       <li>Just three months after the song’s release, <button type="button" class="credit-name-search-global" data-search-term="Nas">Nas</button> used it to attack <button type="button" class="credit-name-search-global" data-search-term="Jay-Z">Jay-Z</button>’s credibility on his legendary diss track “<a href="/gallery/ether-nas.html">Ether</a>,” mocking him with the line, “Eminem murdered you on your own shit.”</li>
@@ -927,7 +941,7 @@ body {
 
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from JAY-Z and Royce Da 5’9”</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Words from JAY-Z and Royce Da 5’9”</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">[Does it bother me that people say Eminem murdered me on my own shit?] No. I think he’s a very intelligent rapper. It’s just, when you make 4,000 songs, I’m a constant collaborator, some people are going to have better days. It’s just the way it is. But as a competitor, if we count the amount of records that I’ve been on versus people who’ve had better performances, then it’s going to be like 400 to 3. But I’m just really trying to make a great record. I don’t get a person and hope they have a bad performance.</p>
@@ -955,7 +969,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0 0.5rem 0;" id="section-song-3">Lyrics</h3>
     <div id='rg_embed_link_78' class='rg_embed_link' data-song-id='78'>Read <a href='https://genius.com/Jay-z-renegade-lyrics'>“Renegade” by JAY-Z</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/78/embed.js'></script>
   </div>
@@ -1588,5 +1602,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

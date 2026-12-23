@@ -831,6 +831,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -846,8 +847,20 @@ body {
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Lounge (Skit)</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Words From Eminem</a>
+    <a href="#section-song-2">Lyrics</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a class="section-menu-action" href="my-fault.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="role-model.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="role-model.html" data-next="my-fault.html">
@@ -933,7 +946,7 @@ body {
 
 
    <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words From Eminem</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Words From Eminem</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">The “Lounge” skit that goes before <a href="/songs/slim-shady-lp/my-fault.html">“My Fault”</a> actually inspired the mushroom song. Jeff from F.B.T. and I were in the studio and we had just knocked out a song, but we were trying to come up with more shit. Jeff was just sitting there, fuckin’ around, singing a song that went something like “I never meant to…” Now, he never said, ”give you mushrooms.” I finished it off and we both just started singin’ it. We were laughin’ and jokin’ around and shit, until he went into this faster, more up-tempo rendition.</p>
@@ -941,7 +954,7 @@ body {
     </blockquote>
   </div>
     <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-      <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+      <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Lyrics</h3>
       <div id='rg_embed_link_67510' class='rg_embed_link' data-song-id='67510'>Read <a href='https://genius.com/Eminem-jeff-bass-and-mark-bass-lounge-skit-lyrics'>“Lounge (Skit)” by Eminem, Jeff Bass &amp; Mark Bass</a> on Genius</div>
       <script crossorigin src='//genius.com/songs/67510/embed.js'></script>
     </div>
@@ -1590,5 +1603,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

@@ -756,6 +756,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -771,8 +772,21 @@ body {
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Revenge</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Trivia</a>
+    <a href="#section-song-2">Words from P!nk</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-3">Lyrics</a>
+    <a class="section-menu-action" href="/songs/revival/walk-on-water.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/feat/no-favors.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/feat/no-favors.html" data-next="/songs/revival/walk-on-water.html">
@@ -869,7 +883,7 @@ body {
 
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li>“Revenge” was reportedly intended to serve as the second single from <em>Beautiful Trauma</em>, but the release was scrapped in favor of the album’s title track.</li>
       <li>A music video for the song was created but went officially unreleased. The video has since leaked and features a number of fake Slim Shadys in place of the real Slim Shady. <button type="button" class="credit-name-search-global" data-search-term="P!nk">P!nk</button> said of the video: “We shot it, and it was terrible. It’s never coming out. It just didn’t work, and it was the wrong timing for it. I looked like hell. It was awful. Thank God Eminem wasn’t in it.”</li>
@@ -877,7 +891,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from P!nk</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Words from P!nk</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">I reached out to [Eminem] in this case. I love him. I’ve always loved him. I think he’s a lyrical genius, and I just wrote him a love letter. I went to the studio, I drank a lot of wine, I wrote “Revenge,” I went home, and then I drank more wine. Then I wrote him an email: “I love you. I’ve always loved you. I’ve loved you since you gave me your autograph at the 2001 MTV Video Music Awards, and I love that you always work with the same people.” And he just wrote back, “Okay.” It’s a funny song. It’s fun. There is nothing serious about it. My mom loves it.</p>
@@ -899,7 +913,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Lyrics</h3>
     <div id='rg_embed_link_3191362' class='rg_embed_link' data-song-id='3191362'>Read <a href='https://genius.com/P-nk-revenge-lyrics'>“Revenge” by P!nk</a> on Genius</div> <script crossorigin src='//genius.com/songs/3191362/embed.js'></script>
   </div>
     <!-- USER RATING POPUP -->
@@ -1128,5 +1142,6 @@ body {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

@@ -811,6 +811,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -829,8 +830,23 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>From The D 2 The LBC</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Music Video</a>
+    <a href="#section-song-2">Trivia</a>
+    <a href="#section-song-3">Words from Eminem, Paul Rosenberg, and Snoop Dogg</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-4">Lyrics</a>
+    <a class="section-menu-action" href="../../charts/charts-from-the-d-2-the-lbc.html"><span class="section-menu-icon" aria-hidden="true">≡</span><span>Charts</span></a>
+    <a class="section-menu-action" href="/songs/curtain-call-2/is-this-love-09.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/curtain-call-2/king-and-i.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/curtain-call-2/king-and-i.html" data-next="/songs/curtain-call-2/is-this-love-09.html" data-charts="../../charts/charts-from-the-d-2-the-lbc.html">
@@ -931,7 +947,7 @@ body {
 
 
   <div class="music-videos-container">
-    <div class="section-heading">Music Video</div>
+    <div class="section-heading" id="section-song-1">Music Video</div>
 
     <div class="video-item">
       <div class="single-section-video" data-video="RjrA-slMoZ4">
@@ -946,7 +962,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li style="margin-bottom:8px;">“From The D 2 The LBC” was released as the album’s only single and is one of two previously unreleased songs from the collection. The song peaked at No. 72 on the Billboard Hot 100 and No. 51 on the UK Singles Chart.</li>
       <li style="margin-bottom:8px;">The song was originally set to appear on Mount Westmore’s album, with Eminem promoted as the only guest feature.</li>
@@ -955,7 +971,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Eminem, Paul Rosenberg, and Snoop Dogg</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Words from Eminem, Paul Rosenberg, and Snoop Dogg</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">Me and Snoop had our little issue and then when that thing happened with Dre, the brain aneurysm thing, we were like, “Bro, this is stupid as hell to be feuding right now.” I don’t remember if I called him or he called me, I can’t remember, but we talked it out and I think that it was a miscommunication in regards to him being on my album, <em>The [Marshall] Mathers LP</em> — “Bitch Please II” — and I think he had wanted to do something with me and maybe gave [Paul] the idea or something and [Paul] said something to the effect of, “Well let’s hear what the song is first,” you know, “Let’s see what the type of song it is,” and [Snoop] said the way that he took it was kinda like that I don’t fuck with him. […] I explained to him like, “Bro, Doggystyle changed my life” […] “How could I not fuck with you?” […] So we just talked it out and realised how stupid it was to even be feuding at all in the first place. My olive branch was bringing Snoop [“From the D 2 the LBC”]. I knew he’d kill that beat.</p>
@@ -998,7 +1014,7 @@ You want somebody to come to the playing field, putting up points and never leav
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0 0.5rem 0;" id="section-song-4">Lyrics</h3>
     <div id='rg_embed_link_7391945' class='rg_embed_link' data-song-id='7391945'>Read <a href='https://genius.com/Eminem-and-snoop-dogg-from-the-d-2-the-lbc-lyrics'>“From The D 2 The LBC” by Eminem &amp; Snoop Dogg</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/7391945/embed.js'></script>
   </div>
@@ -1617,5 +1633,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

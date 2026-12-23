@@ -812,6 +812,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -830,8 +831,21 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Lean Back (Remix)</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Trivia</a>
+    <a href="#section-song-2">Words from Fat Joe</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-3">Lyrics</a>
+    <a class="section-menu-action" href="/songs/feat/hip-hop.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/non-album/business-live-detroit.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/non-album/business-live-detroit.html" data-next="/songs/feat/hip-hop.html">
@@ -941,7 +955,7 @@ body {
 
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li>Unlike the <a href="/gallery/lean-back-terror-squad.html">original version</a>, the remix is credited as a solo <button type="button" class="credit-name-search-global" data-search-term="Fat Joe">Fat Joe</button> track rather than a Terror Squad release.</li>
       <li>The song was released as a single on March 15, 2024, nearly 19 years after its initial release as an album track.</li>
@@ -950,7 +964,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Fat Joe</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Words from Fat Joe</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">Lil Jon was like the hardest producer at the time, so I got him to flip it. The Dirty South shit was popping, and Lil Jon was the hottest in the game. I said, “My nigga, I want it to sound just like ‘Lean Back,’ but with that bounce… throw that crunk shit to it.”<br><br>Me and Eminem were cool before he even had a record deal. I wouldn’t dare ask him for a favor, but Khaled was gassing me — this is when he was a little nigga in the crew. He kept telling me, “Get the white boy!” I was like, “Nah, I ain’t gonna bother him.” And he was like, “I’m telling you, that’s your man. He’ll do it!” So I went and asked him. And he hit me back like, “Yo Joe, you know you got one favor. Is this it?”<br><br>That was Eminem. He never stepped out of the box if it wasn’t Dre to do a feature. So when he came out on my shit, niggas lost their mind. He sent me mad verses. He did like 10 verses. He’s a perfectionist. It was incredible already. I didn’t understand why he would keep sending more.<br><br>I had three verses to fill, and Remy forced me to let her get on one. She was like, “Yo Joe, man. Come on, I gotta be on it.” And she killed it. I brought Mase back too. Not only did I get Mase after he retired, I told him he had to spit gangster shit — and he had just come out of church!<br><br>After we did that, we started praying to God. We lost our minds. Everybody we played it for lost their minds. I was walking around studios playing it, and the whole session was jumping off the walls. It was that shit.<br><br>When I played it for the first time on the radio with Angie Martinez, the city stopped. The whole earth stopped. She was like, “I heard you got this remix, and I heard it’s crazy, but I don’t know who’s on it.” And I was like, “Yo, I got the white boy.” And the whole place got quiet.</p>
@@ -972,7 +986,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Lyrics</h3>
     <div id='rg_embed_link_1918' class='rg_embed_link' data-song-id='1918'>Read <a href='https://genius.com/Fat-joe-lean-back-remix-lyrics'>“Lean Back Remix” by Fat Joe</a> on Genius</div> <script crossorigin src='//genius.com/songs/1918/embed.js'></script>
   </div>
     <!-- USER RATING POPUP -->
@@ -1590,5 +1604,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

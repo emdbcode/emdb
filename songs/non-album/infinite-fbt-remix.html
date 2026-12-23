@@ -826,6 +826,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -844,8 +845,21 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Infinite (F.B.T. Remix)</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Trivia</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-2">Lyrics</a>
+    <a class="section-menu-action" href="../../charts/charts-infinite-fbt-remix.html"><span class="section-menu-icon" aria-hidden="true">≡</span><span>Charts</span></a>
+    <a class="section-menu-action" href="/songs/feat/no-favors.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/feat/welcome-to-planet-x.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/feat/welcome-to-planet-x.html" data-next="/songs/feat/no-favors.html" data-charts="../../charts/charts-infinite-fbt-remix.html">
@@ -953,7 +967,7 @@ body {
 
 
    <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li>This remix was released as a non-album single to celebrate the 20th anniversary of Eminem’s debut album, <em><a href="/releases/infinite.html">Infinite</a></em>. The song peaked at No. 97 on the Billboard Hot 100.</li>
       <li>This version is produced by <button type="button" class="credit-name-search-global" data-search-term="Bass Brothers">Jeff and Mark Bass</button> of F.B.T., who co-produced many of Eminem’s songs from <em><a href="/releases/slim-shady-lp.html">The Slim Shady LP</a></em> and <em><a href="/releases/marshall-mathers-lp.html">The Marshall Mathers LP</a></em>, with Jeff continuing up until <em><a href="/releases/relapse.html">Relapse</a></em> in 2009.</li>
@@ -976,7 +990,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0 0.5rem 0;" id="section-song-2">Lyrics</h3>
     <div id='rg_embed_link_2911640' class='rg_embed_link' data-song-id='2911640'>Read <a href='https://genius.com/Eminem-infinite-fbt-remix-lyrics'>“Infinite (F.B.T. Remix)” by Eminem</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/2911640/embed.js'></script>
   </div>
@@ -1594,5 +1608,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

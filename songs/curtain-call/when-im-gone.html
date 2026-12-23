@@ -814,6 +814,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -832,8 +833,23 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>When I’m Gone</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Music Video</a>
+    <a href="#section-song-2">Trivia</a>
+    <a href="#section-song-3">Words from Eminem</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-4">Lyrics</a>
+    <a class="section-menu-action" href="../../charts/charts-when-im-gone.html"><span class="section-menu-icon" aria-hidden="true">≡</span><span>Charts</span></a>
+    <a class="section-menu-action" href="/songs/feat/it-has-been-said.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="shake-that.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="shake-that.html" data-next="/songs/feat/it-has-been-said.html" data-charts="../../charts/charts-when-im-gone.html">
@@ -936,7 +952,7 @@ body {
 
 
    <div class="music-videos-container">
-    <div class="section-heading">Music Video</div>
+    <div class="section-heading" id="section-song-1">Music Video</div>
     <div class="video-item">
       <div class="single-section-video" data-video="1wYNFfgrXTI">
         <img src="https://img.youtube.com/vi/1wYNFfgrXTI/hqdefault.jpg" alt="When I’m Gone video thumbnail">
@@ -950,7 +966,7 @@ body {
   </div>
 
 <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li style="margin-bottom:8px;">“When I’m Gone” was released as the album’s lead single on the same day as the album itself. The song peaked at No. 8 on the Billboard Hot 100 and reached No. 1 in both the UK and Australia.</li>
       <li style="margin-bottom:8px;">The song, and its album, came at a time of uncertainty. Following the release of <em><a href="/releases/encore.html">Encore</a></em>, rumours began to spread that the album would be Eminem’s final bow. Eminem addressed the rumours in July 2005, telling MTV, “I never said <em>Encore</em> was my last album... I’m taking a break from my music to go in the studio and produce my other artists.”<p></p>The following month, Eminem suddenly cancelled the European leg of his Anger Management tour due to “exhaustion”, before his publicist later revealed he was being treated in hospital for drug dependency. Then, with the announcement of <em><a href="/releases/curtain-call.html">Curtain Call: The Hits</a></em>, rumours of his retirement began to circulate again. Eminem later told MTV in December, “I’m at a point in my life right now where I feel like I don’t know where my career is going. This is the reason that we called it <em>Curtain Call</em>, because this could be the final thing. We don’t know.”<p></p>Ultimately, Eminem did take a break from releasing studio albums until 2009, though he still released several new songs on the compilation album <em><a href="/releases/re-up.html">Eminem Presents: The Re-Up</a></em>. During the hiatus, he also produced more than thirty songs and appeared on numerous guest features.</li>
@@ -958,7 +974,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Eminem</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Words from Eminem</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">I got the question with “When I’m Gone” of, “Did we already visit this with ‘Mockingbird’?” I felt like, well, I talked about Kim and Hailie throughout my entire career, but this is my song to the public saying, “This is the guilt that I felt.” My life was being pulled and I was being tugged in 18 million different ways. I felt like I was neglecting, especially Hailie, at that time, because of everything else.<br><br>
@@ -985,7 +1001,7 @@ It was like, “Yeah, we’ve been down this road before, but it’s never been 
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0 0.5rem 0;" id="section-song-4">Lyrics</h3>
     <div id='rg_embed_link_1239' class='rg_embed_link' data-song-id='1239'>Read <a href='https://genius.com/Eminem-when-im-gone-lyrics'>“When I’m Gone” by Eminem</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/1239/embed.js'></script>
   </div>
@@ -1646,5 +1662,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

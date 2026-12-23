@@ -1,0 +1,33 @@
+#sectionMenu { display: none; }
+@media (max-width: 767px) {
+  #sectionMenu {
+    display: flex;
+    left: auto;
+    right: 0;
+    border-right: 0;
+    border-left: 1px solid #1f1f24;
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.26s ease, box-shadow 0.26s ease, visibility 0s linear 0.26s;
+  }
+  #sectionMenu.open {
+    transform: translateX(0);
+    box-shadow: -6px 0 18px rgba(0,0,0,0.35);
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+  #sectionMenu .menu-close { left: auto; right: 18px; }
+  #sectionMenu h2 { margin: 0; font-size: inherit; font-weight: normal; }
+  #sectionMenu h2 a { display: block; border-bottom: 1px solid #1a1a22; }
+  #sectionMenu .section-menu-action { display: flex; align-items: center; gap: 8px; }
+  #sectionMenu .section-menu-icon { display: inline-block; flex: 0 0 20px; font-size: 16px; }
+  #sectionMenu a:focus-visible,
+  #sectionMenu button:focus-visible { outline: 2px solid #E21C21; outline-offset: 2px; }
+  #sectionMenu .section-menu-close.initial-focus { outline: none; }
+  [id^="section-"], #creditsContent, #arReviewsSection { scroll-margin-top: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sectionMenu { transition: none; }
+}

@@ -827,6 +827,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -842,8 +843,20 @@ body {
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Above The Law</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Words from Eminem, Royce Da 5’9”, and Denaun Porter</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-2">Lyrics</a>
+    <a class="section-menu-action" href="/songs/hell-the-sequel/im-on-everything.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/hell-the-sequel/reunion.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/hell-the-sequel/reunion.html" data-next="/songs/hell-the-sequel/im-on-everything.html">
@@ -949,7 +962,7 @@ body {
 
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Eminem, Royce Da 5’9”, and Denaun Porter</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Words from Eminem, Royce Da 5’9”, and Denaun Porter</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">I had the beat first and wrote something to it, but mine was telling some funny story and our verses didn’t match. I called Royce like, ‘Yo, I think I might have a verse to this.’ And he said, ‘What’s it about?’ And I said, ‘Just rap.’ I kind of wasn’t sure what he was going to do with it, but then he came on some harder shit than I was talking about. Mine was kind of funny and it didn’t match, but his verse was retarded so I wanted to keep it. So then I just rewrote another verse, went in, and laid it. But his had to be a second verse, because he wrote it with that in mind, that it was going to be the second verse. So we couldn’t change it.</p>
@@ -983,7 +996,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0 0.5rem 0;" id="section-song-2">Lyrics</h3>
     <div id='rg_embed_link_50728' class='rg_embed_link' data-song-id='50728'>Read <a href='https://genius.com/Bad-meets-evil-above-the-law-lyrics'>“Above The Law” by Bad Meets Evil</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/50728/embed.js'></script>
   </div>
@@ -1600,5 +1613,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

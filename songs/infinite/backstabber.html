@@ -826,6 +826,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -841,8 +842,22 @@ body {
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Backstabber</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Samples and Interpolations</a>
+    <a href="#section-song-2">Trivia</a>
+    <a href="#section-song-3">Words from Denaun Porter</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-4">Lyrics</a>
+    <a class="section-menu-action" href="jealousy-woes-ii.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="searchin.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="searchin.html" data-next="jealousy-woes-ii.html">
@@ -943,7 +958,7 @@ body {
 
 
   <div class="song-samples" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Samples and Interpolations</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Samples and Interpolations</h3>
     <div class="sample-entry">
       <img class="sample-thumb" src="/images/sample-covers/bs-1.jpg" alt="Too Close for Comfort cover">
       <div>
@@ -975,14 +990,14 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li style="margin-bottom:8px;">“Backstabber” serves as a sequel to the 1995 Soul Intent single “<a href="/songs/non-album/fuckin-backstabber.html">Fuckin’ Backstabber</a>,” performed by Eminem and <button type="button" class="credit-name-search-global" data-search-term="Proof">Proof</button>. The original was a diss track aimed at fellow Detroit rapper and former collaborator <button type="button" class="credit-name-search-global" data-search-term="Champ Town">Champtown</button>. Eminem wrote it after hearing that Champtown had attempted to make a romantic advance toward his then-girlfriend, <button type="button" class="credit-name-search-global" data-search-term="Kim">Kim Scott</button>.</li>
     </ul>
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Denaun Porter</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Words from Denaun Porter</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">[Em] wanted beats because he didn’t have beats at this time, and I was like, “OK, cool,” so the first thing I played for him was “Backstabber.” […] [Before that] he played me “Backstabber,” the original, [“Fuckin’ Backstabber”], and when I heard that he was like, “Yo, I wanna do another version to this.” So here’s where, creatively, I got him — we’re both big Treach fans — and I said, “Yo, if you slow down a little bit people would be able to understand you” […] because I understood what he was saying ’cause I’m listening to it like I listen to Treach, and when he did it, his delivery — I mean, I was like, “Yo this is not normal.”</p>
@@ -1004,7 +1019,7 @@ body {
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-4">Lyrics</h3>
     <div id='rg_embed_link_18885' class='rg_embed_link' data-song-id='18885'>Read <a href='https://genius.com/Eminem-backstabber-lyrics'>“Backstabber” by Eminem</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/18885/embed.js'></script>
   </div>
@@ -1641,5 +1656,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

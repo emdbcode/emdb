@@ -827,6 +827,7 @@ body {
   }
 }
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -845,8 +846,23 @@ body {
 <script src="/beatles-project/cover-swipe.js"></script>
 <script src="/scripts/cover-pagination.js"></script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Love The Way You Lie</strong></a></h2>
+    <a href="#creditsContent">Personnel and Dates</a>
+    <a href="#section-song-1">Music Video</a>
+    <a href="#section-song-2">Trivia</a>
+    <a href="#section-song-3">Words from Eminem and Skylar Grey</a>
+    <a href="#arReviewsSection">User Thoughts</a>
+    <a href="#section-song-4">Lyrics</a>
+    <a class="section-menu-action" href="../../charts/charts-love-the-way-you-lie.html"><span class="section-menu-icon" aria-hidden="true">≡</span><span>Charts</span></a>
+    <a class="section-menu-action" href="/songs/recovery/youre-never-over.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next song</span></a>
+    <a class="section-menu-action" href="/songs/recovery/almost-famous.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous song</span></a>
+  </div>
+</nav>
 <main>
   <!-- SONG HEADER -->
   <div class="album-container" data-prev="/songs/recovery/almost-famous.html" data-next="/songs/recovery/youre-never-over.html" data-charts="../../charts/charts-love-the-way-you-lie.html">
@@ -947,7 +963,7 @@ body {
 
 
   <div class="music-videos-container">
-    <div class="section-heading">Music Video</div>
+    <div class="section-heading" id="section-song-1">Music Video</div>
     <div class="video-item">
       <div class="single-section-video" data-video="uelHwf8o7_U">
         <img src="https://img.youtube.com/vi/uelHwf8o7_U/hqdefault.jpg" alt="Love The Way You Lie video thumbnail">
@@ -961,7 +977,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Trivia</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-2">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li style="margin-bottom:8px;">“Love The Way You Lie” was released as the album’s second single on the same day as the album itself, following “<a href="/songs/recovery/not-afraid.html">Not Afraid</a>.” </li>
       <li style="margin-bottom:8px;">The song reached No. 1 on over thirty music charts worldwide, becoming Eminem’s most successful song to date, selling over 13 million copies in the US alone and earning a total of eight music awards.</li>
@@ -972,7 +988,7 @@ body {
   </div>
 
   <div class="song-extra" style="max-width:900px;margin:1.25rem auto;color:#ddd;">
-    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;">Words from Eminem and Skylar Grey</h3>
+    <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-3">Words from Eminem and Skylar Grey</h3>
     <blockquote class="fancy-quote">
       <span class="quote-mark">“</span>
       <p class="quote-text">“Love The Way You Lie” was the last song I actually recorded for Recovery. It kind of came at the 11th hour, and it was one of those things where when I heard the track, it felt like the mind frame that someone’s in when they’re actually in that relationship — how you don’t realize how crazy it looks to other people because it’s the norm to you. So you’re kinda like, “This is normal behaviour,’” because you’re in it, so you can’t see how crazy that kind of relationship actually is.<br><br>
@@ -1001,7 +1017,7 @@ I always thought Rihanna was super talented. She’s got a really distinctive vo
 
   <!-- LYRICS SECTION -->
   <div class="song-extra lyrics-section" style="max-width:900px;margin:1.25rem auto;padding:1.5rem;border-radius:6px;border:1px solid #222;background-color:#151515;color:#000;">
-    <h3 style="color:#fff;margin:0 0 0.5rem 0;">Lyrics</h3>
+    <h3 style="color:#fff;margin:0 0 0.5rem 0;" id="section-song-4">Lyrics</h3>
     <div id='rg_embed_link_532' class='rg_embed_link' data-song-id='532'>Read <a href='https://genius.com/Eminem-love-the-way-you-lie-lyrics'>“Love the Way You Lie” by Eminem</a> on Genius</div>
     <script crossorigin src='//genius.com/songs/532/embed.js'></script>
   </div>
@@ -1619,5 +1635,6 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/album-reviews.js"></script>
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>

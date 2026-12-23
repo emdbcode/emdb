@@ -775,6 +775,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
 }
 /* floating-player-update:end */
 </style>
+<link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -790,8 +791,22 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
   gtag('config', 'G-J923YYWH3R');
 </script>
 </head>
-<body>
+<body id="page-top">
 <div id="site-header"></div>
+<nav class="menu-panel section-menu" id="sectionMenu" aria-label="Page sections" aria-hidden="true" inert>
+  <button type="button" class="menu-close section-menu-close" aria-label="Close section menu">✕</button>
+  <div class="menu-links">
+    <h2><a href="#page-top"><strong>Kamikaze</strong></a></h2>
+    <a href="#section-tracklist">Tracklist</a>
+    <a href="#section-singles">Singles</a>
+    <a href="#section-videos">Music Videos</a>
+    <a href="#arReviewsSection">User Reviews</a>
+    <a class="section-menu-action" href="../charts/charts-kamikaze.html"><span class="section-menu-icon" aria-hidden="true">≡</span><span>Charts</span></a>
+    <a class="section-menu-action" href="../user-reviews/kamikaze-user-reviews.html"><span class="section-menu-icon" aria-hidden="true">✎</span><span>Add a review</span></a>
+    <a class="section-menu-action" href="music-to-be-murdered-by.html"><span class="section-menu-icon" aria-hidden="true">ᐳ</span><span>Next release</span></a>
+    <a class="section-menu-action" href="revival.html"><span class="section-menu-icon" aria-hidden="true">ᐸ</span><span>Previous release</span></a>
+  </div>
+</nav>
 <main>
   <div class="album-container" data-prev="revival.html" data-next="music-to-be-murdered-by.html" data-charts="../charts/charts-kamikaze.html" data-user-reviews="../user-reviews/kamikaze-user-reviews.html">
 <a class="permalink" id="pagePermalink" aria-label="Share this page" title="Share this page" href="#" role="button" aria-expanded="false" aria-controls="shareMenu">
@@ -869,7 +884,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
     </div>
   </div>
 
-  <div class="tracklist">
+  <div class="tracklist" id="section-tracklist">
     <div class="track"><div class="track-header"><div class="track-number">1</div><div class="track-title-container"><div class="track-title"><a href="../songs/kamikaze/ringer.html">The Ringer</a></div></div><div class="track-length">5:37 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Illadaproducer (Part 1) • Ronny J (Part 2)<br>Co-Produced by Eminem (Part 1)<br>Mixed by Eminem & Mike Strange</div></div>
     <div class="track"><div class="track-header"><div class="track-number">2</div><div class="track-title-container"><div class="track-title"><a href="../songs/kamikaze/greatest.html">Greatest</a></div></div><div class="track-length">3:46 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Mike WiLL Made-It & Backpack<br>Co-Produced by Eminem<br>Mixed by Eminem</div></div>
     <div class="track"><div class="track-header"><div class="track-number">3</div><div class="track-title-container"><div class="track-title"><a href="../songs/kamikaze/lucky-you.html">Lucky You</a></div><div class="track-feat">feat. Joyner Lucas</div></div><div class="track-length">4:04 <span class="arrow">▼</span></div></div><div class="track-details">Produced by Boi-1da & Jahaan Sweet (Part 1) • Illadaproducer (Part 2)<br>Additional Production by Eminem (Part 2)<br>Mixed by Eminem & Mike Strange</div></div>
@@ -888,7 +903,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
     
   </div>
 
-  <div class="singles-container">
+  <div class="singles-container" id="section-singles">
     <div class="section-heading">Singles</div>
     <a class="single-section-singles" href="../songs/kamikaze/fall.html"><img src="../images/album-covers/kamikaze/fall-lucky-you-cover.jpg" alt="Fall cover"><div class="single-info-singles"><span class="song-title-singles">Fall <span class="†-promo">†</span></span><span class="song-date-singles">Released: September 4, 2018</span></div></a>
     <a class="single-section-singles" href="../songs/kamikaze/venom.html"><img src="../images/album-covers/kamikaze/venom-cover.jpg" alt="Venom cover"><div class="single-info-singles"><span class="song-title-singles">Venom</span><span class="song-date-singles">Released: September 21, 2018</span></div></a>
@@ -908,7 +923,7 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
     </div>
   </div>
 
-  <div class="music-videos-container">
+  <div class="music-videos-container" id="section-videos">
     <div class="section-heading">Music Videos</div>
     <div class="video-item">
       <div class="single-section-video" data-video="MfTbHITdhEI">
@@ -1752,5 +1767,6 @@ a.single-section-singles:focus .song-title-singles { color: #E21C21; }
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeMenu(); });
 })();
 </script>
+<script src="/scripts/song-section-menu.js"></script>
 </body>
 </html>
