@@ -16,6 +16,16 @@ body {
   transform: scale(0.75);
 }
 
+.player-collapsed-bar .player-collapsed-action[aria-label="Close player"] {
+  margin-right: 6px;
+}
+
+@media (max-width: 720px) {
+  .player-collapsed-bar .player-collapsed-action[aria-label="Open full player"] {
+    font-size: 0;
+  }
+}
+
 /* Base link reset to avoid blue/purple flash before component styles load */
 a,
 a:visited {

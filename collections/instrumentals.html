@@ -379,6 +379,7 @@ body {
   overflow: hidden;
 }
 .playlist-container.is-collapsed .player-reveal { grid-template-rows: 0fr; }
+#instrumentalPlayer.is-collapsed .playlist-panel { gap: 0; }
 .playlist-container.is-collapsed .player-collapse-btn {
   visibility: hidden;
 }
@@ -444,6 +445,9 @@ body {
     transform: translateX(-50%);
     padding: 8px;
     border-radius: 8px;
+  }
+  .playlist-container.is-floating.is-collapsed {
+    border-radius: 0 0 8px 8px;
   }
   .playlist-container.is-floating .section-heading {
     font-size: 15px;

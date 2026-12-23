@@ -295,6 +295,7 @@
   padding-top: 0;
 }
 .playlist-container.is-collapsed .player-expand-btn { display: inline-block; }
+#collectionPlayer.collection-page-player.is-collapsed .playlist-panel { gap: 0; }
 
 #collectionPlayer.player-auto-collapse .player-reveal {
   display: grid;
@@ -506,6 +507,7 @@
   const playerPanel = playerSection.querySelector('.playlist-panel');
   const controls = playerSection.querySelector('.now-playing-controls');
   if (!playerPanel || !controls) return;
+  if (isCollectionPage) playerSection.classList.add('collection-page-player');
   if (isSongPage || isCollectionPage) playerSection.classList.add('player-with-collapsed-bar');
   const songVideo = document.getElementById('songVideo');
   const songVideoButton = document.getElementById('playBtn');
