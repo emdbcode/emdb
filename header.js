@@ -480,12 +480,11 @@ function initHeaderInteractions() {
   if (searchInput && searchSuggestions) {
     const openSuggestions = () => searchSuggestions.classList.add('open');
     const closeSuggestions = () => searchSuggestions.classList.remove('open');
-    const STORAGE_KEY = 'emdb_search_index_v27';
-    const STORAGE_META = 'emdb_search_index_meta_v27';
-    const SEARCH_CACHE_SCHEMA_VERSION = 27;
+    const STORAGE_KEY = 'emdb_search_index_v28';
+    const STORAGE_META = 'emdb_search_index_meta_v28';
+    const SEARCH_CACHE_SCHEMA_VERSION = 28;
     const SUPABASE_URL = 'https://lbxpucsgwgtamolvjuep.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxieHB1Y3Nnd2d0YW1vbHZqdWVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE0OTM1MjcsImV4cCI6MjA4NzA2OTUyN30.KvC6zRMZtE8owQiXleNqlQvaoKoYL-NQQJr0928K3iY';
-    const RESULT_LIMIT = 500;
     // Higher concurrency shortens real-world crawl time on the live host (HTTP/2 multiplexing);
     // batches of 12 made the full-text index take too long on production network latency.
     const INDEX_BATCH_SIZE = 40;
@@ -535,14 +534,13 @@ function initHeaderInteractions() {
 
     const isCacheLikelyComplete = (items) => {
       if (!Array.isArray(items)) return false;
-      if (items.length < 200) return false;
       const songCount = items.reduce((count, item) => (
         item && item.type === 'Songs' ? count + 1 : count
       ), 0);
       const albumCount = items.reduce((count, item) => (
         item && item.type === 'Albums' ? count + 1 : count
       ), 0);
-      return songCount >= 100 && albumCount >= 20;
+      return songCount >= 700 && albumCount >= 25;
     };
 
     const getSupabaseClient = async () => {
@@ -624,7 +622,8 @@ function initHeaderInteractions() {
       ['shoe gang', 'horseshoe gang'],
       ['biggie', 'notorious b.i.g.'],
       ['christopher reeve', 'christopher reeves'],
-      ['fbt', 'f.b.t.']
+      ['fbt', 'f.b.t.'],
+      ['mgk', 'machine gun kelly']
     ]);
 
     const ALBUM_QUERY_PREFERENCES = new Map([
@@ -990,7 +989,8 @@ function initHeaderInteractions() {
       const pageSize = 1000;
       while (true) {
         const { data, error } = await query.range(from, from + pageSize - 1);
-        if (error || !data || !data.length) break;
+        if (error) throw error;
+        if (!data || !data.length) break;
         results.push(...data);
         if (data.length < pageSize) break;
         from += pageSize;
@@ -1021,12 +1021,18 @@ function initHeaderInteractions() {
 
       const client = await getSupabaseClient();
       if (!client) return fallbackFromSongsAZ();
-      const songs = await fetchAll(
-        client
-          .from('songs')
-          .select('title,slug,cover_url,albums!inner(slug,cover_url)')
-          .order('title', { ascending: true })
-      );
+      let songs;
+      try {
+        songs = await fetchAll(
+          client
+            .from('songs')
+            .select('title,slug,cover_url,albums!inner(slug,cover_url)')
+            .order('title', { ascending: true })
+        );
+      } catch (error) {
+        console.error('Failed to load complete song search index:', error);
+        return fallbackFromSongsAZ();
+      }
       const albumSlugOverrides = {
         'non-album-tracks': 'non-album',
         'songs-featuring-eminem': 'feat',
@@ -1089,12 +1095,18 @@ function initHeaderInteractions() {
 
       const client = await getSupabaseClient();
       if (!client) return fallbackFromReleasesIndex();
-      const albums = await fetchAll(
-        client
-          .from('albums')
-          .select('title,slug,cover_url')
-          .order('title', { ascending: true })
-      );
+      let albums;
+      try {
+        albums = await fetchAll(
+          client
+            .from('albums')
+            .select('title,slug,cover_url')
+            .order('title', { ascending: true })
+        );
+      } catch (error) {
+        console.error('Failed to load complete album search index:', error);
+        return fallbackFromReleasesIndex();
+      }
       const excludedAlbumSlugs = new Set([
         'non-album',
         'feat',
@@ -1569,49 +1581,6 @@ function initHeaderInteractions() {
       if (isCriticScoresQuery) {
         return [criticScoresCollection];
       }
-      const isMgkQuery = normalizedQuery === 'machine gun kelly' || normalizedQuery === 'mgk';
-      if (isMgkQuery) {
-        const mgkSongUrls = new Set([
-          '/songs/non-album/killshot.html',
-          '/songs/kamikaze/not-alike.html',
-          '/songs/kamikaze/ringer.html',
-          '/songs/music-to-be-murdered-by/gnat.html',
-          '/songs/music-to-be-murdered-by/marsh.html'
-        ]);
-        return items.filter((item) => item.type === 'Songs' && mgkSongUrls.has(item.url));
-      }
-      const isOutlawzQuery = (
-        normalizedQuery === 'outlawz'
-        || normalizedQuery === 'the outlawz'
-      );
-      if (isOutlawzQuery) {
-        const outlawzSongUrls = new Set([
-          '/songs/feat/one-day-at-a-time.html',
-          '/songs/produced-only/uppercut.html',
-          '/songs/feat/black-cotton.html'
-        ]);
-        return items.filter((item) => item.type === 'Songs' && outlawzSongUrls.has(item.url));
-      }
-      const isKenKaniffQuery = (
-        normalizedQuery === 'ken kaniff'
-        || normalizedQuery === 'ken kanif'
-      );
-      if (isKenKaniffQuery) {
-        const kenKaniffSongUrls = new Set([
-          '/songs/snippet-tape-sslp/cock-massage.html',
-          '/songs/snippet-tape-mmlp/men-with-van.html',
-          '/songs/snippet-tape-mmlp/rex.html',
-          '/songs/slim-shady-lp/ken-kaniff-skit.html',
-          '/songs/marshall-mathers-lp/ken-kaniff-skit-2.html',
-          '/songs/eminem-show/curtains-close-skit.html',
-          '/songs/relapse/underground.html',
-          '/songs/feat/eminem-intro.html',
-          '/songs/marshall-mathers-lp-2/evil-twin.html',
-          '/songs/marshall-mathers-lp-2/wicked-ways.html',
-          '/songs/death-of-slim-shady/guess-whos-back-skit.html'
-        ]);
-        return items.filter((item) => item.type === 'Songs' && kenKaniffSongUrls.has(item.url));
-      }
       if (normalizedQuery === 'd12') {
         const matchesTargetUrl = (item, targetUrl) => (
           item && typeof item.url === 'string' && (
@@ -1634,7 +1603,7 @@ function initHeaderInteractions() {
           && item.tokens.includes('d12')
         ));
         songItems.sort((a, b) => a.title.localeCompare(b.title));
-        return [...topItems, ...songItems].slice(0, RESULT_LIMIT);
+        return [...topItems, ...songItems];
       }
       if (normalizedQuery === 'track 13') {
         const preferredSongs = new Set([
@@ -1664,139 +1633,12 @@ function initHeaderInteractions() {
         ]);
         return items.filter((item) => item.type === 'Songs' && preferredSongs.has(item.url));
       }
-      if (normalizedQuery === 'kevin wilder') {
-        const preferredUrls = new Set([
-          '/releases/infinite.html',
-          '/songs/infinite/infinite-song.html',
-          '/songs/infinite/wego.html',
-          '/songs/infinite/its-ok.html',
-          '/songs/infinite/tonite.html',
-          '/songs/infinite/313.html',
-          '/songs/infinite/maxine.html',
-          '/songs/infinite/open-mic.html',
-          '/songs/infinite/never-2-far.html',
-          '/songs/infinite/searchin.html',
-          '/songs/infinite/backstabber.html',
-          '/songs/infinite/jealousy-woes-ii.html'
-        ]);
-        return items.filter((item) => preferredUrls.has(item.url));
-      }
       const isJeffBassQuery = (
         normalizedQuery === 'jeff bass'
         || normalizedQuery === 'f b t'
         || normalizedQuery === 'fbt'
         || normalizedQuery === 'fb'
       );
-      if (isJeffBassQuery) {
-        const topCollectionUrl = '/collections/songs-with-fbt.html';
-        const excludedUrls = new Set([
-          '/songs/marshall-mathers-lp/ken-kaniff-skit-2.html',
-          '/songs/feat/public-service-announcement-obie-trice.html',
-          '/songs/obie-trice/public-service-announcement-obie-trice.html'
-        ]);
-        const songTitles = new Set([
-          "Just Don't Give A Fuck",
-          'Brain Damage',
-          'If I Had',
-          "97 Bonnie & Clyde",
-          'My Fault',
-          'Cum On Everybody',
-          'Rock Bottom',
-          'As The World Turns',
-          "I'm Shady",
-          'Bad Meets Evil',
-          "Still Don't Give A Fuck",
-          'Bad Influence',
-          'My Fault (Pizza Mix)',
-          'Murder Murder Remix',
-          'Marshall Mathers',
-          'Drug Ballad',
-          'Amityville',
-          'Kim',
-          'Under The Influence',
-          'Criminal',
-          'The Kids',
-          'I Remember (Dedication To Whitey Ford)',
-          'Purple Pills',
-          'American Psycho',
-          'Pimp Like Me',
-          'Blow My Buzz',
-          "Devil's Night",
-          'These Drugs',
-          'Without Me',
-          'White America',
-          "Cleanin' Out My Closet",
-          'Sing For The Moment',
-          'Superman',
-          'Stimulate',
-          'Lose Yourself',
-          "Gatman And Robbin'",
-          'Drama Setter',
-          'Touchdown',
-          'Beautiful',
-          'Lose Yourself (Original Demo Version)',
-          'Infinite (F.B.T. Remix)',
-          'Intro (Slim Shady)',
-          'Low Down, Dirty',
-          'If I Had...',
-          "Just Don't Give a Fuck",
-          'Mommy',
-          'Just The Two Of Us',
-          "No One's Iller",
-          'Murder, Murder',
-          'Public Service Announcement',
-          'Ken Kaniff (Skit)',
-          'Soap (Skit)',
-          'Public Service Announcement 2000',
-          'Shit Can Happen',
-          'Pistol Pistol',
-          "That's How...",
-          'Square Dance',
-          'Drips',
-          'The Cross',
-          'Nightmares',
-          'The Pain',
-          'When Darkness Falls',
-          'Pass Me A Lighter',
-          'Never Forget Ya',
-          'Lord Have Mercy',
-          'Gun Rule',
-          "Pistol Poppin'",
-          'Thoughts Of Suicide',
-          'Lac Motion',
-          'Crazy'
-        ].map((title) => normalizeText(title)));
-        const albumTitles = new Set([
-          'Infinite',
-          'Infinite (Album)',
-          'Slim Shady EP',
-          'The Slim Shady LP',
-          'Slim Shady LP',
-          'The Marshall Mathers LP',
-          'Marshall Mathers LP',
-          "Devil's Night",
-          'Devils Night',
-          'The Eminem Show',
-          'Eminem Show',
-          '8 Mile (Soundtrack)',
-          '8 Mile Soundtrack',
-          'Relapse'
-        ].map((title) => normalizeText(title)));
-        const filtered = items.filter((item) => {
-          if (excludedUrls.has(item.url)) return false;
-          const normalizedTitle = normalizeText(item.title || '');
-          if (item.type === 'Songs') return songTitles.has(normalizedTitle);
-          if (item.type === 'Albums') return albumTitles.has(normalizedTitle);
-          return false;
-        });
-        const topCollection = items.find((item) => item.url === topCollectionUrl) || {
-          title: 'Songs with Jeff Bass & F.B.T.',
-          url: topCollectionUrl,
-          type: 'Collections',
-          cover_url: ''
-        };
-        return [topCollection, ...filtered.filter((item) => item.url !== topCollectionUrl)];
-      }
       const isBassBrothersQuery = (
         normalizedQuery === 'mark bass'
         || normalizedQuery === 'bass brothers'
@@ -1806,125 +1648,56 @@ function initHeaderInteractions() {
         || normalizedQuery === 'bass bro'
         || normalizedQuery === 'mark bas'
       );
-      if (isBassBrothersQuery) {
+      if (isJeffBassQuery || isBassBrothersQuery) {
         const topCollectionUrl = '/collections/songs-with-fbt.html';
-        const excludedUrls = new Set([
-          '/songs/marshall-mathers-lp/ken-kaniff-skit-2.html',
-          '/songs/feat/public-service-announcement-obie-trice.html'
-        ]);
-        const songTitles = new Set([
-          "Just Don't Give A Fuck",
-          'Brain Damage',
-          'If I Had',
-          "97 Bonnie & Clyde",
-          'My Fault',
-          'Cum On Everybody',
-          'Rock Bottom',
-          'As The World Turns',
-          "I'm Shady",
-          'Bad Meets Evil',
-          "Still Don't Give A Fuck",
-          'Bad Influence',
-          'My Fault (Pizza Mix)',
-          'Murder Murder Remix',
-          'Marshall Mathers',
-          'Drug Ballad',
-          'Amityville',
-          'Kim',
-          'Under The Influence',
-          'Criminal',
-          'The Kids',
-          'I Remember (Dedication To Whitey Ford)',
-          "Gatman And Robbin'",
-          'Infinite (F.B.T. Remix)',
-          'Intro (Slim Shady)',
-          'Low Down, Dirty',
-          'If I Had...',
-          "Just Don't Give a Fuck",
-          'Mommy',
-          'Just The Two Of Us',
-          "No One's Iller",
-          'Murder, Murder',
-          'Public Service Announcement',
-          'Ken Kaniff (Skit)',
-          'Soap (Skit)',
-          'Public Service Announcement 2000',
-          'Nightmares',
-          'The Pain',
-          'When Darkness Falls',
-          'Pass Me A Lighter'
-        ].map((title) => normalizeText(title)));
-        const albumTitles = new Set([
-          'Infinite',
-          'Infinite (Album)',
-          'Slim Shady EP',
-          'The Slim Shady LP',
-          'Slim Shady LP',
-          'The Marshall Mathers LP',
-          'Marshall Mathers LP'
-        ].map((title) => normalizeText(title)));
-        const filtered = items.filter((item) => {
-          if (excludedUrls.has(item.url)) return false;
-          const normalizedTitle = normalizeText(item.title || '');
-          if (item.type === 'Songs') return songTitles.has(normalizedTitle);
-          if (item.type === 'Albums') return albumTitles.has(normalizedTitle);
-          return false;
-        });
         const topCollection = items.find((item) => item.url === topCollectionUrl) || {
           title: 'Songs with Jeff Bass & F.B.T.',
           url: topCollectionUrl,
           type: 'Collections',
           cover_url: ''
         };
-        return [topCollection, ...filtered.filter((item) => item.url !== topCollectionUrl)];
+        const bassSongItems = items.filter((item) => {
+          if (item.type !== 'Songs') return false;
+          const phrases = Array.isArray(item.phrase_tokens) ? item.phrase_tokens : [];
+          return phrases.some((phrase) => (
+            phrase === 'f b t'
+            || phrase === 'jeff bass'
+            || phrase === 'mark bass'
+            || phrase === 'bass brothers'
+          ));
+        });
+        const albumTitles = new Set([
+          'infinite',
+          'infinite album',
+          'slim shady ep',
+          'the slim shady lp',
+          'slim shady lp',
+          'the marshall mathers lp',
+          'marshall mathers lp',
+          'devils night',
+          'the eminem show',
+          'eminem show',
+          '8 mile soundtrack',
+          'relapse'
+        ]);
+        const relatedAlbums = items.filter((item) => (
+          item.type === 'Albums' && albumTitles.has(normalizeText(item.title || ''))
+        ));
+        const seen = new Set();
+        const relatedItems = [topCollection, ...relatedAlbums, ...bassSongItems]
+          .filter((item) => {
+            if (!item.url || seen.has(item.url)) return false;
+            seen.add(item.url);
+            return true;
+          });
+        return relatedItems;
       }
-      const isChristopherReevePrefix = normalizedQuery.length > 7 && (
-        'christopher reeve'.startsWith(normalizedQuery)
-        || 'christopher reeves'.startsWith(normalizedQuery)
-        || normalizedQuery.startsWith('christopher reeve')
-        || normalizedQuery.startsWith('christopher reeves')
-      );
       const isStretchQuery = normalizedQuery === 'stretch';
       const stretchExcludedUrls = new Set([
         '/songs/snippet-tape-mmlp/intro-mmlp-snippet.html',
         '/songs/snippet-tape-sslp/intro-sslp-snippet.html',
         '/songs/non-album/my-name-is-rock-star-remix.html'
       ]);
-      const hasReeveKeyword = normalizedQuery.includes('reev')
-        || normalizedQuery.includes('reeve')
-        || normalizedQuery.includes('reeves');
-      const isChristopherReeveQuery = isChristopherReevePrefix || hasReeveKeyword;
-      if (isChristopherReeveQuery) {
-        const preferredSongs = new Set([
-          '/songs/death-of-slim-shady/brand-new-dance.html',
-          '/songs/death-of-slim-shady/guilty-conscience-2.html',
-          '/songs/marshall-mathers-lp/im-back.html',
-          '/songs/encore/my-1st-single.html',
-          '/songs/relapse/medicine-ball.html',
-          '/songs/relapse/paul-skit-5.html',
-          '/songs/death-of-slim-shady/road-rage.html',
-          '/songs/encore/rain-man.html',
-          '/songs/marshall-mathers-lp/who-knew.html'
-        ]);
-        return items.filter((item) => item.type === 'Songs' && preferredSongs.has(item.url));
-      }
-      if (normalizedQuery === 'ja rule') {
-        const preferredSongs = new Set([
-          '/songs/feat/ja-rule-freestyle.html',
-          '/songs/non-album/doe-rae-me.html',
-          '/songs/non-album/hail-mary.html',
-          '/songs/non-album/bully.html',
-          '/songs/eminem-show/bump-heads.html',
-          '/songs/non-album/go-to-sleep.html',
-          '/songs/non-album/invasion.html',
-          '/songs/encore/like-toy-soldiers.html',
-          '/songs/feat/shit-hits-the-fan.html',
-          '/songs/feat/outro-cheers.html'
-        ]);
-        return items
-          .filter((item) => item.type === 'Songs' && preferredSongs.has(item.url))
-          .sort((a, b) => a.title.localeCompare(b.title));
-      }
       const scored = items.map((item) => {
         const baseTokens = Array.isArray(item.tokens) ? item.tokens : [];
         const triviaTokens = includeTrivia && Array.isArray(item.trivia_tokens)
@@ -1982,7 +1755,7 @@ function initHeaderInteractions() {
       const filtered = scored.filter((entry) => entry.matchCount >= minMatchCount)
         .map((entry) => applyAlbumQueryBoosts(normalizedQuery, entry));
       filtered.sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title));
-      let finalResults = filtered.slice(0, RESULT_LIMIT).map((entry) => entry.item);
+      let finalResults = filtered.map((entry) => entry.item);
       if (isStretchQuery) {
         finalResults = finalResults.filter((item) => !stretchExcludedUrls.has(item.url));
       }
