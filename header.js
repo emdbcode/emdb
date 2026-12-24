@@ -480,9 +480,9 @@ function initHeaderInteractions() {
   if (searchInput && searchSuggestions) {
     const openSuggestions = () => searchSuggestions.classList.add('open');
     const closeSuggestions = () => searchSuggestions.classList.remove('open');
-    const STORAGE_KEY = 'emdb_search_index_v28';
-    const STORAGE_META = 'emdb_search_index_meta_v28';
-    const SEARCH_CACHE_SCHEMA_VERSION = 28;
+    const STORAGE_KEY = 'emdb_search_index_v29';
+    const STORAGE_META = 'emdb_search_index_meta_v29';
+    const SEARCH_CACHE_SCHEMA_VERSION = 29;
     const SUPABASE_URL = 'https://lbxpucsgwgtamolvjuep.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxieHB1Y3Nnd2d0YW1vbHZqdWVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE0OTM1MjcsImV4cCI6MjA4NzA2OTUyN30.KvC6zRMZtE8owQiXleNqlQvaoKoYL-NQQJr0928K3iY';
     // Higher concurrency shortens real-world crawl time on the live host (HTTP/2 multiplexing);
@@ -655,6 +655,9 @@ function initHeaderInteractions() {
       if (!raw) return '';
       if (/^swift$/i.test(raw)) {
         return 'Swifty McVay';
+      }
+      if (/^daringa$/i.test(raw)) {
+        return 'Daringer';
       }
       if (/^cashis$/i.test(raw)) {
         return 'Ca$his';
@@ -1062,8 +1065,8 @@ function initHeaderInteractions() {
         };
       }).filter((song) => song.url);
 
-      if (mappedSongs.length) return mappedSongs;
-      return fallbackFromSongsAZ();
+      const staticSongs = await fallbackFromSongsAZ();
+      return dedupeByUrl([...mappedSongs, ...staticSongs]);
     };
 
     const fetchAlbums = async () => {
@@ -2994,6 +2997,7 @@ function setupSongCreditsNameSearch() {
   ]);
   const searchAliases = new Map([
     ['slim', 'Kevin Wilder'],
+    ['daringa', 'Daringer'],
     ['swift', 'Swifty McVay'],
     ['puff daddy', 'Diddy'],
     ['sean diddy combs', 'Diddy'],
