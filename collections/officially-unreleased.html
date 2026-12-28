@@ -2334,6 +2334,15 @@ details:not([open]) > summary.promo-summary:focus {
     const title = meta ? meta.querySelector('.track-title') : null;
     if (!meta || !title) return;
 
+    const detailNodes = Array.from(meta.children).filter((node) => (
+      node !== title
+      && !node.matches('.track-artist, .track-producer, .track-release')
+    ));
+    if (!detailNodes.some((node) => (
+      node.textContent.trim() || node.matches('img, video, audio, iframe')
+      || node.querySelector('img, video, audio, iframe')
+    ))) return;
+
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'track-toggle';
@@ -2355,9 +2364,7 @@ details:not([open]) > summary.promo-summary:focus {
 
     const details = document.createElement('div');
     details.className = 'track-details';
-    Array.from(meta.children)
-      .filter((node) => node !== titleRow && !node.matches('.track-artist, .track-producer, .track-release'))
-      .forEach((node) => details.appendChild(node));
+    detailNodes.forEach((node) => details.appendChild(node));
     meta.appendChild(details);
 
     card.setAttribute('role', 'button');
