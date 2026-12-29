@@ -24,6 +24,15 @@
   pointer-events: none;
 }
 
+body[data-emdb-song-preview] .song-extra .fancy-quote.quote-preview.is-collapsed .quote-text {
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+}
+
+body[data-emdb-song-preview] .song-extra .fancy-quote.quote-preview.is-collapsed .quote-text::after {
+  content: none;
+}
+
 .song-extra .quote-preview-toggle {
   padding: 0;
   margin-top: 0.5rem;

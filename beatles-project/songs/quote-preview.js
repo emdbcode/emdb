@@ -65,9 +65,12 @@ const scrollToCollapsedSection = section => {
 })();
 
 (function setupSongFactsPreview() {
-  const anchor = document.getElementById('section-facts');
+  const anchor = document.getElementById('section-facts') ||
+    (document.body.hasAttribute('data-emdb-song-preview') &&
+      Array.from(document.querySelectorAll('.song-extra h3, .song-trivia h3'))
+        .find(heading => heading.textContent.trim().toLowerCase() === 'trivia')?.closest('.song-extra, .song-trivia'));
   if (!anchor) return;
-  const section = anchor.matches('.song-extra') ? anchor : anchor.closest('.song-extra');
+  const section = anchor.matches('.song-extra, .song-trivia') ? anchor : anchor.closest('.song-extra, .song-trivia');
   if (!section) return;
   const list = section.querySelector('ul');
   if (!list) return;

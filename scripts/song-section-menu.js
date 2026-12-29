@@ -1,4 +1,26 @@
 (function setupSectionMenu(){
+  if (location.pathname.startsWith('/songs/')) {
+    const trivia = Array.from(document.querySelectorAll('.song-extra h3, .song-trivia h3'))
+      .find(heading => heading.textContent.trim().toLowerCase() === 'trivia');
+    if (trivia || document.querySelector('.song-extra .fancy-quote')) {
+      document.body.setAttribute('data-emdb-song-preview', '');
+      document.body.setAttribute('data-scroll-collapsed-sections', '');
+      document.body.setAttribute('data-mobile-facts-toggle', '');
+
+      const stylesheet = document.createElement('link');
+      stylesheet.rel = 'stylesheet';
+      stylesheet.href = '/beatles-project/songs/quote-preview.css?v=emdb-quote-fade';
+      stylesheet.addEventListener('load', () => {
+        const script = document.createElement('script');
+        script.src = '/beatles-project/songs/quote-preview.js?v=emdb-trivia';
+        script.addEventListener('error', () => console.error('Unable to load song previews'));
+        document.head.appendChild(script);
+      });
+      stylesheet.addEventListener('error', () => console.error('Unable to load song preview styles'));
+      document.head.appendChild(stylesheet);
+    }
+  }
+
   const menu = document.getElementById('sectionMenu');
   const closeButton = menu.querySelector('.section-menu-close');
   const mobile = window.matchMedia('(max-width: 767px)');
