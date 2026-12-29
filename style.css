@@ -210,7 +210,9 @@ a:focus {
 
 /* Song trivia only: dotted underline search-button treatment (matches Stan/Love Me). */
 .song-extra > h3 + ul .credit-name-search-global,
-.song-extra > h3 + ul .credit-name-search-global:visited {
+.song-extra > h3 + ul .credit-name-search-global:visited,
+.song-extra > h3 + .song-facts-content > ul .credit-name-search-global,
+.song-extra > h3 + .song-facts-content > ul .credit-name-search-global:visited {
   color: #eaeaea;
   text-decoration-line: underline;
   text-decoration-style: dotted;
@@ -220,7 +222,10 @@ a:focus {
 
 .song-extra > h3 + ul .credit-name-search-global:hover,
 .song-extra > h3 + ul .credit-name-search-global:focus,
-.song-extra > h3 + ul .credit-name-search-global:focus-visible {
+.song-extra > h3 + ul .credit-name-search-global:focus-visible,
+.song-extra > h3 + .song-facts-content > ul .credit-name-search-global:hover,
+.song-extra > h3 + .song-facts-content > ul .credit-name-search-global:focus,
+.song-extra > h3 + .song-facts-content > ul .credit-name-search-global:focus-visible {
   color: #E21C21;
   text-decoration-color: rgba(226, 28, 33, 0.5);
 }
