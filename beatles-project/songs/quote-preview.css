@@ -64,6 +64,7 @@ body[data-emdb-song-preview] .song-extra .fancy-quote.quote-preview.is-collapsed
 .song-facts-preview.is-expandable { position: relative; cursor: pointer; }
 .song-facts-content { font-size: 15px; }
 .song-facts-preview.is-collapsed .song-facts-content { position: relative; max-height: 9em; overflow: hidden; }
+body[data-emdb-song-preview] .song-facts-preview.is-collapsed .song-facts-content { max-height: 10em; }
 .song-facts-preview.is-collapsed .song-facts-content::after {
   content: "";
   position: absolute;

@@ -1,3 +1,120 @@
+(function setupSongPersonnel(){
+  if (!location.pathname.startsWith('/songs/') || document.getElementById('personnelContent')) return;
+
+  const album = document.querySelector('.album-container');
+  const releaseInfo = album && album.querySelector('.release-info');
+  const credits = document.getElementById('creditsContent');
+  const block = document.getElementById('creditsBlock');
+  if (!album || !releaseInfo || !credits || !block) {
+    console.error('Unable to set up song personnel card');
+    return;
+  }
+
+  const mobile = window.matchMedia('(max-width: 767px)');
+  const card = document.createElement('div');
+  card.className = 'song-meta-section emdb-personnel-card';
+  const preview = document.createElement('div');
+  preview.id = 'personnelContent';
+  preview.className = 'personnel-preview';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'personnel-toggle';
+  button.setAttribute('aria-controls', preview.id);
+  button.hidden = true;
+  const originalTabIndexes = new WeakMap();
+  let releaseStart = null;
+  let expanded = false;
+  let frame = 0;
+
+  function syncPreview() {
+    frame = 0;
+    if (!mobile.matches || !preview.isConnected) return;
+    const height = parseFloat(getComputedStyle(preview).fontSize) * 11;
+    const expandable = preview.scrollHeight > height + 1;
+    const collapsed = expandable && !expanded;
+    preview.classList.toggle('is-expandable', expandable);
+    preview.classList.toggle('is-collapsed', collapsed);
+    button.hidden = !expandable;
+    button.setAttribute('aria-expanded', String(expandable && expanded));
+    button.setAttribute('aria-label', expanded ? 'Collapse personnel credits' : 'Expand personnel credits');
+    const bottom = preview.getBoundingClientRect().bottom;
+    preview.querySelectorAll('a, button, [tabindex]').forEach(element => {
+      if (collapsed && element.getBoundingClientRect().bottom > bottom) {
+        if (!originalTabIndexes.has(element)) originalTabIndexes.set(element, element.getAttribute('tabindex'));
+        element.setAttribute('tabindex', '-1');
+      } else if (originalTabIndexes.has(element)) {
+        const original = originalTabIndexes.get(element);
+        if (original === null) element.removeAttribute('tabindex');
+        else element.setAttribute('tabindex', original);
+        originalTabIndexes.delete(element);
+      }
+    });
+  }
+
+  function schedulePreview() {
+    if (!frame) frame = requestAnimationFrame(syncPreview);
+  }
+
+  function toggle() {
+    expanded = !expanded;
+    syncPreview();
+  }
+
+  button.addEventListener('click', toggle);
+  preview.addEventListener('click', event => {
+    if (!preview.classList.contains('is-expandable') ||
+        event.target.closest('a, button, input, select, textarea, [role="button"], [contenteditable="true"]') ||
+        window.getSelection().toString()) return;
+    toggle();
+  });
+  new MutationObserver(schedulePreview).observe(preview, {childList: true, subtree: true});
+  if (window.ResizeObserver) new ResizeObserver(schedulePreview).observe(preview);
+
+  function placeCard() {
+    if (mobile.matches) {
+      if (!preview.isConnected) {
+        releaseStart = Array.from(credits.children).find(element =>
+          element.classList.contains('released-row') &&
+          element.querySelector('strong')?.textContent.trim().toLowerCase() === 'released'
+        ) || credits.querySelector(':scope > .meta-inline');
+        while (credits.firstChild && credits.firstChild !== releaseStart) preview.appendChild(credits.firstChild);
+        credits.insertBefore(preview, releaseStart);
+        credits.insertBefore(button, releaseStart);
+        if (releaseStart) releaseStart.classList.add('emdb-release-start');
+      }
+      if (!block.contains(credits)) block.appendChild(credits);
+      if (block.parentElement !== card) card.appendChild(block);
+      if (card.previousElementSibling !== album) album.after(card);
+      album.querySelectorAll('.song-meta-section').forEach(wrapper => {
+        if (!wrapper.children.length) wrapper.remove();
+      });
+      album.querySelectorAll('.mobile-divider').forEach(divider => divider.remove());
+      schedulePreview();
+    } else if (preview.isConnected) {
+      preview.querySelectorAll('a, button, [tabindex]').forEach(element => {
+        if (!originalTabIndexes.has(element)) return;
+        const original = originalTabIndexes.get(element);
+        if (original === null) element.removeAttribute('tabindex');
+        else element.setAttribute('tabindex', original);
+        originalTabIndexes.delete(element);
+      });
+      while (preview.firstChild) credits.insertBefore(preview.firstChild, preview);
+      preview.remove();
+      button.remove();
+      if (releaseStart) releaseStart.classList.remove('emdb-release-start');
+      if (!block.contains(credits)) block.appendChild(credits);
+      if (block.parentElement !== releaseInfo) releaseInfo.appendChild(block);
+      card.remove();
+    }
+  }
+
+  // Existing page-specific resize handlers can move the credits back into the header.
+  new MutationObserver(() => { if (mobile.matches) placeCard(); })
+    .observe(album, {childList: true, subtree: true});
+  window.addEventListener('resize', placeCard);
+  placeCard();
+})();
+
 (function setupSectionMenu(){
   if (location.pathname.startsWith('/songs/')) {
     const trivia = Array.from(document.querySelectorAll('.song-extra h3, .song-trivia h3'))
@@ -9,10 +126,10 @@
 
       const stylesheet = document.createElement('link');
       stylesheet.rel = 'stylesheet';
-      stylesheet.href = '/beatles-project/songs/quote-preview.css?v=emdb-quote-fade';
+      stylesheet.href = '/beatles-project/songs/quote-preview.css?v=emdb-trivia-10em';
       stylesheet.addEventListener('load', () => {
         const script = document.createElement('script');
-        script.src = '/beatles-project/songs/quote-preview.js?v=emdb-trivia';
+        script.src = '/beatles-project/songs/quote-preview.js?v=emdb-trivia-10em';
         script.addEventListener('error', () => console.error('Unable to load song previews'));
         document.head.appendChild(script);
       });

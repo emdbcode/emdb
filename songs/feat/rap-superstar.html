@@ -1108,6 +1108,32 @@ body {
     });
   })();
 
+  (function mobilePlaceReleaseInfo(){
+    const albumContainer = document.querySelector('.album-container');
+    const mediaCol = albumContainer && albumContainer.querySelector('.media-col');
+    const releaseInfo = albumContainer && albumContainer.querySelector('.release-info');
+    const playBtn = document.getElementById('playBtn');
+    const songVideo = document.getElementById('songVideo');
+    if (!mediaCol || !releaseInfo || !playBtn) return;
+
+    function place(){
+      if (window.matchMedia('(max-width: 767px)').matches) {
+        if (releaseInfo.parentElement !== mediaCol) {
+          mediaCol.insertBefore(releaseInfo, songVideo ? songVideo.nextSibling : playBtn.nextSibling);
+        }
+      } else if (releaseInfo.parentElement !== albumContainer) {
+        albumContainer.appendChild(releaseInfo);
+      }
+    }
+
+    place();
+    let timer;
+    window.addEventListener('resize', () => {
+      clearTimeout(timer);
+      timer = setTimeout(place, 150);
+    });
+  })();
+
   (function setupMobileSongMeta(){
     const header = document.querySelector('.album-container');
     const meta = document.querySelector('.release-info .song-meta');

@@ -128,8 +128,7 @@ body {
   .media-col .song-video,
   .media-col .play-btn,
   .media-col .ratings-container,
-  .media-col .release-info,
-  .media-col .song-meta-section {
+  .media-col .release-info {
     margin-left: auto;
     margin-right: auto;
   }
@@ -147,13 +146,11 @@ body {
     text-align: center;
   }
   .media-col .release-info .album-header { justify-content: center; }
-  .media-col .performers-list {
+  .song-meta-section .performers-list {
     align-items: center;
     text-align: center;
   }
   .media-col .ratings-container { margin-top: 2px !important; margin-bottom: 2px !important; }
-  .media-col .song-meta { width: 100%; margin-top: 4px; text-align: left; }
-  .song-meta-section { margin: 6px auto; padding: 0.6rem 0.9rem; width: 100%; }
   .song-meta-section .song-meta p { margin-bottom: 6px; }
 .song-meta p.written-by .meta-value { max-width: var(--written-by-max); }
 }
@@ -176,21 +173,13 @@ body {
     margin-bottom: 6px !important;
     justify-content: center;
   }
-  /* add extra gap above song-meta so it isn't too close to the divider; reduce bottom blank space */
-  .media-col .song-meta-section {
-    margin-top: 8px;
-    padding-top: 4px;
-    margin-bottom: 6px;
-    padding-bottom: 0;
-  }
-  /* ratings remains centered between the two mobile dividers */
 }
 @media(min-width:768px){ .media-col { flex: 0 0 auto; } .release-info { flex: 1 1 0; } }
 
 .song-extra { background-color: #151515; padding: 1.5rem; margin: 1.25rem auto; max-width: 900px; border-radius: 6px; border: 1px solid #222; color: #ddd; }
 .song-samples { background-color: #151515; padding: 1.5rem; margin: 1.25rem auto; max-width: 900px; border-radius: 6px; border: 1px solid #222; color: #ddd; }
 
-/* mobile-only song-meta section (created dynamically) — unboxed on mobile */
+/* mobile-only song-meta section (created dynamically) */
 .song-meta-section {
   background: transparent;
   padding: 0;
@@ -260,10 +249,6 @@ body {
 .share-menu a:hover,
 .share-menu button.share-action:hover { color: #E21C21; background: rgba(226,28,33,0.04); }
 .share-menu .share-label { margin-left: 6px; }
-
-/* mobile divider element (inserted by JS) */
-.mobile-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 8px 0; display: none; width: 100%; align-self: stretch; }
-@media (max-width: 767px) { .mobile-divider { display: block; margin: 0; } }
 
 /* desktop: remove boxed wrapper — keep song-meta unboxed on desktop */
 @media (min-width: 768px) {
@@ -372,12 +357,12 @@ body {
 
 /* Stronger mobile spacing overrides to ensure visual balance regardless of DOM moves */
 @media (max-width: 767px) {
-  .song-meta-section,
-  .media-col .song-meta-section {
-    margin-top: 8px !important;
-    padding-top: 4px !important;
-    margin-bottom: 6px !important;
-    padding-bottom: 0 !important;
+  .song-meta-section {
+    margin: 1.25rem auto;
+    padding: 1.5rem;
+    background-color: #151515;
+    border: 1px solid #222;
+    border-radius: 6px;
   }
 
   .media-col .ratings-container,
@@ -405,6 +390,8 @@ body {
 .song-meta .meta-value .meta-role { display: block; margin-top: 0; color: #AAA; }
 .credits-collapsible p:last-of-type { margin-bottom: 0; }
 .credits-collapsible .performers-list:last-of-type { margin-bottom: 8px; }
+.personnel-preview { display: contents; }
+#personnelContent > .written-by { margin-bottom: 8px; }
 /* inline meta for copyright line */
 .song-meta p.meta-inline { margin: 0 0 8px 0; color: #ddd; }
 .credits-collapsible p.meta-inline:last-of-type { margin-bottom: 0; }
@@ -488,15 +475,20 @@ body {
     --credits-title-gap: 10px;
     --credits-section-gap: 14px;
   }
-  #creditsContent > p.credit-label {
+  #personnelContent > p.credit-label {
     margin: 0 0 var(--credits-title-gap) 0;
   }
-  #creditsContent > .performers-list {
+  #personnelContent > .performers-list {
     margin: 0 0 var(--credits-section-gap) 0;
   }
+  #personnelContent > .performers-list > .performer:has(> .meta-name:only-child) { padding-bottom: 0; }
+  #personnelContent > .performers-list > .performer > .meta-name:only-child { margin-bottom: 0; }
+  #personnelContent > p.credit-pair,
   #creditsContent > p.credit-pair {
     margin: 0 0 var(--credits-section-gap) 0;
   }
+  #personnelContent > p.credit-pair:last-child { margin-bottom: 0; }
+  #personnelContent > p.credit-pair strong,
   #creditsContent > p.credit-pair strong {
     display: block;
     margin-bottom: var(--credits-title-gap);
@@ -504,10 +496,36 @@ body {
   #creditsContent > p.credit-pair.released-row strong {
     margin-bottom: 4px;
   }
+  #personnelContent > p.credit-pair .meta-value,
   #creditsContent > p.credit-pair .meta-value {
     margin-top: 0;
   }
   #creditsContent > p.meta-inline  { margin-top: 0; margin-bottom: 0; }
+  .personnel-preview { display: flow-root; }
+  .personnel-preview.is-expandable { cursor: pointer; }
+  .personnel-preview.is-collapsed {
+    max-height: 11em;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+  .personnel-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #creditsContent:has(> .personnel-toggle:focus-visible) { outline: 2px solid #E21C21; outline-offset: 3px; }
+  #creditsContent > p.credit-pair.released-row {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 14px;
+    margin-top: 14px;
+  }
 }
 
 
@@ -874,6 +892,7 @@ body {
       </div>
       <div class="credits-block" id="creditsBlock">
         <div class="song-meta credits-collapsible" id="creditsContent">
+        <div class="personnel-preview" id="personnelContent">
         <p class="credit-label"><strong>Performers</strong></p>
         <div class="performers-list">
           <div class="performer"><span class="meta-name">Eminem</span><span class="meta-role">Vocals</span></div>
@@ -886,6 +905,8 @@ body {
         </div>
         <p class="credit-pair"><strong>Mixed by</strong><span class="meta-value">Dr. Dre</span></p>
         <p class="written-by credit-pair"> <strong>Written by</strong><span class="meta-value">Eminem, Dr. Dre, Labi Siffre</span></p>
+        </div>
+        <button type="button" class="personnel-toggle" id="personnelToggle" aria-controls="personnelContent" aria-expanded="false" aria-label="Expand personnel credits" hidden></button>
         <p class="credit-pair released-row"><strong>Released</strong><span class="meta-value no-gap">January 25, 1999</span></p>
         <p class="meta-inline" style="display:flex; align-items:center; gap:8px;">
           <span class="copyright-desktop"><strong>℗</strong> Aftermath Entertainment / Interscope Records</span>
@@ -1480,50 +1501,35 @@ document.querySelectorAll('.critic-score').forEach(box => {
   });
 })();
 
-// Move `.credits-block` beneath the ratings block on small screens, restore on desktop
+// Place credits in a separate section on small screens, restore on desktop
 (function mobilePlaceSongMeta(){
   const albumContainer = document.querySelector('.album-container');
   if (!albumContainer) return;
-  const mediaCol = albumContainer.querySelector('.media-col');
-  const ratings = mediaCol ? mediaCol.querySelector('.ratings-container') : null;
   const releaseInfo = albumContainer.querySelector('.release-info');
   const creditsBlock = releaseInfo ? releaseInfo.querySelector('.credits-block') : null;
-  if (!mediaCol || !ratings || !releaseInfo || !creditsBlock) return;
+  if (!releaseInfo || !creditsBlock) return;
+  let wrapper = null;
 
   function place() {
     const isMobile = window.matchMedia('(max-width: 767px)').matches;
 
     if (isMobile) {
-      // ensure wrapper exists
-      let wrapper = mediaCol.querySelector('.song-meta-section');
       if (!wrapper) {
         wrapper = document.createElement('div');
         wrapper.className = 'song-meta-section';
-        // insert after ratings container
-        mediaCol.insertBefore(wrapper, ratings.nextSibling);
       }
-
-      // ensure divider always exists between ratings and the wrapper
-      let divider = mediaCol.querySelector('.mobile-divider');
-      if (!divider) {
-        divider = document.createElement('div');
-        divider.className = 'mobile-divider';
-      }
-      // keep divider directly before wrapper to preserve consistent spacing
-      mediaCol.insertBefore(divider, wrapper);
-
+      if (wrapper.previousElementSibling !== albumContainer) albumContainer.after(wrapper);
       if (creditsBlock.parentElement !== wrapper) {
         wrapper.appendChild(creditsBlock);
       }
     } else {
-      // desktop: move back into release-info and remove wrapper if empty
       if (creditsBlock.parentElement !== releaseInfo) {
         releaseInfo.appendChild(creditsBlock);
       }
-      const wrapper = mediaCol.querySelector('.song-meta-section');
-      if (wrapper && wrapper.childElementCount === 0) wrapper.remove();
-      const divider = mediaCol.querySelector('.mobile-divider');
-      if (divider) divider.remove();
+      if (wrapper) {
+        wrapper.remove();
+        wrapper = null;
+      }
     }
   }
 
@@ -1606,5 +1612,61 @@ document.querySelectorAll('.critic-score').forEach(box => {
 <script src="/scripts/song-rating.js"></script>
 <script src="/header.js"></script>
 <script src="/scripts/song-section-menu.js"></script>
+<script data-personnel-preview>
+  (function setupPersonnelPreview() {
+    const content = document.getElementById('personnelContent');
+    const button = document.getElementById('personnelToggle');
+    const mobile = window.matchMedia('(max-width: 767px)');
+    const originalTabIndexes = new WeakMap();
+    let expanded = false;
+    let frame = 0;
+
+    function sync() {
+      frame = 0;
+      const previewHeight = parseFloat(getComputedStyle(content).fontSize) * 11;
+      const expandable = mobile.matches && content.scrollHeight > previewHeight + 1;
+      const collapsed = expandable && !expanded;
+      content.classList.toggle('is-expandable', expandable);
+      content.classList.toggle('is-collapsed', collapsed);
+      button.hidden = !expandable;
+      button.setAttribute('aria-expanded', String(expandable && expanded));
+      button.setAttribute('aria-label', expanded ? 'Collapse personnel credits' : 'Expand personnel credits');
+
+      const bottom = content.getBoundingClientRect().bottom;
+      content.querySelectorAll('a, button, [tabindex]').forEach(element => {
+        if (collapsed && element.getBoundingClientRect().bottom > bottom) {
+          if (!originalTabIndexes.has(element)) originalTabIndexes.set(element, element.getAttribute('tabindex'));
+          element.setAttribute('tabindex', '-1');
+        } else if (originalTabIndexes.has(element)) {
+          const original = originalTabIndexes.get(element);
+          if (original === null) element.removeAttribute('tabindex');
+          else element.setAttribute('tabindex', original);
+          originalTabIndexes.delete(element);
+        }
+      });
+    }
+
+    function scheduleSync() {
+      if (!frame) frame = requestAnimationFrame(sync);
+    }
+
+    function toggle() {
+      expanded = !expanded;
+      sync();
+    }
+
+    button.addEventListener('click', toggle);
+    content.addEventListener('click', event => {
+      if (!content.classList.contains('is-expandable') ||
+          event.target.closest('a, button, input, select, textarea, [role="button"], [contenteditable="true"]') ||
+          window.getSelection().toString()) return;
+      toggle();
+    });
+    window.addEventListener('resize', scheduleSync);
+    new MutationObserver(scheduleSync).observe(content, { childList: true, subtree: true });
+    if (window.ResizeObserver) new ResizeObserver(scheduleSync).observe(content);
+    sync();
+  })();
+</script>
 </body>
 </html>

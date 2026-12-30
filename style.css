@@ -12,6 +12,93 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+@media (max-width: 767px) {
+  #creditsContent > .performers-list > .performer:has(> .meta-name:only-child) {
+    padding-bottom: 0;
+  }
+  #creditsContent > .performers-list > .performer > .meta-name:only-child {
+    margin-bottom: 0;
+  }
+  #creditsContent > .performers-list:has(> .performer > .meta-name:only-child):not(:has(> .performer > .meta-role)) > .performer-divider {
+    height: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .emdb-personnel-card.song-meta-section {
+    margin: 1.25rem auto !important;
+    padding: 1.5rem !important;
+    background: #151515;
+    border: 1px solid #222;
+    border-radius: 6px;
+  }
+  .emdb-personnel-card .performers-list {
+    align-items: center;
+    text-align: center;
+  }
+  #personnelContent {
+    display: flow-root;
+  }
+  #personnelContent.is-expandable {
+    cursor: pointer;
+  }
+  #personnelContent.is-collapsed {
+    max-height: 11em;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+  #personnelContent > p.credit-label {
+    margin: 0 0 var(--credits-title-gap, 10px) 0;
+  }
+  #personnelContent > .performers-list,
+  #personnelContent > p.credit-pair {
+    margin: 0 0 var(--credits-section-gap, 14px) 0;
+  }
+  #personnelContent > .performers-list > .performer:has(> .meta-name:only-child) {
+    padding-bottom: 0;
+  }
+  #personnelContent > .performers-list > .performer > .meta-name:only-child {
+    margin-bottom: 0;
+  }
+  #personnelContent > .performers-list:has(> .performer > .meta-name:only-child):not(:has(> .performer > .meta-role)) > .performer-divider {
+    height: auto;
+  }
+  #personnelContent > p.credit-pair:last-child {
+    margin-bottom: 0;
+  }
+  #personnelContent > p.credit-pair strong {
+    display: block;
+    margin-bottom: var(--credits-title-gap, 10px);
+  }
+  #personnelContent > p.credit-pair .meta-value {
+    margin-top: 0;
+  }
+  .emdb-personnel-card .personnel-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #creditsContent:has(> .personnel-toggle:focus-visible) {
+    outline: 2px solid #E21C21;
+    outline-offset: 3px;
+  }
+  .emdb-personnel-card #creditsContent > .emdb-release-start {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 14px;
+    margin-top: 14px;
+  }
+  .emdb-personnel-card #creditsContent > .released-row:last-child {
+    margin-bottom: 0;
+  }
+}
+
 .player-expand-btn[aria-label="Pause"] {
   transform: scale(0.75);
 }
@@ -141,6 +228,13 @@ a:focus {
 .news-page a:focus-visible {
   color: #E21C21 !important;
   text-decoration: underline !important;
+}
+
+:is(.song-extra, .song-trivia) > h3 + :is(ul, .song-facts-content) a:not(.coming-soon-link, .credit-name-search-global) {
+  text-decoration-color: rgba(234, 234, 234, 0.35) !important;
+}
+:is(.song-extra, .song-trivia) > h3 + :is(ul, .song-facts-content) a:not(.coming-soon-link, .credit-name-search-global):is(:hover, :focus) {
+  text-decoration-color: rgba(226, 28, 33, 0.5) !important;
 }
 
 /* Share menu links should never underline; hover/focus only changes color to red. */

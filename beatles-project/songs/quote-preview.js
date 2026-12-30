@@ -91,7 +91,8 @@ const scrollToCollapsedSection = section => {
   let expanded = false;
 
   function updatePreview() {
-    const previewHeight = parseFloat(getComputedStyle(content).fontSize) * 9;
+    const previewHeight = parseFloat(getComputedStyle(content).fontSize) *
+      (document.body.hasAttribute('data-emdb-song-preview') ? 10 : 9);
     const expandable = content.scrollHeight > previewHeight + 22.5;
     if (!expandable) expanded = false;
     section.classList.toggle('is-expandable', expandable);
