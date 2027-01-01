@@ -100,8 +100,9 @@ const scrollToCollapsedSection = section => {
     section.classList.toggle('is-expanded', expandable && expanded);
     button.hidden = !expandable;
     button.setAttribute('aria-expanded', String(expanded));
-    button.setAttribute('aria-label', expanded ? 'Show fewer song facts' : 'Read all song facts');
-    button.textContent = expanded ? 'Show less' : 'Read all song facts';
+    const mobile = window.matchMedia('(max-width: 767px)').matches;
+    button.setAttribute('aria-label', expanded ? 'Show fewer song facts' : mobile ? 'Read all song facts' : 'Show more song facts');
+    button.textContent = expanded ? 'Show less' : mobile ? 'Read all song facts' : 'Show more';
 
     const bottom = content.getBoundingClientRect().bottom;
     links.forEach(link => {
