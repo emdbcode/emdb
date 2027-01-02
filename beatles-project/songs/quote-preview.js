@@ -119,7 +119,6 @@ const scrollToCollapsedSection = section => {
   function toggle() {
     expanded = !expanded;
     updatePreview();
-    if (!expanded) scrollToCollapsedSection(anchor);
   }
 
   button.addEventListener('click', event => {
@@ -131,7 +130,9 @@ const scrollToCollapsedSection = section => {
     if (
       expanded &&
       document.body.hasAttribute('data-mobile-facts-toggle') &&
-      window.matchMedia('(max-width: 767px)').matches
+      window.matchMedia('(max-width: 767px)').matches &&
+      !(document.body.hasAttribute('data-emdb-song-preview') &&
+        event.target.closest('h3') === section.querySelector('h3'))
     ) return;
     toggle();
   });

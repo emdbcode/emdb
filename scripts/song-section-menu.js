@@ -126,10 +126,10 @@
 
       const stylesheet = document.createElement('link');
       stylesheet.rel = 'stylesheet';
-      stylesheet.href = '/beatles-project/songs/quote-preview.css?v=emdb-trivia-10em';
+      stylesheet.href = '/beatles-project/songs/quote-preview.css?v=emdb-trivia-title-arrow';
       stylesheet.addEventListener('load', () => {
         const script = document.createElement('script');
-        script.src = '/beatles-project/songs/quote-preview.js?v=emdb-trivia-10em';
+        script.src = '/beatles-project/songs/quote-preview.js?v=emdb-trivia-title-arrow';
         script.addEventListener('error', () => console.error('Unable to load song previews'));
         document.head.appendChild(script);
       });

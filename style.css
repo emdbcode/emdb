@@ -48,6 +48,19 @@ body {
     -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
     mask-image: linear-gradient(to bottom, #000 55%, transparent);
   }
+  #personnelContent.is-expandable > p:first-child > strong::after {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 7px;
+    margin-left: 8px;
+    vertical-align: middle;
+    background: url('/images/logos/drop-arrow.png') center / contain no-repeat;
+    transition: transform 180ms ease;
+  }
+  #personnelContent.is-expandable:not(.is-collapsed) > p:first-child > strong::after {
+    transform: rotate(180deg);
+  }
   #personnelContent > p.credit-label {
     margin: 0 0 var(--credits-title-gap, 10px) 0;
   }

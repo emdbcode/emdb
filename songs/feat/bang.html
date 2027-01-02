@@ -811,6 +811,51 @@ body {
     display: none;
   }
 }
+.note-image-dialog {
+  max-width: 100vw;
+  max-height: 100vh;
+  padding: 22px;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.note-image-dialog::backdrop { background: rgba(0, 0, 0, 0.82); }
+.note-image-frame {
+  position: relative;
+  display: inline-flex;
+  max-width: min(88vw, 680px);
+  max-height: 84vh;
+}
+.note-image-frame img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 84vh;
+  border-radius: 8px;
+  border: 1px solid #2a2a2a;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+.note-image-close {
+  position: absolute;
+  top: -19px;
+  right: -19px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font: 24px/0 Arial, Helvetica, sans-serif;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.note-image-close:focus-visible {
+  outline: 2px solid rgba(226, 28, 33, 0.55);
+  outline-offset: 2px;
+}
 </style>
 <link rel="stylesheet" href="/scripts/page-section-menu.css">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -940,6 +985,7 @@ body {
     <h3 style="color:#fff;margin:0 0.5rem 0.5rem 0;" id="section-song-1">Trivia</h3>
     <ul style="margin:0 0.5rem 0; padding-left:1.1rem; font-size:15px; line-height:1.5;">
       <li>A <a href="/songs/feat/bang-remix.html">remix</a> featuring additional verses from <button type="button" class="credit-name-search-global" data-search-term="Westside Gunn">Westside Gunn</button> and <button type="button" class="credit-name-search-global" data-search-term="Benny the Butcher">Benny the Butcher</button> was released later the same year on <em>WWCD</em>, <button type="button" class="credit-name-search-global" data-search-term="Griselda">Griselda</button>’s debut album.</li>
+      <li>An <a href="/collections/officially-unreleased.html#bang-early-version">early version</a> of the song leaked in 2020, featuring alternate lyrics in which Eminem disses Revolt, the TV network. The lyrics prompted Revolt to respond in a social media post, followed by an apologetic reply from Eminem. See Revolt’s response and Eminem’s reply <a href="/images/gallery/revolt-eminem-posts.jpg" data-note-image="Revolt’s social media response and Eminem’s reply" aria-label="View Revolt’s response and Eminem’s reply">here</a>.</li>
     </ul>
   </div>
 
@@ -971,7 +1017,36 @@ body {
 </main>
 
 <div id="site-footer"></div>
+<dialog class="note-image-dialog" id="noteImageDialog" aria-label="Revolt’s social media response and Eminem’s reply">
+  <div class="note-image-frame">
+    <button type="button" class="note-image-close" aria-label="Close image">&times;</button>
+    <img src="/images/gallery/revolt-eminem-posts.jpg" alt="Revolt’s social media response and Eminem’s reply">
+  </div>
+</dialog>
+<script>
+(() => {
+  const proofDialog = document.getElementById('noteImageDialog');
+  if (!proofDialog || typeof proofDialog.showModal !== 'function') return;
 
+  const proofImage = proofDialog.querySelector('img');
+  document.querySelectorAll('[data-note-image]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      proofImage.src = link.href;
+      proofImage.alt = link.dataset.noteImage;
+      proofDialog.setAttribute('aria-label', link.dataset.noteImage);
+      proofDialog.showModal();
+    });
+  });
+  proofDialog.querySelector('.note-image-close').addEventListener('click', () => proofDialog.close());
+  proofDialog.addEventListener('click', (event) => {
+    if (event.target === proofDialog) proofDialog.close();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && proofDialog.open) proofDialog.close();
+  });
+})();
+</script>
 <script>
   
 

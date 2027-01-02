@@ -73,6 +73,13 @@ body[data-emdb-song-preview] .song-facts-preview.is-collapsed .song-facts-conten
   background: linear-gradient(transparent, #151515);
   pointer-events: none;
 }
+body[data-emdb-song-preview] .song-facts-preview.is-collapsed .song-facts-content {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+body[data-emdb-song-preview] .song-facts-preview.is-collapsed .song-facts-content::after {
+  content: none;
+}
 .song-facts-toggle { padding: 0; margin-top: 0.5rem; border: 0; background: transparent; color: #aaa; font: 13px Arial, sans-serif; cursor: pointer; }
 .song-facts-toggle:hover, .song-facts-toggle:focus-visible { color: #E21C21; }
 .song-facts-toggle:focus-visible { outline: 2px solid #E21C21; outline-offset: 3px; }
@@ -91,5 +98,32 @@ body[data-emdb-song-preview] .song-facts-preview.is-collapsed .song-facts-conten
     overflow: visible;
     clip-path: none;
     white-space: normal;
+  }
+  body[data-emdb-song-preview] .song-facts-preview.is-expandable > h3::after {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 7px;
+    margin-left: 8px;
+    vertical-align: middle;
+    background: url('/images/logos/drop-arrow.png') center / contain no-repeat;
+    transition: transform 180ms ease;
+  }
+  body[data-emdb-song-preview] .song-facts-preview.is-expanded > h3::after {
+    transform: rotate(180deg);
+  }
+  body[data-emdb-song-preview] .song-facts-preview .song-facts-toggle:not([hidden]) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  body[data-emdb-song-preview] .song-facts-preview:has(> .song-facts-toggle:focus-visible) {
+    outline: 2px solid #E21C21;
+    outline-offset: 3px;
   }
 }
